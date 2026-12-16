@@ -4,8 +4,7 @@ const source = new URL("../src-tauri/icons/android/", import.meta.url);
 const destination = new URL("../src-tauri/gen/android/app/src/main/res/", import.meta.url);
 const configPath = new URL("../src-tauri/tauri.conf.json", import.meta.url);
 const { productName } = JSON.parse(readFileSync(configPath, "utf8"));
-const zhAppLabel = (productName || "叠号").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const enAppLabel = "Diehao";
+const appLabel = (productName || "AgenKu").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 cpSync(source, destination, { recursive: true });
 
@@ -17,12 +16,15 @@ const replaceLabels = (xml, label) =>
     (_match, openingTag, closingTag) => `${openingTag}"${label}"${closingTag}`,
   );
 
-const defaultStrings = replaceLabels(strings, enAppLabel);
+const defaultStrings = replaceLabels(strings, appLabel);
 if (defaultStrings !== strings) {
   writeFileSync(stringsPath, defaultStrings);
 }
 
-const zhDir = new URL("values-zh/", destination);
-mkdirSync(zhDir, { recursive: true });
-const zhStringsPath = new URL("strings.xml", zhDir);
-writeFileSync(zhStringsPath, replaceLabels(strings, zhAppLabel));
+// Keep the app name identical in every locale, including Indonesian
+// (legacy "in" resource qualifier) and Chinese.
+for (const qualifier of ["values-in", "values-id", "values-zh"]) {
+  const dir = new URL(`${qualifier}/`, destination);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(new URL("strings.xml", dir), replaceLabels(strings, appLabel));
+}
