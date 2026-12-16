@@ -494,8 +494,9 @@ pub fn parse_wireguard_conf(text: &str) -> Result<WireGuardConfig, String> {
   if peers.is_empty() {
     return Err("Konfigurasi tidak lengkap: bagian [Peer] tidak ditemukan.".to_string());
   }
+  let peer_count = peers.len();
   for (i, peer) in peers.iter_mut().enumerate() {
-    let label = if peers.len() > 1 {
+    let label = if peer_count > 1 {
       format!("Peer {}", i + 1)
     } else {
       "Peer".to_string()
