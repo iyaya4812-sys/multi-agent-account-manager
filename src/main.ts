@@ -1628,11 +1628,25 @@ const ICON_WIN_MIN = `<svg width="10" height="10" viewBox="0 0 12 12" stroke="cu
 const ICON_WIN_MAX = `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="2.5" width="7" height="7" rx="0.8"/></svg>`;
 const ICON_WIN_CLOSE = `<svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>`;
 const ICON_DASHBOARD = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>`;
-const ICON_TOOLS = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`;
 const ICON_TEMPLATE = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
 const ICON_HISTORY = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`;
 const ICON_BRAIN = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>`;
 const ICON_NOTEBOOK_SM = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="15" y2="7"/></svg>`;
+
+const ICON_PAPERCLIP = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(45deg)"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>`;
+const ICON_MIC = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>`;
+const ICON_SEND = `<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.85 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>`;
+const ICON_CAMERA = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+const ICON_IMAGE = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>`;
+const ICON_FILE = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>`;
+const ICON_AUDIO = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
+const ICON_LOCATION = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+const ICON_BOT = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/><path d="M9.5 17.5h5"/></svg>`;
+const ICON_WRENCH = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>`;
+const ICON_GROUP_PLUS = `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>`;
+const ICON_BACK = `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`;
+const ICON_SEARCH_LG = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>`;
+const ICON_MOON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 
 const CUSTOM_SITE_PRESETS: Array<{ name: string; shortName: string; entryUrl: string; allowedHosts: string }> = [
   { name: "ChatGPT", shortName: "GPT", entryUrl: "https://chatgpt.com/", allowedHosts: "auth.openai.com, openai.com" },
@@ -2026,6 +2040,37 @@ let mobileQuickMenuOpen = false;
 let mobileContactQuery = "";
 let mobileMessagesQuery = "";
 let mobileGroupToolsOpen = false;
+type MobileListFilter = "all" | "groups" | "agents";
+let mobileListFilter: MobileListFilter = "all";
+let mobileSearchOpen = false;
+let mobileAttachMenuFor: "group" | "direct" | null = null;
+let mobileGroupInfoOpen = false;
+type MobileTurnMode = "turn" | "order" | "mention";
+const AK_GROUP_META_KEY = "agenku.groupMeta.v1";
+const AK_MSG_META_KEY = "agenku.msgMeta.v1";
+const AK_TURN_KEY = "agenku.turn.v1";
+interface AkGroupMeta { admins: string[]; permMembers: boolean; permPin: boolean; log: string[] }
+interface AkMsgMeta { reaction?: string; pinned?: boolean; starred?: boolean }
+function akLoadJson<T>(key: string, fallback: T): T {
+  try { const raw = localStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : fallback; } catch { return fallback; }
+}
+function akSaveJson(key: string, value: unknown): void {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* abaikan */ }
+}
+const akGroupMeta: Record<string, AkGroupMeta> = akLoadJson(AK_GROUP_META_KEY, {});
+const akMsgMeta: Record<string, AkMsgMeta> = akLoadJson(AK_MSG_META_KEY, {});
+const akTurnState: Record<string, { mode: MobileTurnMode; idx: number }> = akLoadJson(AK_TURN_KEY, {});
+function akMetaFor(groupId: string): AkGroupMeta {
+  if (!akGroupMeta[groupId]) akGroupMeta[groupId] = { admins: [], permMembers: true, permPin: false, log: [] };
+  return akGroupMeta[groupId];
+}
+function akMsgKey(convKey: string, msgId: string): string { return `${convKey}:${msgId}`; }
+function akTurnFor(groupId: string): { mode: MobileTurnMode; idx: number } {
+  if (!akTurnState[groupId]) akTurnState[groupId] = { mode: "turn", idx: 0 };
+  return akTurnState[groupId];
+}
+let akVoiceState: { target: "group" | "direct"; startedAt: number; timer: number | null; recorder: MediaRecorder | null; chunks: Blob[]; stream: MediaStream | null } | null = null;
+
 let toolsGroupId: string | null = null;
 let toolsSearchQuery = "";
 const MOBILE_COLLAPSED_GROUPS_KEY = "maam.mobile.collapsedGroups";
@@ -3653,7 +3698,8 @@ function resolveEffectiveChatFilter(pills: ChatFilterPill[]): string {
 
 function matchesChatFilterForHit(hit: GlobalSearchHit, filter: string): boolean {
   if (filter === "all") return true;
-  if (filter === "group") return hit.kind === "group";
+  if (filter === "group" || filter === "groups") return hit.kind === "group";
+  if (filter === "agents") return hit.kind !== "group" && hit.providerId === "muse";
   if (filter === "external") {
     return hit.kind !== "group" && (hit.providerId === "api" || hit.providerId === "cli");
   }
@@ -4866,7 +4912,7 @@ function formatChatDividerTime(ms: number): string {
   const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const targetStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const diffDays = Math.round((todayStart - targetStart) / 86_400_000);
-  if (diffDays === 0) return timeStr;
+  if (diffDays === 0) return t("今天");
   if (diffDays === 1) return t("昨天 {0}", timeStr);
   if (sameYear) return t("{0}月{1}日 {2}", d.getMonth() + 1, d.getDate(), timeStr);
   return t("{0}年{1}月{2}日 {3}", d.getFullYear(), d.getMonth() + 1, d.getDate(), timeStr);
@@ -9287,7 +9333,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
   `;
 }
 
-function renderAccountRowHtml(
+export function renderAccountRowHtml(
   state: ManagerSnapshot,
   acc: AccountRecord,
   idx: number,
@@ -9475,6 +9521,7 @@ function renderAccountRowHtml(
   `;
 }
 
+
 function renderConflictsHtml(state: ManagerSnapshot): string {
   return state.conflicts
     .map(
@@ -9541,7 +9588,7 @@ function renderTokenBar(acc: AccountRecord): string {
     </div>`;
 }
 
-function renderAgentSummaryCard(state: ManagerSnapshot): string {
+export function renderAgentSummaryCard(state: ManagerSnapshot): string {
   const accs = museAccounts(state);
   if (accs.length === 0) {
     return `
@@ -9576,6 +9623,7 @@ function renderAgentSummaryCard(state: ManagerSnapshot): string {
       </div>
     </section>`;
 }
+
 
 function toolsSelectedGroup(state: ManagerSnapshot) {
   return (
@@ -9651,42 +9699,34 @@ function renderMobileToolsTab(state: ManagerSnapshot): string {
       ].join("")
     : "";
   const dis = group ? "" : "disabled";
+  const toolRow = (action: string, icon: string, titleKey: string, subKey: string, disabled = "") =>
+    `<button class="ak-tool-row" data-tool-action="${action}" type="button" ${disabled}><span class="ak-tool-ico">${icon}</span><span class="ak-tool-text"><b>${tHtml(titleKey)}</b><small>${tHtml(subKey)}</small></span><span class="ak-tool-chev">›</span></button>`;
   return `
-    <div class="mobile-im-header wx-mob-header ak-header">
-      <div class="ak-header-text">
-        <div class="mobile-im-title">AgenKu</div>
-        <div class="ak-header-sub">${tHtml("工具")}</div>
+    <div class="mobile-im-header wx-mob-header ak-header ak-wa-header">
+      <div class="ak-header-row">
+        <div class="ak-header-text"><div class="mobile-im-title">AgenKu</div><div class="ak-header-sub">${tHtml("工具")}</div></div>
+        <div class="mobile-im-header-actions"><button id="ak-theme-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("深色模式")}" aria-label="${tHtml("深色模式")}">${ICON_MOON}</button></div>
       </div>
     </div>
     <div class="mobile-im-scroll ak-tools-scroll">
-      <section class="ak-card">
-        <div class="ak-card-head"><h3>${tHtml("选择群聊")}</h3>
-          <button class="ak-see-all" data-tool-action="create-group" type="button">+ ${tHtml("新建群聊")}</button>
-        </div>
-        ${state.groupChats.length ? `<div class="ak-chip-row">${groupChips}</div>` : `<p class="ak-muted">${tHtml("暂无群聊，先创建一个吧")}</p>`}
+      <div class="ak-section-head"><h3>${tHtml("群聊工具标题")}</h3><p>${group ? escapeHtml(group.name) : tHtml("暂无群聊，先创建一个吧")}</p></div>
+      ${state.groupChats.length ? `<div class="ak-chip-row ak-tools-groups">${groupChips}</div>` : ""}
+      <section class="ak-card ak-tool-list">
+        ${toolRow("create-group", ICON_GROUP_PLUS, "新建群聊工具", "其他群聊")}
+        ${toolRow("group-info", ICON_GROUP, "信息与群成员", "管理员与成员", dis)}
+        ${toolRow("summarize", ICON_NOTEBOOK_SM, "总结", "总结群聊", dis)}
+        ${toolRow("conclusion", ICON_PIN, "共同结论工具", "共同决定", dis)}
+        ${toolRow("search", ICON_SEARCH_LG, "搜索消息", "在群聊中搜索", dis)}
+        ${toolRow("export", ICON_EXPORT, "导出工具", "下载聊天记录", dis)}
       </section>
-      ${
-        group
-          ? `
+      ${group ? `
       <section class="ak-card">
         <div class="ak-card-head"><h3>${tHtml("群成员")} · ${escapeHtml(group.name)}</h3></div>
         <div class="ak-member-list">${membersHtml}</div>
         <div class="ak-btn-row">
-          <button class="ak-primary-btn" data-edit-group-id="${escapeHtml(group.id)}" type="button">+ ${tHtml("添加成员")}</button>
+          <button class="ak-primary-btn" data-tool-action="group-info" type="button">+ ${tHtml("添加成员")}</button>
           <button class="ak-ghost-btn" data-group-roles-btn="${escapeHtml(group.id)}" type="button">${tHtml("成员角色")}</button>
           <button class="ak-ghost-btn" data-select-group-id="${escapeHtml(group.id)}" type="button">${tHtml("打开群聊")}</button>
-        </div>
-        <p class="ak-muted">${tHtml("选择要加入群聊的 Muse 智能体")}</p>
-      </section>
-      <section class="ak-card">
-        <div class="ak-card-head"><h3>${tHtml("群聊工具")}</h3></div>
-        <div class="ak-tools-grid">
-          <button class="ak-tool-btn" data-tool-action="summarize" type="button" ${dis}>${tHtml("总结群聊")}</button>
-          <button class="ak-tool-btn" data-tool-action="conclusion" type="button" ${dis}>${tHtml("共同结论")}</button>
-          <button class="ak-tool-btn" data-tool-action="save-note" type="button" ${dis}>${tHtml("保存重要消息")}</button>
-          <button class="ak-tool-btn" data-tool-action="export" type="button" ${dis}>${tHtml("导出聊天记录")}</button>
-          <button class="ak-tool-btn" data-tool-action="notes" type="button">${tHtml("笔记")} (${(state.notes ?? []).length})</button>
-          <button class="ak-tool-btn" data-tool-action="create-group" type="button">+ ${tHtml("新建群聊")}</button>
         </div>
       </section>
       <section class="ak-card">
@@ -9698,17 +9738,11 @@ function renderMobileToolsTab(state: ManagerSnapshot): string {
         ${hitsHtml}
       </section>
       <section class="ak-card">
-        <div class="ak-card-head"><h3>${tHtml("常用指令")}</h3></div>
+        <div class="ak-card-head"><h3>${tHtml("常用指令工具")}</h3></div>
         <p class="ak-muted">${tHtml("点按后会填入群聊输入框")}</p>
         <div class="ak-chip-row">${templatesHtml}</div>
-      </section>
-      <section class="ak-card">
-        <div class="ak-card-head"><h3>${tHtml("提及快捷方式")}</h3></div>
-        <p class="ak-muted">${tHtml("点按后会填入群聊输入框")}</p>
         <div class="ak-chip-row">${mentionHtml}</div>
-      </section>`
-          : ""
-      }
+      </section>` : ""}
     </div>
   `;
 }
@@ -9734,7 +9768,7 @@ function renderMobileQuickMenu(state: ManagerSnapshot): string {
 function renderMobileMessagesTab(state: ManagerSnapshot): string {
   const conflictsHtml = renderConflictsHtml(state);
   const q = mobileMessagesQuery.trim().toLowerCase();
-  const effectiveFilter = "all";
+  const effectiveFilter = mobileListFilter;
   const providerMap = new Map(state.providers.map((p) => [p.id, p]));
   const directChatMap = new Map(
     (state.cueDirectChats ?? []).map((c) => [`${c.providerId ?? "cue"}:${c.accountUuid}`, c])
@@ -9752,7 +9786,7 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
   const canDragMobChatRow = (isPinned: boolean) =>
     !q && state.conflicts.length === 0 && (isPinned || desktopChatSortMode === "manual");
 
-  if (effectiveFilter === "all" || effectiveFilter === "group") {
+  if (effectiveFilter === "all" || effectiveFilter === "groups") {
     for (const g of state.groupChats) {
     const memberNames = g.members
       .map((m) => resolveMemberMeta(state, m).alias)
@@ -9812,6 +9846,7 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
             </div>
             <div class="wx-chat-sub">
               <span class="wx-chat-preview ${hasNeedsAuth ? "warn" : ""}">${escapeHtml(preview)}</span>
+              <span class="ak-row-kind">${tHtml("群 · 你是管理员")}</span>
               <button class="wx-pin-btn ${pinned ? "pinned" : ""}" data-desktop-pin-id="${escapeHtml(id)}" title="${pinned ? t("取消置顶") : t("置顶会话")}" type="button">${pinned ? t("已置顶") : t("置顶")}</button>
             </div>
           </div>
@@ -9823,6 +9858,7 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
   }
 
   for (const prov of state.providers) {
+    if (effectiveFilter === "groups") break;
     if (!prov.enabled || prov.id !== "muse") continue;
     const provAccs = state.accounts.filter((a) => a.providerId === prov.id);
     for (const acc of provAccs) {
@@ -9890,8 +9926,8 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
           </div>
           <div class="wx-chat-body">
             <div class="wx-chat-top">
-              <span class="wx-chat-name">${escapeHtml(localizeAccountAlias(acc.alias))}</span>
-              <span class="wx-brand-tag ${lightweight ? "proto" : "web"}">${escapeHtml(localizeProviderShortName(prov))}${lightweight ? t(" ⚡协议") : t(" · 网页")}</span>
+              <span class="wx-chat-name">${escapeHtml(localizeAccountAlias(acc.alias))} <small class="ak-name-role">· ${escapeHtml(agentRoleLabel(state, acc))}</small></span>
+              <span class="wx-brand-tag ak-hide-mobile ${lightweight ? "proto" : "web"}">${escapeHtml(localizeProviderShortName(prov))}${lightweight ? t(" ⚡协议") : t(" · 网页")}</span>
               ${timeText ? `<span class="wx-chat-time">${escapeHtml(timeText)}</span>` : ""}
             </div>
             <div class="wx-chat-sub">
@@ -9905,70 +9941,13 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
                 }
               </span>
             </div>
-            ${renderSidebarQuotaStrip(acc, sidebarQuota)}
+            <div class="ak-row-tokenline">${(() => { const pct = remainingTokenPct(acc); return pct === null ? `<span class="ak-row-kind">${tHtml("私聊")} · ${tHtml("额度待同步")}</span>` : `<span class="ak-row-kind">${tHtml("私聊 · 剩余令牌 {0}%", pct)}${pct <= 15 ? ` <b class="ak-token-warn">⚠ ${tHtml("令牌即将用完")}</b>` : pct <= 35 ? ` <b class="ak-token-warn low">⚠ ${tHtml("令牌不足")}</b>` : ""}</span><span class="ak-token-bar ${tokenToneClass(pct)}"><i style="width:${pct}%"></i></span>`; })()}</div>
           </div>
           ${canDragMobChatRow(pinned) ? `<button class="mob-drag-handle" data-mob-chat-drag-id="${escapeHtml(id)}" data-mob-chat-pinned="${pinned ? "1" : "0"}" title="${tHtml("长按拖动排序")}" aria-label="${tHtml("长按拖动排序")}" type="button">${ICON_GRIP_SIX}</button>` : ""}
         </div>
       `,
     });
     }
-  }
-
-  for (const ext of state.externalAgents ?? []) {
-    if (effectiveFilter !== "all" && effectiveFilter !== "external") continue;
-    const pid: ProviderId = ext.kind === "openai_api" ? "api" : "cli";
-    if (
-      q &&
-      !ext.name.toLowerCase().includes(q) &&
-      !(ext.model ?? "").toLowerCase().includes(q) &&
-      !(ext.command ?? "").toLowerCase().includes(q)
-    ) {
-      continue;
-    }
-    const directChat = directChatMap.get(`${pid}:${ext.id}`);
-    const lastMsg = directChat?.messages[directChat.messages.length - 1];
-    const unread = getUnreadCount(unreadKeyForAccount(pid, ext.id));
-    const preview = lastMsg
-      ? lastMsg.role === "user"
-        ? t("我: {0}", lastMsg.content)
-        : lastMsg.content.trim() ||
-          (lastMsg.status === "error" ? t("[失败] {0}", lastMsg.error ?? t("发送失败")) : t("正在回复…"))
-      : ext.kind === "openai_api"
-        ? ext.model || ext.baseUrl || "OpenAI API"
-        : `${ext.command} ${ext.args.join(" ")}`.trim() || t("本地 CLI");
-    const timeText = lastMsg ? formatShortTime(lastMsg.createdAtMs) : "";
-    const id = `ext:${pid}:${ext.id}`;
-    const pinned = desktopPinnedIds.has(id);
-    const activityMs = lastMsg?.createdAtMs ?? 0;
-
-    entries.push({
-      id,
-      pinned,
-      orderRank: 2,
-      timeMs: lastMsg?.createdAtMs ?? ext.createdAtMs,
-      activityMs,
-      html: `
-        <div class="wx-chat-row wx-mob-chat-row ${pinned ? "pinned" : ""}" data-mobile-ext-chat-id="${escapeHtml(ext.id)}" data-chat-entry-id="${escapeHtml(id)}" data-chat-pinned="${pinned ? "1" : "0"}">
-          <div class="wx-chat-avatar wx-ext-avatar">
-            <span>${escapeHtml(Array.from(ext.name.trim())[0] || "A")}</span>
-            ${renderUnreadBadgeHtml(unread)}
-          </div>
-          <div class="wx-chat-body">
-            <div class="wx-chat-top">
-              <span class="wx-chat-name">${escapeHtml(ext.name)}</span>
-              <span class="wx-brand-tag ext">${ext.kind === "openai_api" ? "API" : "CLI"}</span>
-              ${renderExternalAgentLocationBadges(state, ext)}
-              ${timeText ? `<span class="wx-chat-time">${escapeHtml(timeText)}</span>` : ""}
-            </div>
-            <div class="wx-chat-sub">
-              <span class="wx-chat-preview">${escapeHtml(preview)}</span>
-              <button class="wx-pin-btn ${pinned ? "pinned" : ""}" data-desktop-pin-id="${escapeHtml(id)}" title="${pinned ? t("取消置顶") : t("置顶会话")}" type="button">${pinned ? t("已置顶") : t("置顶")}</button>
-            </div>
-          </div>
-          ${canDragMobChatRow(pinned) ? `<button class="mob-drag-handle" data-mob-chat-drag-id="${escapeHtml(id)}" data-mob-chat-pinned="${pinned ? "1" : "0"}" title="${tHtml("长按拖动排序")}" aria-label="${tHtml("长按拖动排序")}" type="button">${ICON_GRIP_SIX}</button>` : ""}
-        </div>
-      `,
-    });
   }
 
   sortChatEntries(entries);
@@ -10038,241 +10017,72 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
   const onlineCount = museAccounts(state).filter(
     (a) => resolveAccountPresence(state, a).state !== "offline"
   ).length;
+  void onlineCount;
+  const tabBtn = (id: MobileListFilter, labelKey: string) =>
+    `<button class="ak-top-tab ${mobileListFilter === id ? "active" : ""}" data-mobile-list-filter="${id}" type="button">${tHtml(labelKey)}</button>`;
   return `
-    <div class="mobile-im-header wx-mob-header ak-header">
-      <div class="ak-header-text">
-        <div class="mobile-im-title">AgenKu</div>
-        <div class="ak-header-sub">${tHtml("群聊进行中")}</div>
-        <div class="ak-header-online"><i></i>${tHtml("{0} 位智能体在线", onlineCount)}</div>
+    <div class="mobile-im-header wx-mob-header ak-header ak-wa-header">
+      <div class="ak-header-row">
+        <div class="ak-header-text">
+          <div class="mobile-im-title">AgenKu</div>
+          <div class="ak-header-sub">${tHtml("{0} 位智能体在线", onlineCount)}</div>
+        </div>
+        <div class="mobile-im-header-actions">
+          <button id="mobile-search-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("搜索")}" aria-label="${tHtml("搜索")}">${ICON_SEARCH_LG}</button>
+          <button id="ak-theme-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("深色模式")}" aria-label="${tHtml("深色模式")}">${ICON_MOON}</button>
+        </div>
       </div>
-      <div class="mobile-im-header-actions">
-        <button id="mobile-chat-sort-toggle-btn" class="ghost-icon-btn mobile-sort-btn ${desktopChatSortMode === "recent" ? "active" : ""}" data-chat-sort-toggle="1" type="button" title="${desktopChatSortMode === "recent" ? tHtml("当前：新消息置前（点击切回固定顺序）") : tHtml("当前：固定顺序，可拖动排序（点击切为新消息置前）")}" aria-label="${tHtml("消息列表排序")}">${ICON_SORT}<span>${desktopChatSortMode === "recent" ? tHtml("最近") : tHtml("固定")}</span></button>
-        <button id="mobile-quick-menu-btn" class="ghost-icon-btn mobile-plus-btn" type="button" title="${tHtml("快捷菜单")}" aria-label="${tHtml("快捷菜单")}">${ICON_PLUS}</button>
+      <div class="ak-top-tabs">
+        ${tabBtn("all", "聊天")}
+        ${tabBtn("groups", "群聊")}
+        ${tabBtn("agents", "智能体")}
       </div>
       ${renderMobileQuickMenu(state)}
     </div>
+    ${mobileSearchOpen || mobileMessagesQuery ? `
     <div class="mobile-search-bar wx-mob-search-bar">
       <span class="mobile-search-icon">${ICON_SEARCH}</span>
       <input id="mobile-messages-search" class="mobile-search-input" type="search" placeholder="${tHtml("搜索对话、账号或群聊")}" value="${escapeHtml(mobileMessagesQuery)}" />
       ${mobileMessagesQuery ? `<button id="mobile-messages-search-clear" class="mini-link-btn" type="button">${tHtml("清空")}</button>` : ""}
-    </div>
+    </div>` : ""}
     ${conflictsHtml}
-    <div class="mobile-im-scroll">${q ? "" : renderAgentSummaryCard(state)}${bodyHtml}</div>
+    <div class="mobile-im-scroll ak-list-scroll">${bodyHtml}</div>
+    <button id="ak-fab-create-group" class="ak-fab" type="button" title="${tHtml("新建群聊")}" aria-label="${tHtml("新建群聊")}">${ICON_GROUP_PLUS}</button>
   `;
 }
 
 function renderMobileContactsTab(state: ManagerSnapshot): string {
   const conflictsHtml = renderConflictsHtml(state);
-  const query = mobileContactQuery.trim().toLowerCase();
-  const forceExpand = query.length > 0;
-  const enabledProviders = state.providers.filter((p) => p.enabled && p.id === "muse");
-
-  const filteredGroups = query
-    ? state.groupChats.filter((g) => g.name.toLowerCase().includes(query))
-    : state.groupChats;
-  const groupsCollapsed = !forceExpand && mobileCollapsedGroups.has("groups");
-  const groupsHtml = `
-    <div class="qq-section">
-      <div class="qq-section-head" data-toggle-qq-group="groups">
-        <span class="qq-chevron ${groupsCollapsed ? "collapsed" : ""}">▾</span>
-        <span class="qq-section-icon">${ICON_GROUP}</span>
-        <span class="qq-section-title">${tHtml("我的群聊")}</span>
-        <span class="qq-section-count">${filteredGroups.length}</span>
-        <button id="create-group-btn" class="qq-head-add-btn" type="button" title="${tHtml("创建群聊")}" aria-label="${tHtml("创建群聊")}">${ICON_PLUS}</button>
-      </div>
-      ${
-        groupsCollapsed
-          ? ""
-          : `<div class="qq-section-body">
-              ${
-                filteredGroups.length === 0
-                  ? `<div class="qq-empty-hint">${query ? t("无匹配群聊") : t("暂无群聊，点击右侧 + 创建")}</div>`
-                  : filteredGroups
-                      .map((g, gIdx) => {
-                        const active = state.activeGroupId === g.id;
-                        const hasNeedsAuth = groupHasNeedsAuth(g);
-                        const canReorderMobGroups = !query && filteredGroups.length > 1;
-                        const avatarStack = g.members
-                          .slice(0, 3)
-                          .map((m) => {
-                            const meta = resolveMemberMeta(state, m);
-                            return renderMemberAvatarNode(
-                              state,
-                              meta.acc,
-                              meta.alias || t("成员"),
-                              "group-mini-avatar",
-                              meta.ext?.kind
-                            );
-                          })
-                          .join("");
-                        return `
-                          <div class="group-row qq-group-item ${active ? "active" : ""}" data-select-group-id="${escapeHtml(g.id)}">
-                            <div class="group-avatar-stack">
-                              ${avatarStack || `<div class="avatar custom group-mini-avatar">${tHtml("群")}</div>`}
-                            </div>
-                            <div class="group-row-meta">
-                              <div class="group-row-top">
-                                <span class="account-alias">${escapeHtml(g.name)}</span>
-                                <span class="group-count-pill">${tHtml("{0}人", g.members.length)}</span>
-                                ${hasNeedsAuth ? `<span class="quota-warning-badge low">${tHtml("待授权")}</span>` : ""}
-                              </div>
-                            </div>
-                            <div class="row-ops">
-                              ${canReorderMobGroups ? `
-                                <div class="reorder-stack">
-                                  <button class="reorder-btn" data-move-group-id="${escapeHtml(g.id)}" data-move-dir="up" title="${tHtml("上移")}" aria-label="${tHtml("上移")}" type="button" ${gIdx === 0 ? "disabled" : ""}>▲</button>
-                                  <button class="reorder-btn" data-move-group-id="${escapeHtml(g.id)}" data-move-dir="down" title="${tHtml("下移")}" aria-label="${tHtml("下移")}" type="button" ${gIdx === filteredGroups.length - 1 ? "disabled" : ""}>▼</button>
-                                </div>
-                              ` : ""}
-                              <button class="action-icon-btn" data-edit-group-id="${escapeHtml(g.id)}" title="${tHtml("编辑群成员与名称")}" type="button">${ICON_EDIT}</button>
-                              <button class="action-icon-btn danger" data-delete-group-id="${escapeHtml(g.id)}" title="${tHtml("删除群聊")}" type="button">${ICON_TRASH}</button>
-                            </div>
-                          </div>
-                        `;
-                      })
-                      .join("")
-              }
-            </div>`
-      }
-    </div>
-  `;
-
-  const providerSectionsHtml = enabledProviders
-    .map((p, pIdx) => {
-      const groupKey = `provider:${p.id}`;
-      const allProviderAccs = state.accounts.filter((a) => a.providerId === p.id);
-      const filteredAccs = query
-        ? allProviderAccs.filter(
-            (a) =>
-              a.alias.toLowerCase().includes(query) ||
-              (a.quotaText ?? "").toLowerCase().includes(query)
-          )
-        : allProviderAccs;
-      if (query && filteredAccs.length === 0) return "";
-      const collapsed = !forceExpand && mobileCollapsedGroups.has(groupKey);
-      const authedCount = allProviderAccs.filter((a) => a.authState === "authenticated").length;
-      const countText =
-        allProviderAccs.length > 0 ? `${authedCount}/${allProviderAccs.length}` : "0";
-      const canReorderMobProv = !query && enabledProviders.length > 1;
-      const canReorderMobAccs = !query && state.conflicts.length === 0 && filteredAccs.length > 1;
-      return `
-        <div class="qq-section">
-          <div class="qq-section-head" data-toggle-qq-group="${escapeHtml(groupKey)}">
-            <span class="qq-chevron ${collapsed ? "collapsed" : ""}">▾</span>
-            <span class="qq-section-logo">${renderProviderLogo(p, "qq-logo-img")}</span>
-            <span class="qq-section-title">${escapeHtml(localizeProviderName(p))}</span>
-            <span class="qq-section-count">${countText}</span>
-            ${canReorderMobProv ? `
-              <div class="reorder-stack section-reorder-stack">
-                <button class="reorder-btn" data-move-provider-id="${escapeHtml(p.id)}" data-move-dir="up" title="${tHtml("上移")}" aria-label="${tHtml("上移")}" type="button" ${pIdx === 0 ? "disabled" : ""}>▲</button>
-                <button class="reorder-btn" data-move-provider-id="${escapeHtml(p.id)}" data-move-dir="down" title="${tHtml("下移")}" aria-label="${tHtml("下移")}" type="button" ${pIdx === enabledProviders.length - 1 ? "disabled" : ""}>▼</button>
-              </div>
-            ` : ""}
-            ${p.isCustom ? `<button class="qq-head-add-btn danger" data-delete-custom-provider="${escapeHtml(p.id)}" type="button" title="${tHtml("删除自定义站点")}">${ICON_TRASH}</button>` : ""}
-            <button class="qq-head-add-btn ${isUnsupportedProvider(p) ? "is-unsupported" : ""}" data-quick-add-provider="${escapeHtml(p.id)}" type="button" title="${isUnsupportedProvider(p) ? tHtml("暂未支持") : tHtml("新增 {0} 账号", escapeHtml(localizeProviderShortName(p)))}" aria-label="${tHtml("新增账号")}" ${isUnsupportedProvider(p) ? `disabled aria-disabled="true"` : ""}>${ICON_PLUS}</button>
-          </div>
-          ${
-            collapsed
-              ? ""
-              : `<div class="qq-section-body">
-                  ${
-                    filteredAccs.length === 0
-                      ? `<div class="qq-empty-hint">${tHtml("暂无账号，点击右侧 + 新增")}</div>`
-                      : filteredAccs
-                          .map((acc, idx) =>
-                            renderAccountRowHtml(
-                              state,
-                              acc,
-                              idx,
-                              filteredAccs.length,
-                              true,
-                              canReorderMobAccs,
-                              supportsAccountProxy(state.platform),
-                              false
-                            )
-                          )
-                          .join("")
-                  }
-                </div>`
-          }
+  const accs = museAccounts(state);
+  const rows = accs.map((acc) => {
+    const presence = resolveAccountPresence(state, acc);
+    const av = resolveAccountAvatarUrl(acc);
+    const pct = remainingTokenPct(acc);
+    return `
+      <div class="wx-chat-row wx-mob-chat-row ak-agent-row" data-provider-id="${escapeHtml(acc.providerId)}" data-switch-uuid="${escapeHtml(acc.uuid)}">
+        <div class="wx-chat-avatar">${av ? `<img src="${escapeHtml(av)}" alt="" class="wx-avatar-img" draggable="false" />` : `<span>${escapeHtml(computeAvatarText(acc))}</span>`}${renderPresencePip(presence)}</div>
+        <div class="wx-chat-body">
+          <div class="wx-chat-top"><span class="wx-chat-name">${escapeHtml(localizeAccountAlias(acc.alias))}</span><span class="wx-chat-time">${presence.state === "offline" ? escapeHtml(presence.label) : tHtml("在线")}</span></div>
+          <div class="wx-chat-sub"><span class="wx-chat-preview">${escapeHtml(agentRoleLabel(state, acc))} · ${tHtml("点按智能体开始私聊")}</span></div>
+          <div class="ak-row-tokenline">${pct === null ? `<span class="ak-row-kind">${tHtml("私聊")} · ${tHtml("额度待同步")}</span>` : `<span class="ak-row-kind">${tHtml("剩余令牌")} ${pct}%${pct <= 15 ? ` <b class="ak-token-warn">⚠ ${tHtml("令牌即将用完")}</b>` : pct <= 35 ? ` <b class="ak-token-warn low">⚠ ${tHtml("令牌不足")}</b>` : ""}</span><span class="ak-token-bar ${tokenToneClass(pct)}"><i style="width:${pct}%"></i></span>`}</div>
         </div>
-      `;
-    })
-    .join("");
-
-  const extAgents = state.externalAgents ?? [];
-  const filteredExts = query
-    ? extAgents.filter(
-        (e) =>
-          e.name.toLowerCase().includes(query) ||
-          (e.model ?? "").toLowerCase().includes(query)
-      )
-    : extAgents;
-  const extCollapsed = !forceExpand && mobileCollapsedGroups.has("external");
-  const extSectionHtml =
-    query && filteredExts.length === 0
-      ? ""
-      : `
-        <div class="qq-section">
-          <div class="qq-section-head" data-toggle-qq-group="external">
-            <span class="qq-chevron ${extCollapsed ? "collapsed" : ""}">▾</span>
-            <span class="qq-section-icon">${ICON_USER_PLUS}</span>
-            <span class="qq-section-title">${tHtml("API / CLI 成员")}</span>
-            <span class="qq-section-count">${filteredExts.length}</span>
-            <button id="manage-external-agents-btn" class="qq-head-manage-btn" type="button">${tHtml("管理")}</button>
-          </div>
-          ${
-            extCollapsed
-              ? ""
-              : `<div class="qq-section-body">
-                  ${
-                    filteredExts.length === 0
-                      ? `<div class="qq-empty-hint">${tHtml("暂无外部成员，点击「管理」添加 OpenAI API")}</div>`
-                      : filteredExts
-                          .map(
-                            (ext) => `
-                            <div class="im-chat-row qq-ext-item" data-mobile-ext-chat-id="${escapeHtml(ext.id)}">
-                              <div class="avatar-wrap">${renderMemberAvatarNode(state, undefined, ext.name, "", ext.kind)}</div>
-                              <div class="im-chat-main">
-                                <div class="im-chat-top">
-                                  <span class="im-chat-name">${escapeHtml(ext.name)}</span>
-                                  <span class="group-count-pill">${ext.kind === "openai_api" ? "API" : "CLI"}</span>
-                                  ${renderExternalAgentLocationBadges(state, ext)}
-                                </div>
-                                <div class="im-chat-preview">${escapeHtml(ext.kind === "openai_api" ? `${ext.model} · ${ext.baseUrl}` : `${ext.command} ${ext.args.join(" ")}`.trim())}</div>
-                              </div>
-                            </div>
-                          `
-                          )
-                          .join("")
-                  }
-                </div>`
-          }
-        </div>
-      `;
-
-  void extSectionHtml;
+      </div>`;
+  }).join("");
   return `
-    <div class="mobile-im-header wx-mob-header ak-header">
-      <div class="ak-header-text"><div class="mobile-im-title">AgenKu</div><div class="ak-header-sub">${tHtml("智能体")}</div></div>
-      <div class="mobile-im-header-actions">
-        <button id="mobile-quick-menu-btn" class="ghost-icon-btn mobile-plus-btn" type="button" title="${tHtml("快捷菜单")}" aria-label="${tHtml("快捷菜单")}">${ICON_PLUS}</button>
+    <div class="mobile-im-header wx-mob-header ak-header ak-wa-header">
+      <div class="ak-header-row">
+        <div class="ak-header-text"><div class="mobile-im-title">AgenKu</div><div class="ak-header-sub">${tHtml("智能体")}</div></div>
+        <div class="mobile-im-header-actions">
+          <button id="ak-theme-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("深色模式")}" aria-label="${tHtml("深色模式")}">${ICON_MOON}</button>
+        </div>
       </div>
-      ${renderMobileQuickMenu(state)}
-    </div>
-    <div class="mobile-search-bar wx-mob-search-bar">
-      <span class="mobile-search-icon">${ICON_SEARCH}</span>
-      <input id="mobile-contact-search" class="mobile-search-input" type="search" placeholder="${tHtml("搜索账号或群聊")}" value="${escapeHtml(mobileContactQuery)}" />
-      ${mobileContactQuery ? `<button id="mobile-contact-search-clear" class="mini-link-btn" type="button">${tHtml("清空")}</button>` : ""}
     </div>
     ${conflictsHtml}
-    <div class="mobile-im-scroll">
-      ${query ? "" : renderAgentSummaryCard(state)}
-      <div class="qq-group-list">
-        ${groupsHtml}
-        ${providerSectionsHtml}
-      </div>
+    <div class="mobile-im-scroll ak-list-scroll">
+      <div class="ak-section-head"><h3>${tHtml("我的 Muse 智能体")}</h3><p>${tHtml("点按智能体开始私聊")}</p></div>
+      ${accs.length ? `<div class="im-chat-list wx-mob-chat-list">${rows}</div>` : `<div class="empty-list"><div>${tHtml("还没有 Muse 账号")}</div></div>`}
     </div>
+    <button class="ak-fab" data-quick-add-provider="muse" type="button" title="${tHtml("添加 Muse 账号")}" aria-label="${tHtml("添加 Muse 账号")}">${ICON_USER_PLUS}</button>
   `;
 }
 
@@ -10283,17 +10093,37 @@ function renderMobileMeTab(state: ManagerSnapshot): string {
   const extCount = (state.externalAgents ?? []).length;
 
   return `
-    <div class="mobile-im-header wx-mob-header ak-header">
-      <div class="ak-header-text"><div class="mobile-im-title">AgenKu</div><div class="ak-header-sub">${tHtml("我")}</div></div>
+    <div class="mobile-im-header wx-mob-header ak-header ak-wa-header">
+      <div class="ak-header-row">
+        <div class="ak-header-text"><div class="mobile-im-title">AgenKu</div><div class="ak-header-sub">${tHtml("我")}</div></div>
+        <div class="mobile-im-header-actions"><button id="ak-theme-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("深色模式")}" aria-label="${tHtml("深色模式")}">${ICON_MOON}</button></div>
+      </div>
     </div>
     <div class="mobile-im-scroll">
       <div class="me-scroll-content">
-        <div class="me-profile-card">
-          ${renderAppLogoSvg("me-profile-logo")}
+        <div class="me-profile-card ak-me-profile">
+          <div class="ak-me-avatar">F</div>
           <div class="me-profile-meta">
-            <div class="me-profile-name">AgenKu</div>
-            <div class="me-profile-sub">${tHtml("{0} 个账号 · {1} 个群聊 · {2} 个 API/CLI", state.accounts.length, state.groupChats.length, extCount)}</div>
+            <div class="me-profile-name">Fhan</div>
+            <div class="me-profile-sub">${tHtml("{0} 个账号 · {1} 个群聊 · {2} 个 API/CLI", museAccounts(state).length, state.groupChats.length, extCount)}</div>
           </div>
+        </div>
+        <div class="me-section">
+          <button id="ak-theme-toggle-btn2" class="me-cell" type="button">
+            <span class="me-cell-icon">${ICON_MOON}</span>
+            <span class="me-cell-main"><span class="me-cell-label">${tHtml("深色模式")}</span><span class="me-cell-sub">${themeMode === "dark" ? tHtml("深色") : themeMode === "light" ? tHtml("浅色") : tHtml("跟随系统")}</span></span>
+            <span class="me-cell-arrow">›</span>
+          </button>
+          <button class="me-cell" data-ak-open-proxy="1" type="button">
+            <span class="me-cell-icon">${ICON_BOLT}</span>
+            <span class="me-cell-main"><span class="me-cell-label">${tHtml("每账号代理")}</span><span class="me-cell-sub">${tHtml("代理已启用 · 每账号 IP 不同")}</span></span>
+            <span class="me-cell-arrow">›</span>
+          </button>
+          <button class="me-cell" data-ak-open-security="1" type="button">
+            <span class="me-cell-icon">${ICON_PIN}</span>
+            <span class="me-cell-main"><span class="me-cell-label">${tHtml("安全")}</span><span class="me-cell-sub">${tHtml("安全说明")}</span></span>
+            <span class="me-cell-arrow">›</span>
+          </button>
         </div>
 
         <div class="me-section-title">${tHtml("账号与协作")}</div>
@@ -10827,6 +10657,79 @@ async function loadHistory(button: HTMLButtonElement): Promise<void> {
   }
 }
 
+
+function akAttachMenuHtml(target: "group" | "direct"): string {
+  if (mobileAttachMenuFor !== target) return "";
+  const item = (kind: string, icon: string, labelKey: string, cls: string) =>
+    `<button class="ak-attach-item" data-ak-attach="${kind}" data-ak-attach-target="${target}" type="button"><span class="ak-attach-ico ${cls}">${icon}</span><span>${tHtml(labelKey)}</span></button>`;
+  return `<div class="ak-attach-menu">
+    ${item("gallery", ICON_IMAGE, "相册", "g1")}
+    ${item("camera", ICON_CAMERA, "相机", "g2")}
+    ${item("doc", ICON_FILE, "文档", "g3")}
+    ${item("audio", ICON_AUDIO, "音频", "g4")}
+    ${item("location", ICON_LOCATION, "位置", "g5")}
+    ${item("contact", ICON_CONTACTS, "联系人", "g6")}
+  </div>`;
+}
+function akVoiceBarHtml(target: "group" | "direct"): string {
+  if (!akVoiceState || akVoiceState.target !== target) return "";
+  return `<div class="ak-voice-bar"><span class="ak-voice-dot"></span><span class="ak-voice-label">${tHtml("录制语音消息")}</span><span class="ak-voice-timer" data-ak-voice-timer>0:00</span><button class="ak-voice-cancel" data-ak-voice-cancel="1" type="button">${tHtml("取消")}</button><button class="ak-voice-send" data-ak-voice-send="1" type="button" aria-label="${tHtml("发送语音")}">${ICON_SEND}</button></div>`;
+}
+function akMsgMetaHtml(convKey: string, msgId: string): string {
+  const meta = akMsgMeta[akMsgKey(convKey, msgId)];
+  if (!meta || (!meta.reaction && !meta.starred)) return "";
+  return `<span class="ak-msg-meta">${meta.starred ? `<span class="ak-msg-star">★</span>` : ""}${meta.reaction ? `<span class="ak-msg-reaction">${escapeHtml(meta.reaction)}</span>` : ""}</span>`;
+}
+function akPinnedBarHtml(convKey: string, messages: Array<{ id: string; content: string }>): string {
+  const pinned = messages.filter((m) => akMsgMeta[akMsgKey(convKey, m.id)]?.pinned && m.content.trim());
+  if (!pinned.length) return "";
+  const last = pinned[pinned.length - 1];
+  return `<div class="ak-pinned-bar">${ICON_PIN}<span><b>${tHtml("已置顶消息")}</b> ${escapeHtml(last.content.replace(/\s+/g, " ").trim().slice(0, 90))}</span></div>`;
+}
+function akGroupInfoHtml(state: ManagerSnapshot, group: GroupChatRecord): string {
+  const meta = akMetaFor(group.id);
+  const memberRows = group.members.map((m) => {
+    const mm = resolveMemberMeta(state, m);
+    const isAdmin = meta.admins.includes(`${m.providerId}:${m.uuid}`);
+    const pct = mm.acc ? remainingTokenPct(mm.acc) : null;
+    return `<div class="ak-info-member">
+      <div class="ak-info-avatar">${escapeHtml(mm.alias.slice(0, 1).toUpperCase())}</div>
+      <div class="ak-info-member-body"><b>${escapeHtml(mm.alias)}</b>${isAdmin ? `<span class="ak-admin-badge">${tHtml("管理员")}</span>` : ""}
+      <small>${escapeHtml(mm.acc ? agentRoleLabel(state, mm.acc) : mm.providerShort)}${pct !== null ? ` · ${tHtml("剩余令牌")} ${pct}%` : ""}</small></div>
+      <button class="ak-info-btn" data-ak-admin-toggle="${escapeHtml(m.providerId)}:${escapeHtml(m.uuid)}" type="button">${isAdmin ? tHtml("降为成员") : tHtml("设为管理员")}</button>
+      <button class="ak-info-btn danger" data-ak-remove-member="${escapeHtml(m.providerId)}:${escapeHtml(m.uuid)}" type="button">${tHtml("移出")}</button>
+    </div>`;
+  }).join("");
+  const addable = museAccounts(state).filter((a) => !group.members.some((m) => m.providerId === a.providerId && m.uuid === a.uuid));
+  const addRows = addable.map((a) => {
+    const pct = remainingTokenPct(a);
+    return `<div class="ak-info-member">
+      <div class="ak-info-avatar">${escapeHtml(computeAvatarText(a))}</div>
+      <div class="ak-info-member-body"><b>${escapeHtml(localizeAccountAlias(a.alias))}</b><small>${escapeHtml(agentRoleLabel(state, a))}${pct !== null ? ` · ${tHtml("剩余令牌")} ${pct}%` : ` · ${tHtml("额度待同步")}`}</small></div>
+      <button class="ak-info-btn primary" data-ak-add-member="${escapeHtml(a.uuid)}" type="button">${tHtml("添加成员")}</button>
+    </div>`;
+  }).join("");
+  return `<main class="ak-group-info">
+    <div class="ak-info-header">
+      <button id="ak-group-info-back" class="ak-header-icon-btn" type="button" aria-label="${tHtml("返回群聊")}">${ICON_BACK}</button>
+      <div><h2>${tHtml("群信息")}</h2><small>${tHtml("管理员与成员")}</small></div>
+    </div>
+    <div class="ak-info-scroll">
+      <div class="ak-info-hero"><div class="ak-info-group-avatar">${ICON_GROUP}</div><h3>${escapeHtml(group.name)}</h3><p>${group.members.length + 1} ${tHtml("成员")} · ${tHtml("群 · 你是管理员")}</p>
+      <div class="ak-rename-row"><input id="ak-group-rename-input" maxlength="32" value="${escapeHtml(group.name)}" placeholder="${tHtml("新群名")}" /><button id="ak-group-rename-btn" class="ak-info-btn primary" type="button">${tHtml("修改群名")}</button></div></div>
+      <section class="ak-info-card"><h4>${tHtml("管理员设置")}</h4>
+        <label class="ak-switch-row"><span><b>${tHtml("仅管理员可修改成员")}</b><small>${tHtml("普通成员不能添加或移出智能体")}</small></span><input type="checkbox" data-ak-perm="permMembers" ${meta.permMembers ? "checked" : ""} /></label>
+        <label class="ak-switch-row"><span><b>${tHtml("仅管理员可置顶消息")}</b><small>${tHtml("置顶与群设置仅限管理员")}</small></span><input type="checkbox" data-ak-perm="permPin" ${meta.permPin ? "checked" : ""} /></label>
+      </section>
+      <section class="ak-info-card"><h4>${tHtml("群成员")} (${group.members.length + 1})</h4>
+        <div class="ak-info-member"><div class="ak-info-avatar me">F</div><div class="ak-info-member-body"><b>${tHtml("你（Fhan）")}</b><span class="ak-admin-badge">${tHtml("管理员")}</span><small>${tHtml("群主")}</small></div></div>
+        ${memberRows}
+      </section>
+      <section class="ak-info-card"><h4>${tHtml("从 Muse 智能体添加成员")}</h4>${addRows || `<p class="ak-info-empty">${tHtml("所有 Muse 智能体已是成员")}</p>`}</section>
+    </div>
+  </main>`;
+}
+
 function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): string {
   const directChat: CueDirectChatRecord | undefined = (state.cueDirectChats ?? []).find(
     (c) => (c.providerId ?? "cue") === cfg.providerId && c.accountUuid === cfg.uuid
@@ -10871,11 +10774,13 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
                 const userMediaHtml = userMedia.length > 0 ? renderMessageMediaHtml(userMedia) : "";
                 return `
                   ${timeDividerHtml}
-                  <div class="group-msg user" data-msg-id="${escapeHtml(msg.id)}">
+                  <div class="group-msg user" data-msg-id="${escapeHtml(msg.id)}" data-ak-conv="direct:${escapeHtml(cfg.providerId)}:${escapeHtml(cfg.uuid)}">
                     <div class="group-msg-user-col">
                       <div class="group-bubble user">
                         ${userMediaHtml}
                         ${msg.content.trim() ? `<div class="group-msg-text md-rendered">${renderMessageTextWithMentions(msg.content, [])}</div>` : ""}
+                        <span class="ak-msg-time">${escapeHtml(formatShortTime(msg.createdAtMs))} <span class="ak-ticks">✓✓</span></span>
+                        ${akMsgMetaHtml(`direct:${cfg.providerId}:${cfg.uuid}`, msg.id)}
                       </div>
                       ${msg.content.trim() || userMedia.length > 0 ? `<div class="chat-msg-actions user">${msg.content.trim() ? `<button class="mini-link-btn" data-copy-direct-msg-id="${escapeHtml(msg.id)}" type="button">${tHtml("复制")}</button><button class="mini-link-btn" data-save-note-direct-id="${escapeHtml(msg.id)}" type="button">${tHtml("存笔记")}</button>` : ""}<button class="mini-link-btn" data-resend-direct-msg-id="${escapeHtml(msg.id)}" type="button" ${cueDirectSending ? "disabled" : ""}>${tHtml("重发")}</button></div>` : ""}
                     </div>
@@ -10959,12 +10864,14 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
                 .join("");
               return `
                 ${timeDividerHtml}
-                <div class="group-msg assistant" data-msg-id="${escapeHtml(msg.id)}">
+                <div class="group-msg assistant" data-msg-id="${escapeHtml(msg.id)}" data-ak-conv="direct:${escapeHtml(cfg.providerId)}:${escapeHtml(cfg.uuid)}">
                   <div class="group-msg-avatar">${cfg.avatarHtml}</div>
                   <div class="group-msg-main">
                     ${metaParts ? `<div class="group-msg-meta">${metaParts}</div>` : ""}
                     <div class="group-bubble assistant ${msg.status === "needs_auth" || msg.status === "waiting_approval" ? "needs-auth" : msg.status === "error" ? "has-error" : ""}">
                       ${bodyContent}
+                      <span class="ak-msg-time">${escapeHtml(formatShortTime(msg.createdAtMs))}</span>
+                      ${akMsgMetaHtml(`direct:${cfg.providerId}:${cfg.uuid}`, msg.id)}
                       ${approvalHtml}
                       ${noteActionsHtml}
                       ${errHtml}
@@ -11024,6 +10931,9 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
       `
       : "";
 
+  const akDirectAcc = state.accounts.find((a) => a.providerId === cfg.providerId && a.uuid === cfg.uuid) ?? null;
+  const akDirectPct = akDirectAcc ? remainingTokenPct(akDirectAcc) : null;
+  const akDirectPresence = akDirectAcc ? resolveAccountPresence(state, akDirectAcc) : null;
   const headerHtml =
     !isMobile && !cfg.isModal
       ? `
@@ -11047,28 +10957,19 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
       ${cfg.limitBannerHtml ?? ""}
       `
       : `
-      <div class="group-chat-header cue-direct-header wx-mob-chat-header">
-        <div class="cue-direct-identity wx-mob-direct-ident">
-          ${isMobile && cfg.isModal ? `<button id="modal-cancel-btn" class="ghost-icon-btn mobile-chat-back-btn" type="button" aria-label="${tHtml("返回")}">←</button>` : ""}
-          ${cfg.presenceDotHtml ?? ""}
-          <div class="cue-direct-title-col">
-            <div class="cue-direct-title-row">
-              <span class="cue-direct-name">${escapeHtml(cfg.displayName)}</span>
-              ${cfg.modeSegHtml ?? cfg.badgeHtml}
-            </div>
-            ${cfg.quotaPillHtml ? `<div class="cue-direct-sub">${cfg.quotaPillHtml}</div>` : cfg.subHtml ? `<div class="cue-direct-sub">${cfg.subHtml}</div>` : ""}
-          </div>
+      <div class="group-chat-header cue-direct-header wx-mob-chat-header ak-chat-header">
+        ${cfg.isModal ? `<button id="modal-cancel-btn" class="ak-header-icon-btn" type="button" aria-label="${tHtml("返回")}">${ICON_BACK}</button>` : ""}
+        <div class="ak-chat-avatar">${escapeHtml(cfg.displayName.slice(0, 1).toUpperCase())}</div>
+        <div class="ak-chat-head-text">
+          <span class="cue-direct-name">${escapeHtml(cfg.displayName)}</span>
+          <small>${hasBusyMsg ? tHtml("正在输入") : akDirectPresence && akDirectPresence.state !== "offline" ? tHtml("在线") : escapeHtml(akDirectPresence?.label ?? "")}${akDirectPct !== null ? ` · ${tHtml("剩余令牌")} ${akDirectPct}%` : ""}</small>
         </div>
-        <div class="group-header-actions cue-direct-actions wx-mob-hdr-ops">
-          <button id="direct-search-toggle-btn" class="wx-hdr-btn icon-only ${directSearchOpen ? "active" : ""}" type="button" title="${tHtml("搜索当前对话")}">${ICON_SEARCH}</button>
-          ${hasTopics ? `<div class="direct-topics-wrap"><button id="direct-topics-toggle-btn" class="wx-hdr-btn ${directTopicsOpen ? "active" : ""}" type="button" title="${tHtml("历史话题")}">${tHtml("话题({0})", archivedTopics.length)}</button>${topicsPopoverHtml}</div>` : ""}
-          <button id="cue-direct-new-topic-btn" class="wx-hdr-btn" type="button" ${!canNewTopic || cueStageBusy ? "disabled" : ""}>${tHtml("新对话")}</button>
-          ${cfg.extraHeaderActionsHtml}
-          ${cfg.logoutBtnHtml ?? ""}
-          ${cfg.isModal && !isMobile ? `<button id="modal-cancel-btn" class="ghost-icon-btn" type="button" aria-label="${tHtml("关闭")}">✕</button>` : ""}
-        </div>
+        <button id="direct-search-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("搜索当前对话")}">${ICON_SEARCH_LG}</button>
+        ${cfg.extraHeaderActionsHtml}
+        ${cfg.logoutBtnHtml ?? ""}
       </div>
       ${cfg.limitBannerHtml ?? ""}
+      <div class="ak-direct-statusbar"><span>${tHtml("私聊")}</span>${akDirectAcc ? `<span>${escapeHtml(agentRoleLabel(state, akDirectAcc))}</span>` : ""}<span>${akDirectPct !== null ? `${tHtml("剩余令牌")} ${akDirectPct}%` : tHtml("额度待同步")}</span>${akDirectPct !== null ? `<span class="ak-token-bar ${tokenToneClass(akDirectPct)}"><i style="width:${akDirectPct}%"></i></span>` : ""}<span class="ak-direct-note">${tHtml("私聊仅在你与 {0} 之间", escapeHtml(cfg.displayName))}</span></div>
       `;
 
   return `
@@ -11086,27 +10987,33 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
       }
       ${cfg.drawerHtml ?? ""}
       ${cueStageError ? `<div class="update-error-box cue-direct-err" role="alert">${escapeHtml(tBackend(cueStageError))}</div>` : ""}
+      ${isMobile ? akPinnedBarHtml(`direct:${cfg.providerId}:${cfg.uuid}`, allMessages) : ""}
       <div class="group-messages" data-chat-scroll-key="direct:${escapeHtml(cfg.providerId)}:${escapeHtml(cfg.uuid)}">${renderHistory(page)}${msgsHtml}</div>
       <div class="group-composer cue-direct-composer">
         <input id="direct-file-input" type="file" multiple hidden />
         <div id="direct-slash-menu" class="group-mention-menu slash-menu" hidden></div>
-        <div class="group-input-row">
-          <button id="direct-attach-btn" class="btn direct-attach-btn" type="button" title="${escapeHtml(attachTitle)}" ${cueDirectSending ? "disabled" : ""}>+</button>
+        ${isMobile ? akAttachMenuHtml("direct") : ""}
+        ${isMobile ? akVoiceBarHtml("direct") : ""}
+        <div class="group-input-row ${isMobile ? "ak-composer-row" : ""}">
+          ${isMobile ? "" : `<button id="direct-attach-btn" class="btn direct-attach-btn" type="button" title="${escapeHtml(attachTitle)}" ${cueDirectSending ? "disabled" : ""}>+</button>
           <button id="direct-template-btn" class="btn direct-attach-btn" type="button" title="${tHtml("管理 / 插入 Prompt 模板（输入 / 也可呼出）")}">${ICON_TEMPLATE}</button>
-          <button id="direct-note-btn" class="btn direct-attach-btn" type="button" title="${tHtml("从笔记本引用内容")}">${ICON_NOTEBOOK_SM}</button>
+          <button id="direct-note-btn" class="btn direct-attach-btn" type="button" title="${tHtml("从笔记本引用内容")}">${ICON_NOTEBOOK_SM}</button>`}
           <div class="composer-input-box">
             ${attachTrayHtml}
             <textarea
               id="cue-direct-input"
               class="group-chat-input"
               rows="1"
-              placeholder="${escapeHtml(inputPlaceholder)}"
+              placeholder="${isMobile ? escapeHtml(t("给 {0} 发消息", cfg.displayName)) : escapeHtml(inputPlaceholder)}"
             >${escapeHtml(draftVal)}</textarea>
+            ${isMobile ? `<button id="direct-attach-btn" class="ak-composer-ico" type="button" title="${tHtml("附件")}" aria-label="${tHtml("附件")}" ${cueDirectSending ? "disabled" : ""}>${ICON_PAPERCLIP}</button><button class="ak-composer-ico" data-ak-voice="direct" type="button" title="${tHtml("语音消息")}" aria-label="${tHtml("语音消息")}">${ICON_MIC}</button>` : ""}
           </div>
           ${
-            hasBusyMsg
-              ? `<button id="cue-direct-stop-btn" class="btn danger-outline group-send-btn" type="button" data-stop-msg-id="${escapeHtml(allMessages.slice().reverse().find((m) => m.status === "sending" || m.status === "streaming" || m.status === "queued")?.id ?? "")}">${tHtml("停止")}</button>`
-              : `<button id="cue-direct-send-btn" class="btn primary group-send-btn" type="button" ${cueDirectSending ? "disabled" : ""}>${cueDirectSending ? t("发送中…") : t("发送")}</button>`
+            isMobile
+              ? `<button id="cue-direct-send-btn" class="ak-send-circle" type="button" aria-label="${tHtml("发送")}" ${cueDirectSending ? "disabled" : ""}>${ICON_SEND}</button>${hasBusyMsg ? `<button id="cue-direct-stop-btn" class="ak-stop-btn" type="button" data-stop-msg-id="${escapeHtml(allMessages.slice().reverse().find((m) => m.status === "sending" || m.status === "streaming" || m.status === "queued")?.id ?? "")}">${tHtml("停止")}</button>` : ""}`
+              : hasBusyMsg
+                ? `<button id="cue-direct-stop-btn" class="btn danger-outline group-send-btn" type="button" data-stop-msg-id="${escapeHtml(allMessages.slice().reverse().find((m) => m.status === "sending" || m.status === "streaming" || m.status === "queued")?.id ?? "")}">${tHtml("停止")}</button>`
+                : `<button id="cue-direct-send-btn" class="btn primary group-send-btn" type="button" ${cueDirectSending ? "disabled" : ""}>${cueDirectSending ? t("发送中…") : t("发送")}</button>`
           }
         </div>
       </div>
@@ -12455,13 +12362,15 @@ function renderGroupMessagesHtml(
                 : "";
               return `
                 ${timeDividerHtml}
-                <div class="group-msg user" data-msg-id="${escapeHtml(msg.id)}">
+                <div class="group-msg user" data-msg-id="${escapeHtml(msg.id)}" data-ak-conv="group:${escapeHtml(activeGroup.id)}">
                   <div class="group-msg-user-col">
                     <div class="group-bubble user">
                       ${targetSummary}
                       ${quotedRefHtml}
                       ${userTextHtml}
                       ${userMediaHtml}
+                      <span class="ak-msg-time">${escapeHtml(formatShortTime(msg.createdAtMs))} <span class="ak-ticks">✓✓</span></span>
+                      ${akMsgMetaHtml(`group:${activeGroup.id}`, msg.id)}
                       <div class="group-save-ctx-wrap">
                         <button class="group-pin-icon-btn" data-resend-group-msg-id="${escapeHtml(msg.id)}" data-tooltip="${tHtml("重发消息")}" aria-label="${tHtml("重发消息")}" type="button" ${groupSending ? "disabled" : ""}>${ICON_REFRESH}</button>
                         ${quoteUserBtnHtml}
@@ -12636,6 +12545,8 @@ function renderGroupMessagesHtml(
                 <div class="group-msg-col">
                   <div class="group-msg-head">
                     <span class="group-msg-name">${escapeHtml(senderDisplayName)}</span>
+                    ${meta?.acc ? `<span class="ak-sender-role">· ${escapeHtml(agentRoleLabel(state, meta.acc))}</span>` : ""}
+                    ${senderKey && akMetaFor(activeGroup.id).admins.includes(`${senderKey.providerId}:${senderKey.uuid}`) ? `<span class="ak-admin-badge">${tHtml("管理员")}</span>` : ""}
                     ${meta ? `<span class="group-provider-tag">${escapeHtml(meta.providerShort)}</span>` : ""}
                     ${msg.autoRoutedChannel ? `<span class="group-auto-pill" title="${tHtml("由渠道按剩余额度自动选号")}">${tHtml("自动选号")}</span>` : ""}
                     ${stagePill}
@@ -12643,6 +12554,8 @@ function renderGroupMessagesHtml(
                   </div>
                   <div class="group-bubble assistant ${msg.status === "needs_auth" || msg.status === "waiting_approval" ? "needs-auth" : msg.status === "error" ? "has-error" : ""}">
                     ${bodyContent}
+                    <span class="ak-msg-time">${escapeHtml(formatShortTime(msg.createdAtMs))}</span>
+                    ${akMsgMetaHtml(`group:${activeGroup.id}`, msg.id)}
                     ${noteActionsHtml}
                     ${groupApprovalCard}
                     ${authCard}
@@ -12899,92 +12812,41 @@ function renderGroupRightStage(state: ManagerSnapshot): string {
     ? `<div class="workflow-hark-hint">${escapeHtml(harkWorkflowHint)}</div>`
     : "";
 
+  const akTurn = akTurnFor(activeGroup.id);
+  const akMeta = akMetaFor(activeGroup.id);
+  const akTyping = memberEntries.filter((m) => m.isBusy);
+  const akTurnBtn = (mode: MobileTurnMode, labelKey: string) =>
+    `<button class="ak-turn-btn ${akTurn.mode === mode ? "active" : ""}" data-ak-turn-mode="${mode}" type="button">${tHtml(labelKey)}</button>`;
   const mobileHeaderHtml = `
-    <div class="group-chat-header wx-mob-group-header">
-      <div class="wx-mob-group-top-row">
-        <div class="wx-mob-group-left">
-          <button id="mobile-group-back-btn" class="ghost-icon-btn mobile-chat-back-btn" type="button" title="${tHtml("返回消息列表")}">←</button>
-          <h2 class="group-chat-title wx-mob-group-title">${escapeHtml(activeGroup.name)}</h2>
-          <span class="wx-group-count-txt">(${activeGroup.members.length})</span>
-        </div>
-        <div class="wx-mob-group-right">
-          <button class="ak-add-member-btn" data-edit-group-id="${escapeHtml(activeGroup.id)}" type="button">+ ${tHtml("添加成员")}</button>
-          <button id="group-search-toggle-btn" class="wx-hdr-btn icon-only ${groupSearchOpen ? "active" : ""}" type="button" title="${tHtml("搜索群聊消息")}">${ICON_SEARCH}</button>
-          <button id="mobile-group-tools-toggle-btn" class="wx-hdr-btn icon-only ${mobileGroupToolsOpen ? "active" : ""}" type="button" title="${tHtml("群成员与工具")}">${ICON_MORE_DOTS}</button>
-        </div>
+    <div class="group-chat-header wx-mob-group-header ak-chat-header">
+      <button id="mobile-group-back-btn" class="ak-header-icon-btn" type="button" title="${tHtml("返回消息列表")}">${ICON_BACK}</button>
+      <div class="ak-chat-avatar group">${ICON_GROUP}</div>
+      <div class="ak-chat-head-text">
+        <h2 class="group-chat-title wx-mob-group-title">${escapeHtml(activeGroup.name)}</h2>
+        <small>${akTyping.length ? `${escapeHtml(akTyping.map((m) => m.alias).join(", "))} ${tHtml("正在输入")}` : `${activeGroup.members.length + 1} ${tHtml("成员")} · ${memberEntries.map((m) => escapeHtml(m.alias)).join(", ")}`}</small>
       </div>
-      ${
-        mobileGroupToolsOpen
-          ? `
-        <div class="wx-mob-group-tools-drawer">
-          <div class="group-member-bar">
-            ${groupByMemberCategory(state, memberEntries)
-              .map(
-                (cat) => `
-                  <div class="member-category-group">
-                    <span class="member-category-badge" title="${escapeHtml(cat.label)}" aria-label="${escapeHtml(cat.label)}">${renderCategoryIcon(state, cat)}</span>
-                    ${cat.items
-                      .map((m) => {
-                        const chipAttrs = m.isExternal
-                          ? `data-open-ext-agent-id="${escapeHtml(m.key.uuid)}"`
-                          : `data-jump-provider="${escapeHtml(m.key.providerId)}" data-jump-uuid="${escapeHtml(m.key.uuid)}"`;
-                        const chipTitle = m.isExternal
-                          ? t("点击编辑「{0}」直连配置", escapeHtml(m.alias))
-                          : m.hasBinding
-                            ? t("已绑定群专属会话 · 点击进入「{0}」({1}) 页面", escapeHtml(m.alias), escapeHtml(cat.label))
-                            : t("点击进入「{0}」({1}) 原生会话页", escapeHtml(m.alias), escapeHtml(cat.label));
-                        return `
-                          <button
-                            class="group-member-chip ${m.isNeedsAuth ? "warn" : m.isBusy ? "busy" : m.loggedOut ? "offline" : m.warm ? "warm" : ""}"
-                            ${chipAttrs}
-                            title="${chipTitle}"
-                            type="button"
-                          >
-                            <span class="group-chip-dot"></span>
-                            <span class="group-chip-name">${escapeHtml(m.alias)}</span>
-                            ${m.acc && remainingTokenPct(m.acc) !== null ? `<span class="group-chip-provider ak-chip-token ${tokenToneClass(remainingTokenPct(m.acc))}">${remainingTokenPct(m.acc)}%</span>` : ""}
-                            ${m.hasBinding ? `<span class="group-chip-provider">${tHtml("会话")}</span>` : ""}
-                          </button>
-                        `;
-                      })
-                      .join("")}
-                  </div>
-                `
-              )
-              .join("")}
-          </div>
-          <div class="group-header-actions wx-mob-group-ops">
-            ${
-              newTopicConfirmGroupId === activeGroup.id
-                ? `
-                  <div class="new-topic-confirm">
-                    <span class="new-topic-confirm-label">${tHtml("开启新话题：")}</span>
-                    <button id="group-new-topic-keep-btn" class="btn primary" type="button">${tHtml("保留共享上下文")}</button>
-                    <button id="group-new-topic-clean-btn" class="btn" type="button">${tHtml("全部清空")}</button>
-                    <button id="group-new-topic-cancel-btn" class="btn" type="button">${tHtml("取消")}</button>
-                  </div>
-                `
-                : `
-                  <button id="group-new-topic-btn" class="btn" type="button">${tHtml("新话题")}</button>
-                  ${canPinRound ? `<button id="group-pin-round-btn" class="btn knowledge-btn" type="button">${ICON_PIN}<span>${tHtml("沉淀结论")}</span></button>` : ""}
-                  <button id="group-knowledge-btn" class="btn knowledge-btn" type="button">${tHtml("知识库{0}", knowledgeCount > 0 ? `<span class="count-badge">${knowledgeCount}</span>` : "")}</button>
-                  <button id="group-edit-members-btn" class="btn" type="button">+ ${tHtml("添加成员")}</button>
-                  <button class="btn" data-group-roles-btn="${escapeHtml(activeGroup.id)}" type="button">${tHtml("成员角色")}</button>
-                  <button id="group-export-md-btn" class="btn" type="button" ${activeGroup.messages.length === 0 ? "disabled" : ""}>${tHtml("导出")}</button>
-                  <button id="group-clear-msgs-btn" class="btn" type="button" ${activeGroup.messages.length === 0 ? "disabled" : ""}>${tHtml("清空")}</button>
-                `
-            }
-          </div>
-        </div>
-      `
-          : ""
-      }
+      <button id="group-search-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("搜索群聊消息")}">${ICON_SEARCH_LG}</button>
+      <button id="ak-group-info-btn" class="ak-header-icon-btn" type="button" title="${tHtml("群信息")}" aria-label="${tHtml("群信息")}">${ICON_MORE_DOTS}</button>
+    </div>
+    <div class="ak-member-bar">
+      <div class="ak-member-chips">
+        <span class="ak-member-chip me">Fhan <b>${tHtml("管理员")}</b></span>
+        ${memberEntries.map((m) => {
+          const pct = m.acc ? remainingTokenPct(m.acc) : null;
+          const isAdmin = akMeta.admins.includes(`${m.key.providerId}:${m.key.uuid}`);
+          return `<span class="ak-member-chip ${m.isBusy ? "typing" : ""}">${escapeHtml(m.alias)}${isAdmin ? ` <b>${tHtml("管理员")}</b>` : ""}${pct !== null ? ` <i class="${tokenToneClass(pct)}">${pct}%</i>` : ""}</span>`;
+        }).join("")}
+      </div>
+      <div class="ak-turn-seg">${akTurnBtn("turn", "轮流")}${akTurnBtn("order", "顺序")}${akTurnBtn("mention", "仅 @提及")}</div>
+      <button id="ak-group-info-btn2" class="ak-info-open-btn" type="button">${tHtml("群信息")}</button>
     </div>
   `;
-
+  if (isMobile && mobileGroupInfoOpen) return akGroupInfoHtml(state, activeGroup);
   return `
-    <main class="group-chat-stage">
+    <main class="group-chat-stage ${isMobile ? "ak-wa-stage" : ""}">
       ${isMobile ? mobileHeaderHtml : desktopHeaderHtml}
+      ${isMobile ? akPinnedBarHtml(`group:${activeGroup.id}`, activeGroup.messages) : ""}
+      ${isMobile && akMeta.log.length ? `<div class="ak-system-log">${akMeta.log.slice(-3).map((l) => `<span>${escapeHtml(l)}</span>`).join("")}</div>` : ""}
       ${
         groupSearchOpen
           ? `<div class="chat-search-bar">
@@ -13049,92 +12911,18 @@ function renderGroupRightStage(state: ManagerSnapshot): string {
               : ""
           }
           `
-            : `
-        <div class="group-workflow-bar">
-          <div class="workflow-mode-group">
-            <span class="workflow-label">${tHtml("模式")}</span>
-            <button class="workflow-mode-btn ${workflowMode === "parallel" ? "active" : ""}" data-workflow-mode="parallel" type="button">${tHtml("并行")}</button>
-            <button class="workflow-mode-btn ${workflowMode === "review" ? "active" : ""}" data-workflow-mode="review" type="button">${tHtml("评审流")}</button>
-            <button class="workflow-mode-btn ${workflowMode === "a2a_relay" ? "active" : ""}" data-workflow-mode="a2a_relay" type="button">${tHtml("A2A接力")}</button>
-            <button class="workflow-mode-btn ${workflowMode === "commander" ? "active" : ""}" data-workflow-mode="commander" type="button">${tHtml("指挥官")}</button>
-          </div>
-          ${commanderSelectHtml}
-          ${workflowMode === "a2a_relay" || workflowMode === "commander" ? `
-            <div class="workflow-hops-group">
-              <span class="workflow-label">${workflowMode === "commander" ? tHtml("轮次上限") : tHtml("接力上限")}</span>
-              <button class="workflow-hop-btn ${maxRelayHops === 1 ? "active" : ""}" data-relay-hops="1" type="button">${workflowMode === "commander" ? tHtml("1轮") : tHtml("1跳")}</button>
-              <button class="workflow-hop-btn ${maxRelayHops === 2 ? "active" : ""}" data-relay-hops="2" type="button">${workflowMode === "commander" ? tHtml("2轮") : tHtml("2跳")}</button>
-              <button class="workflow-hop-btn ${maxRelayHops === 3 ? "active" : ""}" data-relay-hops="3" type="button">${workflowMode === "commander" ? tHtml("3轮") : tHtml("3跳")}</button>
-            </div>
-          ` : ""}
-          <button class="workflow-mode-btn ${crossMemberContext ? "active" : ""}" data-toggle-cross-ctx="1" type="button" title="${tHtml("开启后成员可互看未读回复；盲测对比时可关闭")}">${tHtml("成员互看")}</button>
-        </div>
-        ${harkWorkflowHintHtml}
-        <div class="group-target-chips grouped">
-          <button class="group-target-chip ${selectedTargets.length === 0 && selectedAutoIds.length === 0 ? "active" : ""}" data-group-target="all" type="button">${tHtml("全体成员")}</button>
-          ${targetCategories
-            .map((cat) => {
-              const allCatSelected =
-                cat.items.length > 0 &&
-                cat.items.every((m) => selectedTargets.some((t) => sameAccountKey(t, m.key)));
-              const isAutoActive = selectedAutoIds.includes(cat.id);
-              const autoBtnHtml =
-                cat.items.length >= 2
-                  ? `<button
-                      class="group-target-chip target-auto-chip ${isAutoActive ? "active" : ""}"
-                      data-group-target-auto="${escapeHtml(cat.id)}"
-                      title="${tHtml("{0} 按剩余额度自动轮换选号（与该类具体 @ 互斥）", escapeHtml(cat.label))}"
-                      type="button"
-                    >${tHtml("自动")}</button>`
-                  : "";
-              return `
-                <div class="target-category-group">
-                  <button
-                    class="target-category-badge ${allCatSelected || isAutoActive ? "active" : ""}"
-                    data-group-target-cat="${escapeHtml(cat.id)}"
-                    title="${tHtml("{0} · 点击全选或取消该类全部成员", escapeHtml(cat.label))}"
-                    aria-label="${escapeHtml(cat.label)}"
-                    type="button"
-                  >${renderCategoryIcon(state, cat)}</button>
-                  <div class="target-category-items">
-                    ${autoBtnHtml}
-                    ${cat.items
-                      .map((m) => {
-                        const selectedIdx = selectedTargets.findIndex((t) =>
-                          sameAccountKey(t, m.key)
-                        );
-                        const activeTarget = selectedIdx >= 0;
-                        const orderPrefix =
-                          workflowMode === "review" && activeTarget
-                            ? `${selectedIdx + 1}·`
-                            : "";
-                        return `
-                          <button
-                            class="group-target-chip ${activeTarget ? "active" : ""}"
-                            data-group-target-provider="${escapeHtml(m.key.providerId)}"
-                            data-group-target-uuid="${escapeHtml(m.key.uuid)}"
-                            type="button"
-                          >${orderPrefix}@${escapeHtml(m.alias)}</button>
-                        `;
-                      })
-                      .join("")}
-                  </div>
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
-        <div id="group-target-hint" class="group-composer-hint">${escapeHtml(targetHint)}</div>
-        `
+            : ``
         }
         <div class="group-input-wrap">
           <div id="group-mention-menu" class="group-mention-menu" hidden></div>
           <div id="group-slash-menu" class="group-mention-menu slash-menu" hidden></div>
           <input id="group-file-input" type="file" multiple hidden />
-          <div class="group-input-row">
-            <button id="group-attach-btn" class="btn direct-attach-btn" type="button" title="${tHtml(isMobilePlatform(state.platform) ? "附加图片或文件（单次最多 6 个，单文件 ≤ 50MB）" : "附加图片或文件（≤ 50MB 直接上传，> 50MB 自动按本地路径引用；最多 6 个）")}" ${groupSending ? "disabled" : ""}>+</button>
+          ${isMobile ? akAttachMenuHtml("group") : ""}
+          ${isMobile ? akVoiceBarHtml("group") : ""}
+          <div class="group-input-row ${isMobile ? "ak-composer-row" : ""}">
+            ${isMobile ? "" : `<button id="group-attach-btn" class="btn direct-attach-btn" type="button" title="${tHtml("附加图片或文件（≤ 50MB 直接上传，> 50MB 自动按本地路径引用；最多 6 个）")}" ${groupSending ? "disabled" : ""}>+</button>
             <button id="group-template-btn" class="btn direct-attach-btn" type="button" title="${tHtml("Prompt 快捷指令模板（输入 / 呼出）")}">${ICON_TEMPLATE}</button>
-            <button id="group-note-btn" class="btn direct-attach-btn" type="button" title="${tHtml("从笔记本引用内容")}">${ICON_NOTEBOOK_SM}</button>
+            <button id="group-note-btn" class="btn direct-attach-btn" type="button" title="${tHtml("从笔记本引用内容")}">${ICON_NOTEBOOK_SM}</button>`}
             <div class="composer-input-box">
               ${
                 activeQuoteMsg
@@ -13149,10 +12937,13 @@ function renderGroupRightStage(state: ManagerSnapshot): string {
                 id="group-chat-input"
                 class="group-chat-input"
                 rows="1"
-                placeholder="${isMobilePlatform(state.platform) ? t("输入消息，@ 点名…") : t("输入消息，输入 @ 可点名成员，输入 / 可调出提示词模板（Enter 发送，Shift+Enter 换行）")}"
+                placeholder="${isMobile ? t("输入消息，@ 点名成员") : t("输入消息，输入 @ 可点名成员，输入 / 可调出提示词模板（Enter 发送，Shift+Enter 换行）")}"
               >${escapeHtml(draftVal)}</textarea>
+              ${isMobile ? `<button id="group-attach-btn" class="ak-composer-ico" type="button" title="${tHtml("附件")}" aria-label="${tHtml("附件")}" ${groupSending ? "disabled" : ""}>${ICON_PAPERCLIP}</button><button class="ak-composer-ico" data-ak-voice="group" type="button" title="${tHtml("语音消息")}" aria-label="${tHtml("语音消息")}">${ICON_MIC}</button>` : ""}
             </div>
-            <button id="group-send-btn" class="btn primary group-send-btn" type="button" ${groupSending ? "disabled" : ""}>${groupSending ? t("发送中…") : t("发送")}</button>
+            ${isMobile
+              ? `<button id="group-send-btn" class="ak-send-circle" type="button" aria-label="${tHtml("发送")}" ${groupSending ? "disabled" : ""}>${ICON_SEND}</button>`
+              : `<button id="group-send-btn" class="btn primary group-send-btn" type="button" ${groupSending ? "disabled" : ""}>${groupSending ? t("发送中…") : t("发送")}</button>`}
           </div>
         </div>
       </div>
@@ -13285,11 +13076,11 @@ function render(): void {
               <span class="mobile-nav-label">${tHtml("聊天")}</span>
             </button>
             <button class="mobile-nav-item ${mobileTab === "contacts" ? "active" : ""}" data-mobile-tab="contacts" type="button">
-              <span class="mobile-nav-icon">${ICON_CONTACTS}</span>
+              <span class="mobile-nav-icon">${ICON_BOT}</span>
               <span class="mobile-nav-label">${tHtml("智能体")}</span>
             </button>
             <button class="mobile-nav-item ${mobileTab === "tools" ? "active" : ""}" data-mobile-tab="tools" type="button">
-              <span class="mobile-nav-icon">${ICON_TOOLS}</span>
+              <span class="mobile-nav-icon">${ICON_WRENCH}</span>
               <span class="mobile-nav-label">${tHtml("工具")}</span>
             </button>
             <button class="mobile-nav-item ${mobileTab === "me" ? "active" : ""}" data-mobile-tab="me" type="button">
@@ -14004,6 +13795,350 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
     });
   });
 
+  // ---- AgenKu 0.8.3 mobile handlers ----
+  document.querySelectorAll<HTMLElement>("[data-mobile-list-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      mobileListFilter = (btn.dataset.mobileListFilter as MobileListFilter) || "all";
+      rerenderPreservingScroll();
+    });
+  });
+  document.querySelector("#mobile-search-toggle-btn")?.addEventListener("click", () => {
+    mobileSearchOpen = !mobileSearchOpen;
+    rerenderPreservingScroll();
+    document.querySelector<HTMLInputElement>("#mobile-messages-search")?.focus();
+  });
+  document.querySelectorAll<HTMLElement>("#ak-theme-toggle-btn, #ak-theme-toggle-btn2").forEach((btn) => {
+    btn.addEventListener("click", () => cycleThemeMode());
+  });
+  document.querySelector("#ak-fab-create-group")?.addEventListener("click", async () => {
+    await openCreateGroupModal(state);
+  });
+  document.querySelectorAll<HTMLElement>("[data-ak-turn-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const gid = state.activeGroupId;
+      if (!gid) return;
+      akTurnFor(gid).mode = (btn.dataset.akTurnMode as MobileTurnMode) || "turn";
+      akSaveJson(AK_TURN_KEY, akTurnState);
+      rerenderPreservingScroll();
+    });
+  });
+  const openGroupInfo = () => { mobileGroupInfoOpen = true; mobileAttachMenuFor = null; render(); };
+  document.querySelector("#ak-group-info-btn")?.addEventListener("click", openGroupInfo);
+  document.querySelector("#ak-group-info-btn2")?.addEventListener("click", openGroupInfo);
+  document.querySelector("#ak-group-info-back")?.addEventListener("click", () => {
+    mobileGroupInfoOpen = false;
+    render();
+  });
+  const akLog = (gid: string, text: string) => {
+    const meta = akMetaFor(gid);
+    meta.log = [...meta.log.slice(-9), text];
+    akSaveJson(AK_GROUP_META_KEY, akGroupMeta);
+  };
+  document.querySelectorAll<HTMLElement>("[data-ak-admin-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const gid = state.activeGroupId;
+      const key = btn.dataset.akAdminToggle;
+      if (!gid || !key) return;
+      const meta = akMetaFor(gid);
+      const [pid, uuid] = key.split(":");
+      const alias = resolveMemberMeta(state, { providerId: pid as ProviderId, uuid }).alias;
+      if (meta.admins.includes(key)) {
+        meta.admins = meta.admins.filter((x) => x !== key);
+        akLog(gid, t("{0} 已降为普通成员", alias));
+      } else {
+        meta.admins.push(key);
+        akLog(gid, t("{0} 现在是群管理员", alias));
+      }
+      akSaveJson(AK_GROUP_META_KEY, akGroupMeta);
+      render();
+    });
+  });
+  document.querySelectorAll<HTMLElement>("[data-ak-remove-member]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const group = state.groupChats.find((g) => g.id === state.activeGroupId);
+      const key = btn.dataset.akRemoveMember;
+      if (!group || !key) return;
+      const [pid, uuid] = key.split(":");
+      const alias = resolveMemberMeta(state, { providerId: pid as ProviderId, uuid }).alias;
+      const members = group.members.filter((m) => !(m.providerId === pid && m.uuid === uuid));
+      const ok = await callCommand("update_group_chat", { groupId: group.id, name: group.name, members });
+      if (ok) {
+        const meta = akMetaFor(group.id);
+        meta.admins = meta.admins.filter((x) => x !== key);
+        akLog(group.id, t("{0} 已移出群聊", alias));
+        akSaveJson(AK_GROUP_META_KEY, akGroupMeta);
+        render();
+      }
+    });
+  });
+  document.querySelectorAll<HTMLElement>("[data-ak-add-member]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const group = state.groupChats.find((g) => g.id === state.activeGroupId);
+      const uuid = btn.dataset.akAddMember;
+      if (!group || !uuid) return;
+      const acc = state.accounts.find((a) => a.uuid === uuid);
+      const members = [...group.members, { providerId: "muse" as ProviderId, uuid }];
+      const ok = await callCommand("update_group_chat", { groupId: group.id, name: group.name, members });
+      if (ok) {
+        akLog(group.id, t("{0} 已加入群聊", acc ? localizeAccountAlias(acc.alias) : uuid));
+        render();
+      }
+    });
+  });
+  document.querySelector("#ak-group-rename-btn")?.addEventListener("click", async () => {
+    const group = state.groupChats.find((g) => g.id === state.activeGroupId);
+    const input = document.querySelector<HTMLInputElement>("#ak-group-rename-input");
+    const name = input?.value.trim();
+    if (!group || !name || name === group.name) return;
+    const ok = await callCommand("update_group_chat", { groupId: group.id, name, members: group.members });
+    if (ok) {
+      akLog(group.id, t("群名已改为「{0}」", name));
+      render();
+    }
+  });
+  document.querySelectorAll<HTMLInputElement>("[data-ak-perm]").forEach((input) => {
+    input.addEventListener("change", () => {
+      const gid = state.activeGroupId;
+      if (!gid) return;
+      const meta = akMetaFor(gid);
+      if (input.dataset.akPerm === "permMembers") meta.permMembers = input.checked;
+      if (input.dataset.akPerm === "permPin") meta.permPin = input.checked;
+      akSaveJson(AK_GROUP_META_KEY, akGroupMeta);
+    });
+  });
+  document.querySelectorAll<HTMLElement>("[data-ak-open-proxy]").forEach((btn) => {
+    btn.addEventListener("click", async () => { await openProxyPoolModal(); });
+  });
+  document.querySelectorAll<HTMLElement>("[data-ak-open-security]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      document.querySelector<HTMLButtonElement>("#settings-btn")?.click();
+    });
+  });
+
+  // Lampiran menu melayang (Galeri/Kamera/Dokumen/Audio/Lokasi/Kontak)
+  const akDirectDraftKey = () => {
+    const el = document.querySelector<HTMLElement>("[data-direct-provider][data-cue-uuid]");
+    return el ? `${el.dataset.directProvider}:${el.dataset.cueUuid}` : null;
+  };
+  document.querySelectorAll<HTMLElement>("[data-ak-attach]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.akAttach;
+      const target = btn.dataset.akAttachTarget as "group" | "direct";
+      mobileAttachMenuFor = null;
+      if (kind === "location" || kind === "contact") {
+        const text = kind === "location" ? t("位置已分享") : t("联系人已分享");
+        if (target === "group" && state.activeGroupId) {
+          const gid = state.activeGroupId;
+          groupDrafts[gid] = `${groupDrafts[gid] ?? ""}${text}`.trim();
+        } else {
+          const key = akDirectDraftKey();
+          if (key) cueDirectDrafts[key] = `${cueDirectDrafts[key] ?? ""}${text}`.trim();
+        }
+        showInlineNotice(kind === "location" ? t("不支持位置分享") : t("不支持联系人分享"));
+        rerenderPreservingScroll();
+        return;
+      }
+      const input = document.querySelector<HTMLInputElement>(target === "group" ? "#group-file-input" : "#direct-file-input");
+      if (!input) return;
+      input.accept = kind === "gallery" || kind === "camera" ? "image/*" : kind === "audio" ? "audio/*" : "";
+      if (kind === "camera") input.setAttribute("capture", "environment");
+      else input.removeAttribute("capture");
+      rerenderPreservingScroll();
+      window.setTimeout(() => {
+        const next = document.querySelector<HTMLInputElement>(target === "group" ? "#group-file-input" : "#direct-file-input");
+        if (next) {
+          next.accept = input.accept;
+          if (kind === "camera") next.setAttribute("capture", "environment");
+          next.click();
+        }
+      }, 30);
+    });
+  });
+
+  // Pesan suara: MediaRecorder -> lampiran audio nyata
+  const akStopVoiceTracks = () => {
+    if (akVoiceState?.timer) window.clearInterval(akVoiceState.timer);
+    akVoiceState?.stream?.getTracks().forEach((tr) => tr.stop());
+  };
+  document.querySelectorAll<HTMLElement>("[data-ak-voice]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = btn.dataset.akVoice as "group" | "direct";
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+        showInlineNotice(t("麦克风不可用"));
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mime = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find((m) => {
+          try { return MediaRecorder.isTypeSupported(m); } catch { return false; }
+        });
+        const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+        akVoiceState = { target, startedAt: Date.now(), timer: null, recorder, chunks: [], stream };
+        recorder.ondataavailable = (ev) => { if (ev.data.size > 0) akVoiceState?.chunks.push(ev.data); };
+        recorder.start();
+        mobileAttachMenuFor = null;
+        rerenderPreservingScroll();
+        akVoiceState.timer = window.setInterval(() => {
+          const el = document.querySelector<HTMLElement>("[data-ak-voice-timer]");
+          if (el && akVoiceState) {
+            const sec = Math.floor((Date.now() - akVoiceState.startedAt) / 1000);
+            el.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+          }
+        }, 250);
+      } catch {
+        showInlineNotice(t("麦克风不可用"));
+      }
+    });
+  });
+  document.querySelectorAll<HTMLElement>("[data-ak-voice-cancel]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      try { akVoiceState?.recorder?.stop(); } catch { /* abaikan */ }
+      akStopVoiceTracks();
+      akVoiceState = null;
+      rerenderPreservingScroll();
+    });
+  });
+  document.querySelectorAll<HTMLElement>("[data-ak-voice-send]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const vs = akVoiceState;
+      if (!vs?.recorder) return;
+      const target = vs.target;
+      vs.recorder.onstop = async () => {
+        const type = vs.recorder?.mimeType || "audio/webm";
+        const blob = new Blob(vs.chunks, { type });
+        akStopVoiceTracks();
+        akVoiceState = null;
+        const ext = type.includes("mp4") ? "m4a" : "webm";
+        const file = new File([blob], `pesan-suara-${Date.now()}.${ext}`, { type: type.split(";")[0] });
+        if (target === "group" && state.activeGroupId) {
+          await appendComposerFiles([file], groupAttachedFiles, state.activeGroupId, (msg) => showInlineNotice(msg));
+          showInlineNotice(t("语音已附加"));
+          document.querySelector<HTMLButtonElement>("#group-send-btn")?.click();
+        } else {
+          const key = akDirectDraftKey();
+          if (key) {
+            await appendComposerFiles([file], directAttachedFiles, key, (msg) => showInlineNotice(msg));
+            showInlineNotice(t("语音已附加"));
+            document.querySelector<HTMLButtonElement>("#cue-direct-send-btn")?.click();
+          }
+        }
+        rerenderPreservingScroll();
+      };
+      try { vs.recorder.stop(); } catch { akVoiceState = null; rerenderPreservingScroll(); }
+    });
+  });
+
+  // Gestur pesan: tahan = reaksi/menu, geser kanan = balas kutip
+  if (isMobilePlatform(state.platform)) {
+    document.querySelectorAll<HTMLElement>(".group-msg[data-ak-conv]").forEach((el) => {
+      const bubble = el.querySelector<HTMLElement>(".group-bubble");
+      if (!bubble) return;
+      let pressTimer: number | null = null;
+      let startX = 0;
+      let startY = 0;
+      let swiping = false;
+      const clearPress = () => { if (pressTimer) { window.clearTimeout(pressTimer); pressTimer = null; } };
+      const openMenu = () => {
+        document.querySelector(".ak-msg-menu")?.remove();
+        const conv = el.dataset.akConv ?? "";
+        const msgId = el.dataset.msgId ?? "";
+        const meta = akMsgMeta[akMsgKey(conv, msgId)] ?? {};
+        const menu = document.createElement("div");
+        menu.className = "ak-msg-menu";
+        menu.innerHTML = `
+          <div class="ak-reaction-row">${["❤️", "👍", "😂", "😮", "🙏"].map((e) => `<button data-ak-react="${e}" type="button">${e}</button>`).join("")}</div>
+          <button data-ak-msg-action="reply" type="button">${tHtml("回复")}</button>
+          <button data-ak-msg-action="pin" type="button">${meta.pinned ? tHtml("取消置顶") : tHtml("置顶消息")}</button>
+          <button data-ak-msg-action="copy" type="button">${tHtml("复制")}</button>
+          <button data-ak-msg-action="star" type="button">${meta.starred ? tHtml("取消星标") : tHtml("星标")}</button>`;
+        document.body.appendChild(menu);
+        const rect = bubble.getBoundingClientRect();
+        menu.style.top = `${Math.max(8, rect.top - 118)}px`;
+        menu.style.left = `${Math.min(window.innerWidth - 232, Math.max(8, rect.left))}px`;
+        const close = () => { menu.remove(); document.removeEventListener("pointerdown", onDoc, true); };
+        const onDoc = (ev: PointerEvent) => { if (!menu.contains(ev.target as Node)) close(); };
+        window.setTimeout(() => document.addEventListener("pointerdown", onDoc, true), 10);
+        menu.querySelectorAll<HTMLElement>("[data-ak-react]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const key = akMsgKey(conv, msgId);
+            const cur = akMsgMeta[key] ?? {};
+            cur.reaction = cur.reaction === b.dataset.akReact ? undefined : b.dataset.akReact;
+            akMsgMeta[key] = cur;
+            akSaveJson(AK_MSG_META_KEY, akMsgMeta);
+            close();
+            rerenderPreservingScroll();
+          });
+        });
+        menu.querySelectorAll<HTMLElement>("[data-ak-msg-action]").forEach((b) => {
+          b.addEventListener("click", async () => {
+            const action = b.dataset.akMsgAction;
+            const key = akMsgKey(conv, msgId);
+            const cur = akMsgMeta[key] ?? {};
+            if (action === "pin") {
+              cur.pinned = !cur.pinned;
+              akMsgMeta[key] = cur;
+              akSaveJson(AK_MSG_META_KEY, akMsgMeta);
+            } else if (action === "star") {
+              cur.starred = !cur.starred;
+              akMsgMeta[key] = cur;
+              akSaveJson(AK_MSG_META_KEY, akMsgMeta);
+            } else if (action === "copy") {
+              const text = bubble.querySelector(".group-msg-text")?.textContent ?? "";
+              await copyTextWithFlash(text, null);
+            } else if (action === "reply") {
+              if (conv.startsWith("group:") && state.activeGroupId) {
+                groupReplyToMsgId[state.activeGroupId] = msgId;
+              } else {
+                const text = bubble.querySelector(".group-msg-text")?.textContent?.trim().slice(0, 120) ?? "";
+                const dkey = akDirectDraftKey();
+                if (dkey && text) cueDirectDrafts[dkey] = `> ${text}\n${cueDirectDrafts[dkey] ?? ""}`;
+              }
+            }
+            close();
+            rerenderPreservingScroll();
+            document.querySelector<HTMLTextAreaElement>("#group-chat-input, #cue-direct-input")?.focus();
+          });
+        });
+      };
+      el.addEventListener("pointerdown", (ev) => {
+        startX = ev.clientX; startY = ev.clientY; swiping = false;
+        clearPress();
+        pressTimer = window.setTimeout(openMenu, 480);
+      });
+      el.addEventListener("pointermove", (ev) => {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (Math.abs(dx) > 12 || Math.abs(dy) > 12) clearPress();
+        if (dx > 8 && Math.abs(dx) > Math.abs(dy)) {
+          swiping = true;
+          bubble.style.transform = `translateX(${Math.min(dx, 72)}px)`;
+        }
+      });
+      const endSwipe = (ev: PointerEvent) => {
+        clearPress();
+        const dx = ev.clientX - startX;
+        bubble.style.transform = "";
+        if (swiping && dx > 56) {
+          const conv = el.dataset.akConv ?? "";
+          const msgId = el.dataset.msgId ?? "";
+          if (conv.startsWith("group:") && state.activeGroupId) {
+            groupReplyToMsgId[state.activeGroupId] = msgId;
+          } else {
+            const text = bubble.querySelector(".group-msg-text")?.textContent?.trim().slice(0, 120) ?? "";
+            const dkey = akDirectDraftKey();
+            if (dkey && text) cueDirectDrafts[dkey] = `> ${text}\n${cueDirectDrafts[dkey] ?? ""}`;
+          }
+          rerenderPreservingScroll();
+          document.querySelector<HTMLTextAreaElement>("#group-chat-input, #cue-direct-input")?.focus();
+        }
+        swiping = false;
+      };
+      el.addEventListener("pointerup", endSwipe);
+      el.addEventListener("pointercancel", () => { clearPress(); bubble.style.transform = ""; });
+      el.addEventListener("contextmenu", (ev) => { ev.preventDefault(); openMenu(); });
+    });
+  }
+
 // ---- AgenKu Tools tab actions ----
   const openToolsGroup = async (gid: string) => {
     viewMode = "groups";
@@ -14047,6 +14182,17 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
         return;
       }
       if (!group) return;
+      if (action === "group-info") {
+        mobileGroupInfoOpen = true;
+        await openToolsGroup(group.id);
+        render();
+        return;
+      }
+      if (action === "search") {
+        document.querySelector<HTMLInputElement>("#tools-search-input")?.focus();
+        document.querySelector<HTMLInputElement>("#tools-search-input")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
       if (action === "summarize" || action === "conclusion") {
         const content =
           action === "summarize"
@@ -15751,6 +15897,11 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
   document.querySelector("#group-attach-btn")?.addEventListener("click", () => {
     const gid = state.activeGroupId;
     if (!gid) return;
+    if (isMobilePlatform(state.platform)) {
+      mobileAttachMenuFor = mobileAttachMenuFor === "group" ? null : "group";
+      rerenderPreservingScroll();
+      return;
+    }
     void pickDesktopComposerFiles(groupAttachedFiles, gid, "#group-file-input", (msg) => {
       if (snapshot) snapshot.notice = msg;
     });
@@ -15800,7 +15951,7 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
       localPath: f.localPath,
     }));
     const group = state.groupChats.find((g) => g.id === gid);
-    const chosen = (groupTargets[gid] ?? []).filter((t) =>
+    let chosen = (groupTargets[gid] ?? []).filter((t) =>
       group?.members.some((m) => sameAccountKey(m, t))
     );
     const membersForMention = (group?.members ?? []).map((m) => ({
@@ -15826,6 +15977,54 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
       groupAutoChannels[gid] = chosenAutoChannels;
     }
     const replyToId = groupReplyToMsgId[gid] ?? null;
+    // AgenKu mobile: mode giliran + ganti agen otomatis token menipis
+    if (isMobilePlatform(state.platform) && group && group.members.length > 0) {
+      const turn = akTurnFor(gid);
+      const pctOf = (key: AccountKey) => {
+        const acc = state.accounts.find((a) => a.providerId === key.providerId && a.uuid === key.uuid);
+        return acc ? remainingTokenPct(acc) : null;
+      };
+      const aliasOf = (key: AccountKey) => resolveMemberMeta(state, key).alias;
+      if (turn.mode === "mention" && !inline.hasMention && chosen.length === 0) {
+        showInlineNotice(t("当前为仅 @提及模式，输入 @ 选择要标记的智能体"));
+        return;
+      }
+      if (inline.isAll) {
+        chosen = [...group.members];
+      } else if (inline.hasMention && inline.targets.length > 0) {
+        chosen = inline.targets;
+      } else if (chosen.length === 0) {
+        if (turn.mode === "order") {
+          chosen = [...group.members];
+          if ((group.workflowMode ?? "parallel") !== "review") {
+            await callCommand("update_group_workflow", { groupId: gid, workflowMode: "review", maxRelayHops: group.maxRelayHops ?? 2, commander: group.commander ?? null, crossMemberContext: group.crossMemberContext !== false });
+          }
+        } else if (turn.mode === "turn") {
+          const pick = group.members[turn.idx % group.members.length];
+          turn.idx = (turn.idx + 1) % Math.max(1, group.members.length);
+          akSaveJson(AK_TURN_KEY, akTurnState);
+          chosen = [pick];
+        }
+      }
+      if (chosen.length === 1) {
+        const pct = pctOf(chosen[0]);
+        if (pct !== null && pct <= 15) {
+          const alt = group.members
+            .filter((m) => !sameAccountKey(m, chosen[0]))
+            .map((m) => ({ m, pct: pctOf(m) }))
+            .filter((x) => x.pct === null || x.pct > 15)
+            .sort((a, b) => (b.pct ?? 50) - (a.pct ?? 50))[0];
+          if (alt) {
+            const note = t("令牌几乎用完，已转交其他成员", aliasOf(chosen[0]), pct, aliasOf(alt.m));
+            const meta = akMetaFor(gid);
+            meta.log = [...meta.log.slice(-9), note];
+            akSaveJson(AK_GROUP_META_KEY, akGroupMeta);
+            showInlineNotice(note);
+            chosen = [alt.m];
+          }
+        }
+      }
+    }
     groupSending = true;
     forceChatScrollBottomKeys.add(`group:${gid}`);
     groupDrafts[gid] = "";
@@ -16023,8 +16222,8 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
     const mentionCandidates: MentionCandidate[] = activeGroup
       ? [
           {
-            label: t("全体成员"),
-            sub: t("向全部有效成员转发"),
+            label: getLanguage() === "id" ? "semua" : t("全体成员"),
+            sub: t("标记所有成员"),
             insert: getLanguage() === "zh-CN" ? "全体成员" : getLanguage() === "id" ? "semua" : "all",
           },
           ...groupByMemberCategory(
@@ -16043,15 +16242,16 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
               const roleText = (activeGroup.memberRoles ?? []).find((r) =>
                 sameAccountKey(r.member, m)
               )?.role;
+              const pct = meta.acc ? remainingTokenPct(meta.acc) : null;
+              const isAdmin = akMetaFor(activeGroup.id).admins.includes(`${m.providerId}:${m.uuid}`);
               return {
                 label: disambig,
-                sub: meta.loggedOut
-                  ? t("{0} · 未登录", cat.label)
-                  : meta.pageError
-                    ? t("{0} · 状态异常", cat.label)
-                    : roleText
-                      ? `${cat.label} · ${roleText}`
-                      : cat.label,
+                sub: [
+                  meta.acc ? agentRoleLabel(state, meta.acc) : cat.label,
+                  roleText ?? "",
+                  isAdmin ? t("管理员") : "",
+                  pct !== null ? `${t("剩余令牌")} ${pct}%` : t("额度待同步"),
+                ].filter(Boolean).join(" · "),
                 insert: disambig,
                 groupLabel: cat.label,
               };
@@ -16069,9 +16269,9 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
       cursor: number
     ): { start: number; query: string } | null => {
       const before = val.slice(0, cursor);
-      for (let i = before.length - 1; i >= 0; i -= 1) {
+      for (let i = before.length - 1; i >= 0 && before.length - i <= 28; i -= 1) {
         const ch = before[i];
-        if (/\s/.test(ch)) return null;
+        if (ch === "\n") return null;
         if (ch === "@") {
           if (i > 0 && isAsciiWordChar(before[i - 1])) return null;
           return { start: i, query: before.slice(i + 1) };
@@ -16204,11 +16404,13 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
         .join("");
       mentionMenuEl.hidden = false;
       mentionMenuEl.querySelectorAll<HTMLButtonElement>("[data-mention-idx]").forEach((btn) => {
-        btn.addEventListener("mousedown", (ev) => {
+        const pick = (ev: Event) => {
           ev.preventDefault();
           const idx = Number(btn.dataset.mentionIdx ?? "-1");
           if (idx >= 0) applyMentionCandidate(idx);
-        });
+        };
+        btn.addEventListener("mousedown", pick);
+        btn.addEventListener("touchend", pick, { passive: false });
       });
       mentionMenuEl
         .querySelector<HTMLElement>(".group-mention-item.active")
@@ -18367,6 +18569,11 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
       });
     };
     document.querySelector("#direct-attach-btn")?.addEventListener("click", () => {
+      if (isMobilePlatform(state.platform)) {
+        mobileAttachMenuFor = mobileAttachMenuFor === "direct" ? null : "direct";
+        rerenderPreservingScroll();
+        return;
+      }
       void pickDesktopComposerFiles(directAttachedFiles, activeDraftKey, "#direct-file-input", (msg) => {
         cueStageError = msg;
       });
@@ -21414,6 +21621,16 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
         }
       }
       if (saved && modal === currentModal) {
+        if (!currentModal.group && isMobilePlatform(state.platform)) {
+          mobileTab = "messages";
+          mobileGroupListOpen = false;
+          mobileGroupInfoOpen = false;
+          if (snapshot?.activeGroupId) {
+            const meta = akMetaFor(snapshot.activeGroupId);
+            meta.log = [...meta.log.slice(-9), t("群聊已创建，你是群管理员")];
+            akSaveJson(AK_GROUP_META_KEY, akGroupMeta);
+          }
+        }
         await setModal({ kind: "none" });
       }
     } else if (currentModal.kind === "group-knowledge") {
