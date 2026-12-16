@@ -260,6 +260,28 @@ jobs:
                   }
               }
           }
+          // A 429 from Maven Central poisons resolution even when the
+          // mirror could serve the artifact, so drop the rate-limited
+          // Central endpoints entirely once settings are evaluated.
+          def dropCentral = { repos ->
+              repos.removeAll { repo ->
+                  repo.hasProperty('url') && repo.url != null &&
+                      (repo.url.toString().contains('repo.maven.apache.org') ||
+                       repo.url.toString().contains('repo1.maven.org'))
+              }
+          }
+          settingsEvaluated { settings ->
+              dropCentral(settings.pluginManagement.repositories)
+              try {
+                  dropCentral(settings.dependencyResolutionManagement.repositories)
+              } catch (Exception ignored) {
+              }
+          }
+          allprojects {
+              buildscript {
+                  repositories { dropCentral(delegate) }
+              }
+          }
           EOF
       - uses: actions/cache@v4
         with:
