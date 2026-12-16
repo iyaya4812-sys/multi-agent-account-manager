@@ -11,12 +11,16 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
+    <!-- Cleartext policy lives in maam_network_security_config
+         (base-config cleartextTrafficPermitted=false, localhost only).
+         A network security config takes precedence over the generated
+         app manifest's usesCleartextTraffic="true", and declaring the
+         attribute here as false only breaks manifest merging. -->
     <application
         android:allowBackup="false"
-        android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/maam_network_security_config"
         android:dataExtractionRules="@xml/maam_data_extraction_rules"
-        tools:replace="android:allowBackup,android:usesCleartextTraffic,android:dataExtractionRules">
+        tools:replace="android:allowBackup,android:dataExtractionRules">
         <provider
             android:name="com.ldjx.accountmanager.AccountDownloadFileProvider"
             android:authorities="${applicationId}.downloadprovider"
