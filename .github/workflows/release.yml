@@ -219,6 +219,49 @@ jobs:
           workspaces: ./src-tauri -> target
       - run: npm ci
       - run: npm run tauri -- android init --ci --skip-targets-install
+      - name: Configure Maven Central mirror and Gradle cache
+        shell: bash
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/init.gradle <<'EOF'
+          // Maven Central rate-limits GitHub-hosted runners (HTTP 429).
+          // Prefer Google's official Maven Central mirror, keep the
+          // original repositories as fallback.
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2'
+          beforeSettings { settings ->
+              settings.pluginManagement {
+                  repositories {
+                      maven { url mirror }
+                      gradlePluginPortal()
+                      google()
+                      mavenCentral()
+                  }
+              }
+              try {
+                  settings.dependencyResolutionManagement {
+                      repositories {
+                          maven { url mirror }
+                      }
+                  }
+              } catch (Exception ignored) {
+              }
+          }
+          allprojects {
+              buildscript {
+                  repositories {
+                      maven { url mirror }
+                  }
+              }
+          }
+          EOF
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-agenku-v1
+          restore-keys: |
+            gradle-${{ runner.os }}-
       - name: Build test APK
         if: env.APK_VARIANT == 'debug'
         run: |
