@@ -283,6 +283,9 @@ jobs:
               }
           }
           EOF
+          # AGP lint task breaks Gradle configuration-cache serialization
+          # on current runners; disable it for CI builds.
+          echo 'org.gradle.configuration-cache=false' >> ~/.gradle/gradle.properties
       - uses: actions/cache@v4
         with:
           path: |
