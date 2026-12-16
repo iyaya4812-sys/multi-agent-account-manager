@@ -21,6 +21,12 @@ on:
         type: boolean
         default: false
         required: false
+      android_arch:
+        description: Android architecture (aarch64 is much smaller)
+        type: choice
+        options: [universal, aarch64]
+        default: universal
+        required: false
 
 permissions:
   contents: read
@@ -153,6 +159,7 @@ jobs:
       NDK_VERSION: 28.2.13676358
       BUILD_TOOLS: 37.0.0
       APK_VARIANT: ${{ github.ref_type == 'tag' && 'release' || inputs.android_variant }}
+      APK_ARCH: ${{ inputs.android_arch || 'universal' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -267,7 +274,7 @@ jobs:
         run: |
           ok=0
           for attempt in 1 2 3; do
-            if npm run tauri -- android build --debug --apk --ci; then
+            if npm run tauri -- android build --debug --apk --ci $([ "$APK_ARCH" = aarch64 ] && echo --target aarch64); then
               ok=1
               break
             fi
@@ -277,13 +284,13 @@ jobs:
           if [ "$ok" -ne 1 ]; then
             exit 1
           fi
-          cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk "$RUNNER_TEMP/account-manager-debug.apk"
+          cp $(find src-tauri/gen/android/app/build/outputs/apk -path "*/debug/*.apk" | head -1) "$RUNNER_TEMP/account-manager-debug.apk"
       - name: Build release APK
         if: env.APK_VARIANT == 'release'
         run: |
           ok=0
           for attempt in 1 2 3; do
-            if npm run tauri -- android build --apk --ci; then
+            if npm run tauri -- android build --apk --ci $([ "$APK_ARCH" = aarch64 ] && echo --target aarch64); then
               ok=1
               break
             fi
@@ -310,12 +317,12 @@ jobs:
             --ks "$keystore" --ks-key-alias "$ANDROID_KEY_ALIAS" \
             --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
             --out "$RUNNER_TEMP/account-manager-release.apk" \
-            src-tauri/gen/android/app/build/outputs/apk/universal/release/*-unsigned.apk
+            $(find src-tauri/gen/android/app/build/outputs/apk -path "*/release/*-unsigned.apk" | head -1)
       - name: Verify APK signature
         run: '"$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify "$RUNNER_TEMP"/account-manager-*.apk'
       - uses: actions/upload-artifact@v7
         with:
-          name: android-universal-${{ env.APK_VARIANT }}
+          name: android-${{ env.APK_ARCH }}-${{ env.APK_VARIANT }}
           path: ${{ runner.temp }}/account-manager-*.apk
           if-no-files-found: error
 
