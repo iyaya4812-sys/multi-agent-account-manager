@@ -249,13 +249,15 @@ impl SessionManager {
       {
         return (true, Vec::new());
       }
-      if let Some(end) = Self::starts_with_ignore_case(after, "all") {
-        if !after[end..]
-          .chars()
-          .next()
-          .is_some_and(|next| next.is_ascii_alphanumeric() || next == '_' || next == '-')
-        {
-          return (true, Vec::new());
+      for kw in ["all", "semua"] {
+        if let Some(end) = Self::starts_with_ignore_case(after, kw) {
+          if !after[end..]
+            .chars()
+            .next()
+            .is_some_and(|next| next.is_ascii_alphanumeric() || next == '_' || next == '-')
+          {
+            return (true, Vec::new());
+          }
         }
       }
       for (key, alias) in &sorted_aliases {
@@ -321,13 +323,16 @@ impl SessionManager {
         }
       }
       if matched_len.is_none() {
-        if let Some(end) = Self::starts_with_ignore_case(after, "all") {
+        for kw in ["all", "semua"] {
+          if let Some(end) = Self::starts_with_ignore_case(after, kw) {
           if !after[end..]
             .chars()
             .next()
             .is_some_and(|next| next.is_ascii_alphanumeric() || next == '_' || next == '-')
           {
             matched_len = Some(end);
+            break;
+          }
           }
         }
       }
