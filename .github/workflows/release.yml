@@ -16,12 +16,18 @@ on:
         type: boolean
         default: false
         required: false
+      android_only:
+        description: Build Android only (skip desktop and iOS)
+        type: boolean
+        default: false
+        required: false
 
 permissions:
   contents: read
 
 jobs:
   desktop:
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.android_only }}
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 70
@@ -271,6 +277,7 @@ jobs:
           if-no-files-found: error
 
   ios:
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.android_only }}
     name: iOS (Unsigned IPA)
     runs-on: macos-15
     timeout-minutes: 60
