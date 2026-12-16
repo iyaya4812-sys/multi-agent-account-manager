@@ -2069,6 +2069,102 @@ function akTurnFor(groupId: string): { mode: MobileTurnMode; idx: number } {
   if (!akTurnState[groupId]) akTurnState[groupId] = { mode: "turn", idx: 0 };
   return akTurnState[groupId];
 }
+
+// ---- VPN dalam aplikasi (WireGuard Proton) ----
+interface AkVpnProfile { id: string; name: string; endpoint: string }
+interface AkVpnState {
+  enabled: boolean;
+  killSwitch: boolean;
+  selectedId: string | null;
+  profiles: AkVpnProfile[];
+  status: "off" | "connecting" | "connected" | "error";
+  exitIp: string | null;
+  exitLocation: string | null;
+  error: string | null;
+}
+let akVpn: AkVpnState | null = null;
+let akVpnImportOpen = false;
+let akVpnBusy = false;
+async function loadAkVpn(rerender = false): Promise<void> {
+  try {
+    akVpn = await invoke<AkVpnState>("get_vpn_state");
+    if (rerender && snapshot) rerenderPreservingScroll();
+  } catch {
+    // Desktop/lama: bagian VPN tidak ditampilkan bila command tidak ada.
+    akVpn = null;
+  }
+}
+function akVpnSelected(): AkVpnProfile | null {
+  if (!akVpn) return null;
+  return akVpn.profiles.find((p) => p.id === akVpn!.selectedId) ?? akVpn.profiles[0] ?? null;
+}
+const ICON_SHIELD = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>`;
+function renderAkVpnSection(): string {
+  if (!akVpn) return "";
+  const sel = akVpnSelected();
+  const on = akVpn.enabled;
+  const statusTitle = !on
+    ? tHtml("VPN已关闭")
+    : akVpn.status === "connecting"
+      ? tHtml("VPN连接中")
+      : akVpn.status === "error"
+        ? tHtml("VPN连接失败")
+        : `${tHtml("VPN已开启")}${sel ? ` · ${escapeHtml(sel.name)}` : ""}`;
+  const statusSub = !on
+    ? tHtml("VPN使用真实IP")
+    : akVpn.status === "error"
+      ? escapeHtml(akVpn.error ?? "")
+      : akVpn.exitIp
+        ? `${tHtml("VPN出口IP", akVpn.exitIp)}${akVpn.exitLocation ? ` · ${escapeHtml(akVpn.exitLocation)}` : ""} · ${tHtml("VPN所有账号经此IP")}`
+        : tHtml("VPN所有账号经此IP");
+  const chips = akVpn.profiles.map((prof) => `
+    <button class="ak-vpn-chip ${sel?.id === prof.id ? "active" : ""}" data-ak-vpn-select="${escapeHtml(prof.id)}" type="button" ${akVpnBusy ? "disabled" : ""}>${escapeHtml(prof.name)}</button>`).join("");
+  return `
+        <div class="me-section-title">${tHtml("应用内VPN")}</div>
+        <div class="me-section ak-vpn-card ${on && akVpn.status === "connected" ? "on" : ""}">
+          <div class="ak-vpn-head">
+            <span class="ak-vpn-ico ${on ? "on" : ""}">${ICON_SHIELD}</span>
+            <span class="ak-vpn-main">
+              <b>${statusTitle}</b>
+              <small class="${on && akVpn.status === "error" ? "ak-vpn-err" : ""}">${statusSub}</small>
+            </span>
+            <button id="ak-vpn-toggle" class="ak-vpn-switch ${on ? "on" : ""}" type="button" role="switch" aria-checked="${on}" aria-label="${tHtml("应用内VPN")}" ${akVpnBusy ? "disabled" : ""}><i></i></button>
+          </div>
+          ${akVpn.profiles.length ? `<div class="ak-vpn-chips">${chips}</div>` : `<div class="ak-vpn-empty">${tHtml("VPN尚未导入")}</div>`}
+          <div class="ak-vpn-row">
+            <span class="ak-vpn-main"><b>${tHtml("VPN断开时阻断")}</b><small>${tHtml("VPN断开时阻断说明")}</small></span>
+            <button id="ak-vpn-kill" class="ak-vpn-switch ${akVpn.killSwitch ? "on" : ""}" type="button" role="switch" aria-checked="${akVpn.killSwitch}" aria-label="${tHtml("VPN断开时阻断")}" ${akVpnBusy ? "disabled" : ""}><i></i></button>
+          </div>
+          ${sel ? `
+          <div class="ak-vpn-manage">
+            <input id="ak-vpn-rename-input" class="ak-vpn-input" type="text" value="${escapeHtml(sel.name)}" maxlength="60" aria-label="${tHtml("VPN服务器名称")}" />
+            <button id="ak-vpn-rename-btn" class="ak-info-btn" type="button" ${akVpnBusy ? "disabled" : ""}>${tHtml("VPN重命名")}</button>
+            <button id="ak-vpn-delete-btn" class="ak-info-btn danger" type="button" ${akVpnBusy ? "disabled" : ""}>${tHtml("VPN删除服务器")}</button>
+          </div>` : ""}
+          <button id="ak-vpn-import-toggle" class="ak-vpn-import-btn" type="button">${tHtml("导入Proton配置")}</button>
+          ${akVpnImportOpen ? `
+          <div class="ak-vpn-import">
+            <input id="ak-vpn-name-input" class="ak-vpn-input" type="text" placeholder="${tHtml("VPN服务器名称")}" maxlength="60" />
+            <label class="ak-vpn-file-btn">${tHtml("VPN选择配置文件")}<input id="ak-vpn-file-input" type="file" accept=".conf,.txt,text/plain" hidden /></label>
+            <textarea id="ak-vpn-text-input" class="ak-vpn-textarea" rows="5" placeholder="${tHtml("VPN粘贴配置")}" spellcheck="false" autocomplete="off"></textarea>
+            <button id="ak-vpn-import-btn" class="ak-vpn-import-btn primary" type="button" ${akVpnBusy ? "disabled" : ""}>${tHtml("VPN导入按钮")}</button>
+          </div>` : ""}
+        </div>`;
+}
+function renderAkVpnListLine(): string {
+  if (!akVpn) return "";
+  const sel = akVpnSelected();
+  if (akVpn.enabled && akVpn.status === "connected") {
+    return `<div class="ak-vpn-listline on">${tHtml("VPN开启提示", sel?.name ?? "")}${akVpn.exitIp ? ` · ${escapeHtml(akVpn.exitIp)}` : ""}</div>`;
+  }
+  if (akVpn.enabled && akVpn.status === "error") {
+    return `<div class="ak-vpn-listline err">${tHtml("VPN连接失败")}${akVpn.error ? ` · ${escapeHtml(akVpn.error)}` : ""}</div>`;
+  }
+  if (akVpn.enabled) {
+    return `<div class="ak-vpn-listline">${tHtml("VPN连接中")}</div>`;
+  }
+  return `<div class="ak-vpn-listline">${tHtml("VPN关闭提示")}</div>`;
+}
 let akVoiceState: { target: "group" | "direct"; startedAt: number; timer: number | null; recorder: MediaRecorder | null; chunks: Blob[]; stream: MediaStream | null } | null = null;
 
 let toolsGroupId: string | null = null;
@@ -10046,7 +10142,7 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
       ${mobileMessagesQuery ? `<button id="mobile-messages-search-clear" class="mini-link-btn" type="button">${tHtml("清空")}</button>` : ""}
     </div>` : ""}
     ${conflictsHtml}
-    <div class="mobile-im-scroll ak-list-scroll">${bodyHtml}</div>
+    <div class="mobile-im-scroll ak-list-scroll">${renderAkVpnListLine()}${bodyHtml}</div>
     <button id="ak-fab-create-group" class="ak-fab" type="button" title="${tHtml("新建群聊")}" aria-label="${tHtml("新建群聊")}">${ICON_GROUP_PLUS}</button>
   `;
 }
@@ -10108,6 +10204,7 @@ function renderMobileMeTab(state: ManagerSnapshot): string {
             <div class="me-profile-sub">${tHtml("{0} 个账号 · {1} 个群聊 · {2} 个 API/CLI", museAccounts(state).length, state.groupChats.length, extCount)}</div>
           </div>
         </div>
+        ${renderAkVpnSection()}
         <div class="me-section">
           <button id="ak-theme-toggle-btn2" class="me-cell" type="button">
             <span class="me-cell-icon">${ICON_MOON}</span>
@@ -13084,7 +13181,7 @@ function render(): void {
               <span class="mobile-nav-label">${tHtml("工具")}</span>
             </button>
             <button class="mobile-nav-item ${mobileTab === "me" ? "active" : ""}" data-mobile-tab="me" type="button">
-              <span class="mobile-nav-icon">${ICON_ME}${hasAppUpdate ? `<span class="update-dot" aria-hidden="true"></span>` : ""}</span>
+              <span class="mobile-nav-icon">${ICON_ME}${akVpn?.enabled && akVpn.status === "connected" ? `<span class="ak-vpn-dot" aria-hidden="true"></span>` : hasAppUpdate ? `<span class="update-dot" aria-hidden="true"></span>` : ""}</span>
               <span class="mobile-nav-label">${tHtml("我")}</span>
             </button>
           </nav>
@@ -13913,6 +14010,78 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
     btn.addEventListener("click", async () => {
       document.querySelector<HTMLButtonElement>("#settings-btn")?.click();
     });
+  });
+
+  // ---- VPN dalam aplikasi ----
+  const akVpnCall = async (cmd: string, args: Record<string, unknown>, okMsg?: string) => {
+    if (akVpnBusy) return;
+    akVpnBusy = true;
+    rerenderPreservingScroll();
+    try {
+      akVpn = await invoke<AkVpnState>(cmd, args);
+      if (okMsg) showInlineNotice(okMsg);
+    } catch (err) {
+      showInlineNotice(String(err));
+      await loadAkVpn();
+    } finally {
+      akVpnBusy = false;
+      rerenderPreservingScroll();
+    }
+  };
+  document.querySelector("#ak-vpn-toggle")?.addEventListener("click", async () => {
+    if (!akVpn) return;
+    const next = !akVpn.enabled;
+    await akVpnCall("set_vpn_enabled", { enabled: next }, next ? t("VPN已开启通知") : t("VPN已关闭通知"));
+  });
+  document.querySelector("#ak-vpn-kill")?.addEventListener("click", async () => {
+    if (!akVpn) return;
+    await akVpnCall("set_vpn_kill_switch", { killSwitch: !akVpn.killSwitch });
+  });
+  document.querySelectorAll<HTMLElement>("[data-ak-vpn-select]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const profileId = btn.dataset.akVpnSelect;
+      if (!profileId || akVpn?.selectedId === profileId) return;
+      await akVpnCall("select_vpn_profile", { profileId });
+    });
+  });
+  document.querySelector("#ak-vpn-import-toggle")?.addEventListener("click", () => {
+    akVpnImportOpen = !akVpnImportOpen;
+    rerenderPreservingScroll();
+  });
+  document.querySelector<HTMLInputElement>("#ak-vpn-file-input")?.addEventListener("change", async (ev) => {
+    const file = (ev.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const name = document.querySelector<HTMLInputElement>("#ak-vpn-name-input")?.value.trim() || null;
+      await akVpnCall("import_vpn_config", { name, fileName: file.name, text }, t("VPN配置已导入"));
+      akVpnImportOpen = false;
+      rerenderPreservingScroll();
+    } catch (err) {
+      showInlineNotice(String(err));
+    }
+  });
+  document.querySelector("#ak-vpn-import-btn")?.addEventListener("click", async () => {
+    const text = document.querySelector<HTMLTextAreaElement>("#ak-vpn-text-input")?.value ?? "";
+    const name = document.querySelector<HTMLInputElement>("#ak-vpn-name-input")?.value.trim() || null;
+    if (!text.trim()) {
+      showInlineNotice(t("VPN尚未导入"));
+      return;
+    }
+    await akVpnCall("import_vpn_config", { name, fileName: null, text }, t("VPN配置已导入"));
+    akVpnImportOpen = false;
+    rerenderPreservingScroll();
+  });
+  document.querySelector("#ak-vpn-rename-btn")?.addEventListener("click", async () => {
+    const sel = akVpnSelected();
+    const name = document.querySelector<HTMLInputElement>("#ak-vpn-rename-input")?.value.trim() ?? "";
+    if (!sel || !name) return;
+    await akVpnCall("rename_vpn_profile", { profileId: sel.id, name });
+  });
+  document.querySelector("#ak-vpn-delete-btn")?.addEventListener("click", async () => {
+    const sel = akVpnSelected();
+    if (!sel) return;
+    await akVpnCall("delete_vpn_profile", { profileId: sel.id }, t("VPN服务器已删除"));
   });
 
   // Lampiran menu melayang (Galeri/Kamera/Dokumen/Audio/Lokasi/Kontak)
@@ -22981,6 +23150,7 @@ async function bootstrap(): Promise<void> {
     return;
   }
   document.documentElement.dataset.platform = snapshot.platform;
+  if (isMobilePlatform(snapshot.platform)) void loadAkVpn(true);
   syncAndroidDocumentZoom(clampUiZoomPercent(snapshot.settings.uiZoomPercent));
   applyTheme();
   applyAppearance();

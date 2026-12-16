@@ -18,6 +18,12 @@ Perubahan fork ini dibanding upstream v0.8.0:
 - Backup Android dimatikan dan cleartext dibatasi ke localhost.
 - Identitas aplikasi `id.fhan.agenku`, nama AgenKu, ikon baru.
 - Opsi CI `android_only` untuk build Android saja.
+- UI mobile ala WhatsApp fokus Muse (0.8.3): tab Obrolan/Grup/Agen,
+  chat pribadi + grup, admin grup, mention @semua, lampiran, pesan suara.
+- VPN dalam aplikasi (0.8.4): impor konfigurasi WireGuard Proton VPN
+  Free (.conf) di tab Saya; satu IP bersama untuk akun tanpa pool/proxy
+  sendiri lewat endpoint WireGuard sing-box, fail-closed bila blokir
+  aktif. Private key disimpan terpisah dan tidak ikut sinkronisasi.
 
 Catatan keamanan: rahasia akun masih tersimpan plaintext di database
 aplikasi. Gunakan akun cadangan terlebih dahulu dan jangan mengimpor

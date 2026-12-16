@@ -69,6 +69,7 @@ mod group_chat;
 mod group_execution;
 mod media_cache;
 mod notes_desktop_tools;
+mod vpn;
 mod webview_lifecycle;
 
 #[cfg(test)]
@@ -2058,7 +2059,13 @@ impl SessionManager {
         return Err("中转链式代理未就绪，已阻止绕过中转直连".to_string());
       }
     }
-    platform::parse_account_proxy(&resolved_single)
+    // Akun dengan proxy sendiri tetap lewat proxy-nya. Akun tanpa
+    // pool/proxy sendiri mengikuti VPN dalam aplikasi bila menyala
+    // (satu IP bersama); gagal + blokir aktif = error fail-closed.
+    if let Some(single) = platform::parse_account_proxy(&resolved_single)? {
+      return Ok(Some(single));
+    }
+    crate::wireguard_vpn::effective_proxy_for_account()
   }
 
   #[cfg_attr(not(desktop), allow(dead_code))]
@@ -2189,14 +2196,78 @@ impl SessionManager {
       let _ = app;
       static SYNC_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
       let _sync_guard = SYNC_LOCK.lock().await;
-      let (pools, enable_ipv6) = {
+      let (pools, enable_ipv6, app_data_dir) = {
         let locked = self.inner.lock().await;
         (
           locked.store.proxy_pools.clone(),
           locked.store.settings.relay_proxy.enable_ipv6,
+          locked.app_data_dir.clone(),
         )
       };
-      let result = crate::singbox_sidecar::sync_runtime(&pools, enable_ipv6).await;
+      // VPN dalam aplikasi: konfigurasi terpisah, tidak ikut sync.
+      let vpn_store = crate::wireguard_vpn::load_store(&app_data_dir);
+      let vpn_config = if vpn_store.enabled {
+        vpn_store.selected_profile().map(|p| p.config.clone())
+      } else {
+        None
+      };
+      if vpn_config.is_some() {
+        // Fail-closed sejak awal (termasuk saat aplikasi baru dibuka
+        // dengan VPN menyala): akun diblokir sampai uji IP berhasil.
+        if !matches!(
+          crate::wireguard_vpn::runtime_status(),
+          crate::wireguard_vpn::VpnRuntimeStatus::Connected
+        ) {
+          crate::wireguard_vpn::set_runtime_connecting(vpn_store.kill_switch);
+        }
+      } else if vpn_store.enabled {
+        crate::wireguard_vpn::set_runtime_error(
+          "VPN menyala tetapi belum ada konfigurasi server. Impor file .conf Proton dulu."
+            .to_string(),
+        );
+      } else {
+        crate::wireguard_vpn::set_runtime_off(vpn_store.kill_switch);
+      }
+      let result =
+        crate::singbox_sidecar::sync_runtime(&pools, enable_ipv6, vpn_config.as_ref()).await;
+      // Uji IP keluar nyata lewat tunnel bila runtime berubah atau
+      // status belum terhubung.
+      if let Ok((changed, Some(vpn_proxy))) = &result {
+        let already_connected = matches!(
+          crate::wireguard_vpn::runtime_status(),
+          crate::wireguard_vpn::VpnRuntimeStatus::Connected
+        );
+        if *changed || !already_connected {
+          match platform::probe_proxy_exit_ip(vpn_proxy.as_str()).await {
+            Some((ip, location)) => {
+              crate::wireguard_vpn::set_runtime_connected(vpn_proxy.clone(), Some(ip), location);
+            }
+            None => {
+              tokio::time::sleep(std::time::Duration::from_millis(1500)).await;
+              match platform::probe_proxy_exit_ip(vpn_proxy.as_str()).await {
+                Some((ip, location)) => {
+                  crate::wireguard_vpn::set_runtime_connected(
+                    vpn_proxy.clone(),
+                    Some(ip),
+                    location,
+                  );
+                }
+                None => {
+                  crate::wireguard_vpn::set_runtime_error(
+                    "Server VPN tidak menjawab. Periksa koneksi internet atau impor ulang konfigurasi Proton yang masih berlaku."
+                      .to_string(),
+                  );
+                }
+              }
+            }
+          }
+        }
+      } else if let Err(err) = &result {
+        if vpn_config.is_some() {
+          crate::wireguard_vpn::set_runtime_error(err.clone());
+        }
+      }
+      let result = result.map(|_| ());
       let locked = self.inner.lock().await;
       for pool in &locked.store.proxy_pools {
         Self::sync_bound_pool_routes(&locked.store, &pool.id);

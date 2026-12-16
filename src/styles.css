@@ -14246,3 +14246,44 @@ body.wx-col-resizing * {
 :root[data-theme="dark"] .wx-mobile .ak-tools-scroll, :root[data-theme="dark"] .wx-mobile .ak-group-info { background:#0b141a; }
 :root[data-theme="dark"] .wx-mobile .mobile-bottom-nav { background:#1f2c34; border-top-color:#2a3942; }
 :root[data-theme="dark"] .wx-mobile .ak-tool-text b, :root[data-theme="dark"] .wx-mobile .ak-msg-menu > button { color:#e9edef; }
+
+/* VPN dalam aplikasi (tab Saya) */
+.wx-mobile .ak-vpn-card { padding:14px 16px; margin:0 12px 14px; border:1.5px solid #e3e7ea; border-radius:16px; background:#fff; }
+.wx-mobile .ak-vpn-card.on { border-color:#00a884; }
+.wx-mobile .ak-vpn-head, .wx-mobile .ak-vpn-row { display:flex; align-items:center; gap:12px; }
+.wx-mobile .ak-vpn-row { margin-top:13px; padding-top:12px; border-top:1px solid #f0f2f3; }
+.wx-mobile .ak-vpn-ico { width:44px; height:44px; border-radius:50%; background:#eef1f3; color:#8a8f98; display:flex; align-items:center; justify-content:center; flex:none; }
+.wx-mobile .ak-vpn-ico.on { background:linear-gradient(135deg,#075e75,#00a884); color:#fff; }
+.wx-mobile .ak-vpn-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.wx-mobile .ak-vpn-main b { font-size:14.5px; color:#111b21; }
+.wx-mobile .ak-vpn-main small { font-size:11.5px; color:#667781; line-height:1.45; }
+.wx-mobile .ak-vpn-main small.ak-vpn-err { color:#d92d20; }
+.wx-mobile .ak-vpn-switch { width:50px; height:29px; border:none; border-radius:999px; background:#c9ccd1; position:relative; cursor:pointer; flex:none; padding:0; }
+.wx-mobile .ak-vpn-switch i { position:absolute; top:3px; left:3px; width:23px; height:23px; border-radius:50%; background:#fff; transition:left .2s; }
+.wx-mobile .ak-vpn-switch.on { background:#00a884; }
+.wx-mobile .ak-vpn-switch.on i { left:24px; }
+.wx-mobile .ak-vpn-switch:disabled { opacity:.55; }
+.wx-mobile .ak-vpn-chips { display:flex; gap:7px; margin-top:13px; flex-wrap:wrap; }
+.wx-mobile .ak-vpn-chip { padding:7px 12px; border-radius:999px; font-size:12px; cursor:pointer; background:#f0f2f5; color:#3b4a54; border:1px solid transparent; font-family:inherit; }
+.wx-mobile .ak-vpn-chip.active { background:#d9fdd3; color:#008069; border-color:#00a884; font-weight:700; }
+.wx-mobile .ak-vpn-empty { margin-top:12px; font-size:12.5px; color:#667781; }
+.wx-mobile .ak-vpn-manage { display:flex; gap:7px; margin-top:12px; align-items:center; }
+.wx-mobile .ak-vpn-input { flex:1; min-width:0; padding:9px 11px; border:1px solid #dfe5e7; border-radius:10px; font-size:13px; font-family:inherit; background:#fff; color:#111b21; }
+.wx-mobile .ak-vpn-import-btn { margin-top:12px; width:100%; padding:10px; border:1.5px solid #00a884; border-radius:999px; background:#fff; color:#008069; font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.wx-mobile .ak-vpn-import-btn.primary { background:#00a884; color:#fff; }
+.wx-mobile .ak-vpn-import { display:flex; flex-direction:column; gap:9px; margin-top:11px; }
+.wx-mobile .ak-vpn-file-btn { padding:10px; border:1px dashed #00a884; border-radius:12px; text-align:center; font-size:12.5px; font-weight:700; color:#008069; cursor:pointer; }
+.wx-mobile .ak-vpn-textarea { padding:10px 11px; border:1px solid #dfe5e7; border-radius:10px; font-size:12px; font-family:monospace; resize:vertical; background:#fff; color:#111b21; }
+.wx-mobile .ak-vpn-listline { padding:9px 16px 3px; font-size:12px; color:#8696a0; }
+.wx-mobile .ak-vpn-listline.on { color:#008069; }
+.wx-mobile .ak-vpn-listline.err { color:#d92d20; }
+.wx-mobile .ak-vpn-dot { position:absolute; top:-2px; right:-4px; width:9px; height:9px; border-radius:50%; background:#00a884; border:2px solid #fff; }
+.wx-mobile .mobile-nav-icon { position:relative; }
+:root[data-theme="dark"] .wx-mobile .ak-vpn-card { background:#1f2c34; border-color:#2a3942; }
+:root[data-theme="dark"] .wx-mobile .ak-vpn-card.on { border-color:#00a884; }
+:root[data-theme="dark"] .wx-mobile .ak-vpn-main b { color:#e9edef; }
+:root[data-theme="dark"] .wx-mobile .ak-vpn-chip { background:#2a3942; color:#d1d7db; }
+:root[data-theme="dark"] .wx-mobile .ak-vpn-chip.active { background:#005c4b; color:#d9fdd3; }
+:root[data-theme="dark"] .wx-mobile .ak-vpn-input, :root[data-theme="dark"] .wx-mobile .ak-vpn-textarea { background:#2a3942; border-color:#374045; color:#e9edef; }
+:root[data-theme="dark"] .wx-mobile .ak-vpn-import-btn { background:#1f2c34; }
+:root[data-theme="dark"] .wx-mobile .ak-vpn-import-btn.primary { background:#00a884; color:#fff; }

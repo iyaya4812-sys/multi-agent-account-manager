@@ -25,6 +25,7 @@ mod site_adapters;
 mod storage;
 mod sync_bundle;
 mod updater;
+mod wireguard_vpn;
 
 use platform::ProxyTestResult;
 use session_manager::{
@@ -1225,6 +1226,99 @@ async fn test_proxy_pool(
       enable_ipv6,
     )
     .await
+}
+
+#[tauri::command]
+async fn get_vpn_state(
+  mgr: State<'_, Arc<SessionManager>>,
+  webview: tauri::Webview,
+) -> Result<wireguard_vpn::VpnStateSummary, String> {
+  if webview.label() != "manager" {
+    return Err("Hanya halaman utama yang bisa melihat status VPN.".to_string());
+  }
+  Ok(mgr.get_vpn_state().await)
+}
+
+#[tauri::command]
+async fn import_vpn_config(
+  app: AppHandle,
+  mgr: State<'_, Arc<SessionManager>>,
+  webview: tauri::Webview,
+  name: Option<String>,
+  file_name: Option<String>,
+  text: String,
+) -> Result<wireguard_vpn::VpnStateSummary, String> {
+  if webview.label() != "manager" {
+    return Err("Hanya halaman utama yang bisa mengimpor konfigurasi VPN.".to_string());
+  }
+  mgr
+    .import_vpn_config(&app, name.as_deref(), file_name.as_deref(), &text)
+    .await
+}
+
+#[tauri::command]
+async fn set_vpn_enabled(
+  app: AppHandle,
+  mgr: State<'_, Arc<SessionManager>>,
+  webview: tauri::Webview,
+  enabled: bool,
+) -> Result<wireguard_vpn::VpnStateSummary, String> {
+  if webview.label() != "manager" {
+    return Err("Hanya halaman utama yang bisa mengatur VPN.".to_string());
+  }
+  mgr.set_vpn_enabled(&app, enabled).await
+}
+
+#[tauri::command]
+async fn set_vpn_kill_switch(
+  app: AppHandle,
+  mgr: State<'_, Arc<SessionManager>>,
+  webview: tauri::Webview,
+  kill_switch: bool,
+) -> Result<wireguard_vpn::VpnStateSummary, String> {
+  if webview.label() != "manager" {
+    return Err("Hanya halaman utama yang bisa mengatur VPN.".to_string());
+  }
+  mgr.set_vpn_kill_switch(&app, kill_switch).await
+}
+
+#[tauri::command]
+async fn select_vpn_profile(
+  app: AppHandle,
+  mgr: State<'_, Arc<SessionManager>>,
+  webview: tauri::Webview,
+  profile_id: String,
+) -> Result<wireguard_vpn::VpnStateSummary, String> {
+  if webview.label() != "manager" {
+    return Err("Hanya halaman utama yang bisa mengatur VPN.".to_string());
+  }
+  mgr.select_vpn_profile(&app, &profile_id).await
+}
+
+#[tauri::command]
+async fn rename_vpn_profile(
+  mgr: State<'_, Arc<SessionManager>>,
+  webview: tauri::Webview,
+  profile_id: String,
+  name: String,
+) -> Result<wireguard_vpn::VpnStateSummary, String> {
+  if webview.label() != "manager" {
+    return Err("Hanya halaman utama yang bisa mengatur VPN.".to_string());
+  }
+  mgr.rename_vpn_profile(&profile_id, &name).await
+}
+
+#[tauri::command]
+async fn delete_vpn_profile(
+  app: AppHandle,
+  mgr: State<'_, Arc<SessionManager>>,
+  webview: tauri::Webview,
+  profile_id: String,
+) -> Result<wireguard_vpn::VpnStateSummary, String> {
+  if webview.label() != "manager" {
+    return Err("Hanya halaman utama yang bisa mengatur VPN.".to_string());
+  }
+  mgr.delete_vpn_profile(&app, &profile_id).await
 }
 
 #[tauri::command]
@@ -3125,6 +3219,13 @@ pub fn run() {
       rotate_account_proxy_session,
       delete_proxy_pool,
       test_proxy_pool,
+      get_vpn_state,
+      import_vpn_config,
+      set_vpn_enabled,
+      set_vpn_kill_switch,
+      select_vpn_profile,
+      rename_vpn_profile,
+      delete_vpn_profile,
       check_accounts_proxy_health,
       copy_account_cookie,
       import_account_cookies,

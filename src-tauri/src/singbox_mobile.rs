@@ -1,5 +1,6 @@
 use super::{build_singbox_config_full, collect_active_pool_nodes, PoolLocalNode};
 use crate::storage::{ProxyPool, SubscriptionNode};
+use crate::wireguard_vpn::{singbox_endpoint_json, WireGuardConfig};
 use futures_util::{stream, StreamExt};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -52,19 +53,63 @@ struct Engine {
 
 impl Engine {
   fn start(ports: &[u16], nodes: &[&SubscriptionNode], enable_ipv6: bool) -> Result<Self, String> {
+    Self::start_with_vpn(ports, nodes, enable_ipv6, None)
+  }
+
+  fn start_with_vpn(
+    ports: &[u16],
+    nodes: &[&SubscriptionNode],
+    enable_ipv6: bool,
+    vpn: Option<(u16, &WireGuardConfig)>,
+  ) -> Result<Self, String> {
     let entries: Vec<_> = ports
       .iter()
       .zip(nodes)
       .map(|(&port, &node)| (port, node, false))
       .collect();
-    Self::start_config(build_singbox_config_full(
-      &entries,
-      None,
-      None,
-      &[],
-      None,
-      enable_ipv6,
-    ))
+    let mut config = build_singbox_config_full(&entries, None, None, &[], None, enable_ipv6);
+    if let Some((vpn_port, vpn_config)) = vpn {
+      // VPN dalam aplikasi: endpoint WireGuard (userspace, bukan TUN
+      // sistem) + inbound lokal khusus yang dirutekan ke endpoint itu.
+      // Akun tanpa pool/proxy sendiri memakai inbound ini sebagai proxy.
+      config["endpoints"] = json!([singbox_endpoint_json(vpn_config)]);
+      if let Some(inbounds) = config["inbounds"].as_array_mut() {
+        inbounds.push(json!({
+          "type": "mixed",
+          "tag": "in_agenku_vpn",
+          "listen": "127.0.0.1",
+          "listen_port": vpn_port,
+        }));
+      }
+      if let Some(rules) = config["route"]["rules"].as_array_mut() {
+        rules.push(json!({
+          "inbound": ["in_agenku_vpn"],
+          "outbound": "agenku-vpn",
+        }));
+      }
+      // DNS lewat tunnel bila konfigurasi Proton menyediakan DNS,
+      // agar nama host akun tidak bocor ke resolver lokal.
+      if !vpn_config.dns.is_empty() {
+        if let Some(servers) = config["dns"]["servers"].as_array_mut() {
+          servers.push(json!({
+            "type": "udp",
+            "tag": "agenku_vpn_dns",
+            "server": vpn_config.dns[0],
+            "detour": "agenku-vpn",
+          }));
+        }
+        if !config["dns"]["rules"].is_array() {
+          config["dns"]["rules"] = json!([]);
+        }
+        if let Some(rules) = config["dns"]["rules"].as_array_mut() {
+          rules.push(json!({
+            "inbound": ["in_agenku_vpn"],
+            "server": "agenku_vpn_dns",
+          }));
+        }
+      }
+    }
+    Self::start_config(config)
   }
 
   fn start_config(config: Value) -> Result<Self, String> {
@@ -90,6 +135,7 @@ struct Runtime {
   _engine: Engine,
   signature: [u8; 32],
   pools: HashMap<String, Vec<PoolLocalNode>>,
+  vpn_proxy: Option<Url>,
 }
 
 struct RuntimeState {
@@ -246,7 +292,13 @@ pub async fn validate_subscription_nodes(
   .map_err(|error| format!("校验订阅节点失败: {error}"))?
 }
 
-pub async fn sync_runtime(pools: &[ProxyPool], enable_ipv6: bool) -> Result<(), String> {
+/// Sinkronkan runtime mobile: node pool + (opsional) endpoint WireGuard
+/// VPN dalam aplikasi. Mengembalikan (berubah, proxy lokal VPN).
+pub async fn sync_runtime(
+  pools: &[ProxyPool],
+  enable_ipv6: bool,
+  vpn: Option<&WireGuardConfig>,
+) -> Result<(bool, Option<Url>), String> {
   let entries: Vec<_> = pools
     .iter()
     .flat_map(|pool| {
@@ -261,19 +313,28 @@ pub async fn sync_runtime(pools: &[ProxyPool], enable_ipv6: bool) -> Result<(), 
   for (pool_id, node) in &entries {
     hasher.update(serde_json::to_vec(&(pool_id, node)).map_err(|error| error.to_string())?);
   }
+  match vpn {
+    Some(cfg) => {
+      hasher.update(b"vpn:1");
+      // Hanya hash yang disimpan sebagai signature; kunci tidak dicatat.
+      hasher.update(serde_json::to_vec(cfg).map_err(|error| error.to_string())?);
+    }
+    None => hasher.update(b"vpn:0"),
+  }
   let signature: [u8; 32] = hasher.finalize().into();
   let gen = {
     let mut state = RUNTIME
       .lock()
       .map_err(|_| "移动端 sing-box 状态锁异常".to_string())?;
     if state.closed {
-      return Ok(());
+      return Ok((false, None));
     }
-    if entries.is_empty() && state.current.is_none() {
-      return Ok(());
+    if entries.is_empty() && vpn.is_none() && state.current.is_none() {
+      return Ok((false, None));
     }
     if state.current.as_ref().map(|runtime| runtime.signature) == Some(signature) {
-      return Ok(());
+      let vpn_proxy = state.current.as_ref().and_then(|r| r.vpn_proxy.clone());
+      return Ok((false, vpn_proxy));
     }
     state.generation = state.generation.wrapping_add(1);
     state.generation
@@ -282,18 +343,19 @@ pub async fn sync_runtime(pools: &[ProxyPool], enable_ipv6: bool) -> Result<(), 
     .into_iter()
     .map(|(pool_id, node)| (pool_id.clone(), standalone_node(node)))
     .collect();
+  let vpn_owned: Option<WireGuardConfig> = vpn.cloned();
   tokio::task::spawn_blocking(move || {
-    if entries.is_empty() {
+    if entries.is_empty() && vpn_owned.is_none() {
       let mut state = RUNTIME
         .lock()
         .map_err(|_| "移动端 sing-box 状态锁异常".to_string())?;
       if state.closed || state.generation != gen {
-        return Ok(());
+        return Ok((false, None));
       }
       let previous = state.current.take();
       drop(state);
       drop(previous);
-      return Ok(());
+      return Ok((true, None));
     }
     let next = (|| {
       engine_api()?;
@@ -312,7 +374,7 @@ pub async fn sync_runtime(pools: &[ProxyPool], enable_ipv6: bool) -> Result<(), 
           .into_iter()
           .map(|i| active_entries[i].clone())
           .collect();
-        if active_entries.is_empty() {
+        if active_entries.is_empty() && vpn_owned.is_none() {
           let first_reason = invalid_idx
             .first()
             .map(|(_, r)| r.as_str())
@@ -323,11 +385,21 @@ pub async fn sync_runtime(pools: &[ProxyPool], enable_ipv6: bool) -> Result<(), 
       let mut last_err = None;
       let mut started = None;
       for _ in 0..3 {
-        let ports = allocate_ports(active_entries.len())?;
+        let total_ports = active_entries.len() + usize::from(vpn_owned.is_some());
+        let mut ports = allocate_ports(total_ports)?;
+        let vpn_port = if vpn_owned.is_some() {
+          Some(ports.pop().expect("vpn port allocated"))
+        } else {
+          None
+        };
         let nodes: Vec<_> = active_entries.iter().map(|(_, node)| node).collect();
-        match Engine::start(&ports, &nodes, enable_ipv6) {
+        let vpn_arg = match (vpn_port, vpn_owned.as_ref()) {
+          (Some(port), Some(cfg)) => Some((port, cfg)),
+          _ => None,
+        };
+        match Engine::start_with_vpn(&ports, &nodes, enable_ipv6, vpn_arg) {
           Ok(engine) => {
-            started = Some((ports, engine));
+            started = Some((ports, vpn_port, engine));
             break;
           }
           Err(err) => {
@@ -335,8 +407,8 @@ pub async fn sync_runtime(pools: &[ProxyPool], enable_ipv6: bool) -> Result<(), 
           }
         }
       }
-      let (ports, engine) = match started {
-        Some(pair) => pair,
+      let (ports, vpn_port, engine) = match started {
+        Some(triple) => triple,
         None => return Err(last_err.unwrap_or_else(|| "启动移动端 sing-box 失败".to_string())),
       };
       let mut pools = HashMap::<String, Vec<PoolLocalNode>>::new();
@@ -351,22 +423,24 @@ pub async fn sync_runtime(pools: &[ProxyPool], enable_ipv6: bool) -> Result<(), 
         _engine: engine,
         signature,
         pools,
+        vpn_proxy: vpn_port.map(loopback_url),
       })
     })();
     match next {
       Ok(next) => {
+        let vpn_proxy = next.vpn_proxy.clone();
         let mut state = RUNTIME
           .lock()
           .map_err(|_| "移动端 sing-box 状态锁异常".to_string())?;
         if state.closed || state.generation != gen {
           drop(state);
           drop(next);
-          return Ok(());
+          return Ok((false, None));
         }
         let previous = state.current.replace(next);
         drop(state);
         drop(previous);
-        Ok(())
+        Ok((true, vpn_proxy))
       }
       Err(error) => Err(error),
     }
