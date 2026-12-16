@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -10,7 +11,12 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
-    <application android:networkSecurityConfig="@xml/maam_network_security_config">
+    <application
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/maam_network_security_config"
+        android:dataExtractionRules="@xml/maam_data_extraction_rules"
+        tools:replace="android:allowBackup,android:usesCleartextTraffic,android:dataExtractionRules">
         <provider
             android:name="com.ldjx.accountmanager.AccountDownloadFileProvider"
             android:authorities="${applicationId}.downloadprovider"

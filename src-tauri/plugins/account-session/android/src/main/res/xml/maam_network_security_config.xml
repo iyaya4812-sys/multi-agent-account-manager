@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext (HTTP) ditolak secara default. Pengecualian hanya localhost
+     untuk kebutuhan lokal. Sinkronisasi LAN/self-hosted ke IP privat berjalan
+     lewat stack jaringan native Rust (bukan Java/WebView), sehingga tidak
+     diatur file ini dan tetap berfungsi; format NSC tidak mendukung rentang
+     IP privat, jadi tidak ada pengecualian LAN di sini. -->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true" />
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
 </network-security-config>

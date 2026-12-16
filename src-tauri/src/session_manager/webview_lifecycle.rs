@@ -3061,9 +3061,8 @@ impl SessionManager {
       if let Some(error) = payload.error.take() {
         return Err(format!("Hark 授权失败: {error}"));
       }
-      if payload.nonce.is_none() && payload.code.is_some() {
-        payload.nonce = Some(nonce.clone());
-      }
+      // Nonce callback wajib ada dan cocok dengan login yang pending;
+      // callback tanpa nonce ditolak (tidak disintesis dari pending login).
       if payload.nonce.as_deref() != Some(nonce.as_str()) {
         return Err("Hark 登录回调校验失败，请重新登录".to_string());
       }

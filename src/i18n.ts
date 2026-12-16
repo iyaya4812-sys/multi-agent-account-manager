@@ -1,22 +1,37 @@
 import { english } from "./locales/en";
+import { indonesian } from "./locales/id";
+import { BACKEND_EXACT_ID } from "./locales/backend-id";
 
-export type AppLanguage = "zh-CN" | "en";
+export type AppLanguage = "zh-CN" | "en" | "id";
 
 const LANGUAGE_STORAGE_KEY = "maam_language";
-const translations: Readonly<Record<string, string>> = english;
+
+function activeTranslations(): Readonly<Record<string, string>> | null {
+  if (language === "en") return english;
+  if (language === "id") return indonesian;
+  return null;
+}
+
+function documentTitleFor(next: AppLanguage): string {
+  if (next === "en") return "叠号 · AI Account Manager";
+  if (next === "id") return "叠号 · Manajer Akun AI";
+  return "叠号";
+}
 
 function loadLanguage(): AppLanguage {
   try {
     const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (saved === "zh-CN" || saved === "en") return saved;
+    if (saved === "zh-CN" || saved === "en" || saved === "id") return saved;
   } catch {
   }
+  // "in" is the legacy ISO code for Indonesian still reported by some WebViews.
+  if (/^(?:id|in)(?:-|$)/i.test(navigator.language)) return "id";
   return /^zh(?:-|$)/i.test(navigator.language) ? "zh-CN" : "en";
 }
 
 let language = loadLanguage();
 document.documentElement.lang = language;
-document.title = language === "en" ? "叠号 · AI Account Manager" : "叠号";
+document.title = documentTitleFor(language);
 
 export function getLanguage(): AppLanguage {
   return language;
@@ -25,7 +40,7 @@ export function getLanguage(): AppLanguage {
 export function setLanguage(next: AppLanguage): void {
   language = next;
   document.documentElement.lang = next;
-  document.title = next === "en" ? "叠号 · AI Account Manager" : "叠号";
+  document.title = documentTitleFor(next);
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
   } catch {
@@ -51,12 +66,14 @@ function interpolate(message: string, values: MessageValue[]): string {
 }
 
 export function t(source: string, ...values: MessageValue[]): string {
-  const message = language === "en" && Object.hasOwn(translations, source) ? translations[source] : source;
+  const translations = activeTranslations();
+  const message = translations && Object.hasOwn(translations, source) ? translations[source] : source;
   return interpolate(message, values);
 }
 
 export function tHtml(source: string, ...values: MessageValue[]): string {
-  const message = language === "en" && Object.hasOwn(translations, source) ? escapeHtml(translations[source]) : source;
+  const translations = activeTranslations();
+  const message = translations && Object.hasOwn(translations, source) ? escapeHtml(translations[source]) : source;
   return interpolate(message, values);
 }
 
@@ -492,18 +509,138 @@ const BACKEND_PATTERN_RULES: ReadonlyArray<readonly [RegExp, (...args: string[])
   [/^已将\s*(\d+)\s*个账号切回网页端模式$/, (_, n) => `Switched ${n} accounts back to web view mode`],
 ];
 
+const BACKEND_PATTERN_RULES_ID: ReadonlyArray<readonly [RegExp, (...args: string[]) => string]> = [
+  [/^(.+?)\s*·\s*每日$/, (_, p) => `${tBackend(p)} · Harian`],
+  [/^(.+?)\s*·\s*每月$/, (_, p) => `${tBackend(p)} · Bulanan`],
+  [/^(?:已使用|已用)\s*(\d+(?:\.\d+)?)%$/, (_, pct) => `Terpakai ${pct}%`],
+  [/^已用\s*(.+?)\s*\/\s*(.+)$/, (_, u, total) => `Terpakai ${u} / ${total}`],
+  [/^(\d+(?:\.\d+)?)%（剩余\s*(.+?)）$/, (_, pct, rem) => `${pct}% (${rem} tersisa)`],
+  [/^剩余\s*(\d+(?:\.\d+)?)%$/, (_, pct) => `${pct}% tersisa`],
+  [/^剩余(?:额度)?\s*(.+)$/, (_, rem) => `${rem} tersisa`],
+  [/^余\s*(.+?)\s*积分$/, (_, rem) => `${rem} kredit tersisa`],
+  [/^余\s*(.+)$/, (_, rem) => `${rem} tersisa`],
+  [/^(.+?)\s*积分$/, (_, n) => `${n} kredit`],
+  [/^Credits 余额\s*(.+)$/, (_, bal) => `Kredit: ${bal}`],
+  [/^当前\s*(.+?)\s*\/\s*(.+)$/, (_, cur, max) => `${cur} / ${max}`],
+  [/^今天\s*(.+?)\s*重置$/, (_, tm) => `Reset hari ini ${tm}`],
+  [/^明天\s*(.+?)\s*重置$/, (_, tm) => `Reset besok ${tm}`],
+  [/^(?:将在\s*)?(\d{4})年(\d{1,2})月(\d{1,2})日(?:\s*([0-9:]+))?\s*重置$/, (_, y, m, d, tm) => (tm ? `Reset ${y}-${m}-${d} ${tm}` : `Reset ${y}-${m}-${d}`)],
+  [/^(?:将在\s*)?(\d{1,2})月(\d{1,2})日(?:\s*([0-9:]+))?\s*重置$/, (_, m, d, tm) => (tm ? `Reset ${m}/${d} ${tm}` : `Reset ${m}/${d}`)],
+  [/^(?:每周限额将在|周限额重置时间[:：]?|将在)\s*(.+?)\s*重置$/, (_, val) => `Reset ${val}`],
+  [/^(?:每周限额将在|周限额重置时间[:：]?|将在)\s*(.+)$/, (_, val) => `Reset ${val}`],
+  [/^约\s*(\d+)\s*天后重置$/, (_, d) => `Reset dalam ~${d}d`],
+  [/^约\s*(\d+)\s*小时\s*(\d+)\s*分\s*后重置$/, (_, h, m) => `Reset dalam ~${h}h ${m}m`],
+  [/^约\s*(\d+)\s*小时后重置$/, (_, h) => `Reset dalam ~${h}h`],
+  [/^约\s*(\d+)\s*分钟后重置$/, (_, m) => `Reset dalam ~${m}m`],
+  [/^(.+?)\s*重置$/, (_, tm) => `Reset ${tm}`],
+  [/^周期[:：]\s*(.+)$/, (_, period) => `Periode: ${period}`],
+  [/^有效期至\s*(.+)$/, (_, d) => `Berlaku hingga ${d}`],
+  [/^(.+?)额度$/, (_, name) => `${tBackend(name)} kuota`],
+  [/^已开启自动同步（每\s*(\d+)\s*分钟\s*\/\s*登录变更即时触发）$/, (_, mins) => `Sinkronisasi otomatis aktif (setiap ${mins} menit / langsung saat masuk)`],
+  [/^已开启自动同步（每\s*(\d+)\s*分钟）$/, (_, mins) => `Sinkronisasi otomatis aktif (setiap ${mins} menit)`],
+  [/^(启动|恢复)检查：本地已是最新$/, (_, phase) => `${phase === "启动" ? "Saat mulai" : "Saat dilanjutkan"} cek: sudah terbaru`],
+  [
+    /^(启动|恢复)已自动合并（新增\s*(\d+)\s*\/\s*更新\s*(\d+)\s*账号(?:\s*\/\s*同步\s*(\d+)\s*登录态)?）$/,
+    (_, phase, a, u, c) =>
+      `${phase === "启动" ? "Saat mulai" : "Saat dilanjutkan"} digabung otomatis (+${a} ditambah, ${u} diperbarui${c ? `, ${c} sesi` : ""})`,
+  ],
+  [/^已注册并登录自建账号\s+(.+)$/, (_, u) => `Terdaftar dan masuk sebagai ${u}`],
+  [/^已登录自建账号\s+(.+)$/, (_, u) => `Masuk sebagai ${u}`],
+  [/^已同步\s*(\d+)\s*条最新消息与变更$/, (_, n) => `Tersinkron ${n} pesan dan perubahan terbaru`],
+  [/^自建同步连接成功，云端已有快照（版本\s*#(\d+)）$/, (_, rev) => `Sinkronisasi mandiri terhubung; snapshot cloud ditemukan (v${rev})`],
+  [/^Muse VM 状态异常 \(([^)]+)\)，回退 WebView$/, (_, s) => `Status Muse VM tidak normal (${s}); kembali ke WebView`],
+  [/^(启动|恢复)自动拉取跳过：(.*)$/, (_, phase, reason) => `${phase === "启动" ? "Saat mulai" : "Saat dilanjutkan"} tarik otomatis dilewati: ${tBackend(reason)}`],
+  [/^(启动|恢复)自动合并失败：(.*)$/, (_, phase, reason) => `${phase === "启动" ? "Saat mulai" : "Saat dilanjutkan"} gabung otomatis gagal: ${tBackend(reason)}`],
+  [
+    /^同步完成：新增\s*(\d+)\s*个账号，更新\s*(\d+)\s*个账号，写入\s*(\d+)\s*个账号登录态(?:，合并\s*(\d+)\s*个代理池)?(?:，代理池启动失败（(.*?)）)?(?:，(\d+)\s*个账号登录态写入失败（(.*)）)?$/,
+    (_, a, u, c, pools, proxyErr, failCnt, failErr) =>
+      `Tersinkron: +${a} ditambah, ${u} diperbarui, ${c} sesi ditulis${pools ? `, ${pools} pool proxy digabung` : ""}${proxyErr ? `, pool proxy gagal dimulai (${tBackend(proxyErr)})` : ""}${failCnt ? `, ${failCnt} gagal (${tBackend(failErr || "")})` : ""}`,
+  ],
+  [/^自动(上传|加密|解密|同步打包)失败：(.*)$/, (_, kind, reason) => {
+    const map: Record<string, string> = { "上传": "unggah", "加密": "enkripsi", "解密": "dekripsi", "同步打包": "pengemasan" };
+    return `Otomatis-${map[kind] ?? "sinkronisasi"} gagal: ${tBackend(reason)}`;
+  }],
+  [/^已同步 Cue Agent\/角色列表（共\s*(\d+)\s*个）$/, (_, count) => `Peran Cue tersinkron (${count} total)`],
+  [/^已为「(.+?)」开启原生轻量单聊，已释放网页视图$/, (_, alias) => `Chat ringan diaktifkan untuk "${alias}" dan webview dilepas`],
+  [/^已将「(.+?)」切换回网页端模式$/, (_, alias) => `"${alias}" kembali ke mode web`],
+  [/^已为「(.+?)」刷新代理会话 IP$/, (_, alias) => `IP sesi proxy diganti untuk "${alias}"`],
+  [/^已切换 Cue 角色：(.+)$/, (_, name) => `Peran Cue diganti: ${name}`],
+  [/^已切换到话题：(.+)$/, (_, title) => `Topik diganti: ${title}`],
+  [/^已归档并开启新的\s*(.+?)\s*对话$/, (_, name) => `Diarsipkan dan memulai chat ${tBackend(name)} baru`],
+  [/^已添加自定义隔离站点「(.+?)」$/, (_, name) => `Situs kustom ditambah "${name}"`],
+  [/^已删除自定义站点「(.+?)」$/, (_, name) => `Situs kustom dihapus "${name}"`],
+  [/^已导出对话记录至下载目录：(.+)$/, (_, file) => `Chat diekspor ke Unduhan: ${file}`],
+  [/^已导出抓包诊断（(\d+)\s*条请求\/帧，(\d+)\s*条脚本线索）：(.+)$/, (_, r, s, p) => `Diagnostik diekspor (${r} permintaan/frame, ${s} petunjuk skrip): ${p}`],
+  [/^Cloudflare 槽位 \[(.+?)\] 连接成功，已检测到云端备份$/, (_, slot) => `Terhubung ke slot Cloudflare [${slot}]; cadangan cloud ditemukan`],
+  [/^Cloudflare 槽位 \[(.+?)\] 可用（尚无数据，上传后将自动绑定此口令）$/, (_, slot) => `slot Cloudflare [${slot}] siap (kosong; unggahan pertama mengikat token ini)`],
+  [/^GitHub Gist 连接成功，已检测到文件\s*(.+)$/, (_, file) => `Terhubung ke GitHub Gist; file ditemukan ${file}`],
+  [/^GitHub Gist 连接成功（尚未包含\s*(.+?)，上传后将写入）$/, (_, file) => `Terhubung ke GitHub Gist (${file} belum ada; akan dibuat saat unggah)`],
+  [/^GitHub Token 验证通过（(.+?)），首次上传将自动创建私有 Gist$/, (_, login) => `Token GitHub terverifikasi (${login}); unggahan pertama akan membuat Gist privat`],
+  [/^(打开独立会话页面失败|连接云同步服务失败|页面加载失败|OpenAI 授权失败|拉起系统浏览器完成 Google 授权失败|拉起系统浏览器失败|Hark 授权失败|写入 Cookie 失败|读取账号 Cookie 失败|访问 Windows WebView2 失败|提交账号记录写盘失败|下载更新包失败|网络请求失败|拉取交流群配置失败|加密上传失败|上传到 Cloudflare 槽位失败|上传到 GitHub Gist 失败|上传到 HTTP 端点失败|从 GitHub Gist 拉取失败|从 Cloudflare 槽位拉取失败|从 HTTP 端点拉取失败|构造 WS 请求失败|连接实时同步通道失败|创建媒体缓存目录失败|写入下载媒体失败|序列化增量事件失败|编码增量事件失败|编码加密附件失败|Muse lease-vm 失败|无法创建临时下载目录|代理配置未就绪)[:：]?\s*(.*)$/, (_, prefix, rest) => {
+    const labelMap: Record<string, string> = {
+      "打开独立会话页面失败": "Gagal membuka sesi",
+      "连接云同步服务失败": "Koneksi sinkronisasi cloud gagal",
+      "页面加载失败": "Halaman gagal dimuat",
+      "OpenAI 授权失败": "Otorisasi OpenAI gagal",
+      "拉起系统浏览器完成 Google 授权失败": "Gagal membuka browser sistem untuk masuk Google",
+      "拉起系统浏览器失败": "Gagal membuka browser sistem",
+      "Hark 授权失败": "Otorisasi Hark gagal",
+      "写入 Cookie 失败": "Gagal menulis cookie",
+      "读取账号 Cookie 失败": "Gagal membaca cookie akun",
+      "访问 Windows WebView2 失败": "Gagal mengakses Windows WebView2",
+      "提交账号记录写盘失败": "Gagal menyimpan data akun",
+      "下载更新包失败": "Gagal mengunduh update",
+      "网络请求失败": "Permintaan jaringan gagal",
+      "拉取交流群配置失败": "Gagal mengambil info komunitas",
+      "加密上传失败": "Unggahan terenkripsi gagal",
+      "上传到 Cloudflare 槽位失败": "Unggahan ke Cloudflare gagal",
+      "上传到 GitHub Gist 失败": "Unggahan ke GitHub Gist gagal",
+      "上传到 HTTP 端点失败": "Unggahan ke endpoint HTTP gagal",
+      "从 GitHub Gist 拉取失败": "Pengambilan dari GitHub Gist gagal",
+      "从 Cloudflare 槽位拉取失败": "Pengambilan dari Cloudflare gagal",
+      "从 HTTP 端点拉取失败": "Pengambilan dari endpoint HTTP gagal",
+      "构造 WS 请求失败": "Gagal membuat permintaan WebSocket",
+      "连接实时同步通道失败": "Gagal menghubungkan saluran sinkronisasi real-time",
+      "创建媒体缓存目录失败": "Gagal membuat folder cache media",
+      "写入下载媒体失败": "Gagal menulis media unduhan",
+      "序列化增量事件失败": "Gagal menserialisasi peristiwa bertahap",
+      "编码增量事件失败": "Gagal mengenkode peristiwa bertahap",
+      "编码加密附件失败": "Gagal mengenkode lampiran terenkripsi",
+      "Muse lease-vm 失败": "Muse lease-vm gagal",
+      "无法创建临时下载目录": "Gagal membuat folder unduhan sementara",
+      "代理配置未就绪": "Konfigurasi proxy belum siap",
+    };
+    const head = labelMap[prefix] ?? "Operasi gagal";
+    return rest ? `${head}: ${tBackend(rest)}` : head;
+  }],
+  [/^(?:ChatGPT|Cue) 登录已失效 \(HTTP (\d+)\)$/, (_, code) => `Sesi masuk kedaluwarsa (HTTP ${code})`],
+  [/^小豆(?:会话|登录态)已失效\s*\(([^)]+)\)$/, (_, code) => `Sesi Xiaodou kedaluwarsa (${code})`],
+  [/^(.+?)（HTTP\s*(\d+)）$/, (_, msg, code) => `${tBackend(msg)} (HTTP ${code})`],
+  [/^(.+?)\s*\(HTTP\s*(\d+)\)$/, (_, msg, code) => `${tBackend(msg)} (HTTP ${code})`],
+  [/^解析上传附件「(.+?)」失败[:：]\s*(.*)$/, (_, name, err) => `Gagal mengurai lampiran "${name}": ${tBackend(err)}`],
+  [/^缓存上传附件「(.+?)」失败[:：]\s*(.*)$/, (_, name, err) => `Gagal menyimpan cache lampiran "${name}": ${tBackend(err)}`],
+  [/^读取缓存媒体失败[:：]\s*(.*)$/, (_, err) => `Gagal membaca media cache: ${tBackend(err)}`],
+  [/^保存文件失败[:：]\s*(.*)$/, (_, err) => `Gagal menyimpan file: ${tBackend(err)}`],
+  [/^指挥派单\s*·\s*R(\d+)$/, (_, r) => `Penugasan Komandan · R${r}`],
+  [/^已将\s*(\d+)\s*个账号切换为原生轻量模式$/, (_, n) => `${n} akun beralih ke mode ringan native`],
+  [/^已将\s*(\d+)\s*个账号切回网页端模式$/, (_, n) => `${n} akun kembali ke mode web`],
+];
+
 export function tBackend(source: string): string {
-  if (language !== "en" || !source || !CJK_RE.test(source)) {
+  if (language === "zh-CN" || !source || !CJK_RE.test(source)) {
     return source;
   }
   const trimmed = source.trim();
-  if (Object.hasOwn(translations, trimmed)) {
+  const translations = activeTranslations();
+  if (translations && Object.hasOwn(translations, trimmed)) {
     return translations[trimmed];
   }
-  if (Object.hasOwn(BACKEND_EXACT_EN, trimmed)) {
-    return BACKEND_EXACT_EN[trimmed];
+  const exact = language === "id" ? BACKEND_EXACT_ID : BACKEND_EXACT_EN;
+  if (Object.hasOwn(exact, trimmed)) {
+    return exact[trimmed];
   }
-  for (const [re, formatter] of BACKEND_PATTERN_RULES) {
+  const rules = language === "id" ? BACKEND_PATTERN_RULES_ID : BACKEND_PATTERN_RULES;
+  for (const [re, formatter] of rules) {
     const match = trimmed.match(re);
     if (match) {
       return formatter(...match);

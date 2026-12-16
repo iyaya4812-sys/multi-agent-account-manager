@@ -936,7 +936,8 @@ impl SessionManager {
     if sh_cfg.provider != CloudSyncProvider::SelfHosted
       || sh_cfg.url.trim().is_empty()
       || sh_cfg.auth_token.trim().is_empty()
-      || sh_cfg.sync_passphrase.trim().chars().count() < 4
+      || sh_cfg.sync_passphrase.trim().chars().count()
+        < crate::sync_bundle::MIN_SYNC_PASSPHRASE_CHARS
     {
       return Err("缓存媒体文件不存在".to_string());
     }

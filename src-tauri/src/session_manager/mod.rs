@@ -2377,7 +2377,8 @@ impl SessionManager {
             && w.sync_realtime_enabled
             && !w.url.trim().is_empty()
             && !w.auth_token.trim().is_empty()
-            && w.sync_passphrase.trim().chars().count() >= 4
+            && w.sync_passphrase.trim().chars().count()
+              >= crate::sync_bundle::MIN_SYNC_PASSPHRASE_CHARS
         };
         if !sh_ready {
           continue;

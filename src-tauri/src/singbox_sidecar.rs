@@ -215,12 +215,44 @@ pub(crate) fn sanitize_singbox_outbound(ob: &mut serde_json::Map<String, Value>)
   ob.remove("detour");
   ob.remove("bind_interface");
   ob.remove("routing_mark");
+  // A node must not smuggle its own resolver; the app-generated DNS config
+  // is applied by the caller after sanitizing.
+  ob.remove("domain_resolver");
+  // Subscription/sync data must not silently disable TLS verification.
+  if let Some(tls) = ob.get_mut("tls").and_then(|v| v.as_object_mut()) {
+    tls.remove("insecure");
+  }
 
   let kind = ob
     .get("type")
     .and_then(|v| v.as_str())
     .unwrap_or("")
     .to_ascii_lowercase();
+
+  // Nodes can also arrive via sync import or the frontend, bypassing the
+  // subscription parser's allowlist. Fail closed: anything that is not a
+  // known proxy protocol (e.g. "direct", which would leak the real IP
+  // while looking proxied) becomes a block outbound.
+  if !matches!(
+    kind.as_str(),
+    "vmess"
+      | "vless"
+      | "shadowsocks"
+      | "trojan"
+      | "hysteria2"
+      | "tuic"
+      | "anytls"
+      | "socks"
+      | "http"
+  ) {
+    let tag = ob.get("tag").cloned();
+    ob.clear();
+    ob.insert("type".to_string(), json!("block"));
+    if let Some(tag) = tag {
+      ob.insert("tag".to_string(), tag);
+    }
+    return;
+  }
 
   match kind.as_str() {
     "vless" => {
@@ -1260,44 +1292,32 @@ fn format_error_chain(err: &(dyn std::error::Error + 'static)) -> String {
 
 async fn send_subscription_get(
   url: &str,
-  accept_invalid_certs: bool,
   no_proxy: bool,
   user_agent: &str,
 ) -> Result<reqwest::Response, reqwest::Error> {
-  let mut builder = if accept_invalid_certs {
-    reqwest::Client::builder()
-      .danger_accept_invalid_certs(true)
-      .http1_only()
-      .no_gzip()
-      .no_deflate()
-  } else {
-    crate::platform::new_reqwest_client_builder()
-  }
-  .connect_timeout(Duration::from_secs(6))
-  .timeout(Duration::from_secs(12))
-  .user_agent(user_agent);
+  // Verifikasi sertifikat TLS selalu aktif; kegagalan TLS menjadi error yang
+  // terlihat pengguna, bukan fallback diam-diam tanpa verifikasi.
+  let mut builder = crate::platform::new_reqwest_client_builder()
+    .connect_timeout(Duration::from_secs(6))
+    .timeout(Duration::from_secs(12))
+    .user_agent(user_agent);
   if no_proxy {
     builder = builder.no_proxy();
   }
   let client = builder.build()?;
-  let mut req = client
+  client
     .get(url)
-    .header(reqwest::header::ACCEPT, "*/*");
-  if accept_invalid_certs {
-    req = req
-      .header(reqwest::header::ACCEPT_ENCODING, "identity")
-      .header(reqwest::header::CONNECTION, "close");
-  }
-  req.send().await
+    .header(reqwest::header::ACCEPT, "*/*")
+    .send()
+    .await
 }
 
 async fn fetch_via_reqwest(
   url: &str,
-  accept_invalid_certs: bool,
   no_proxy: bool,
   user_agent: &str,
 ) -> Result<Vec<SubscriptionNode>, String> {
-  let mut resp = send_subscription_get(url, accept_invalid_certs, no_proxy, user_agent)
+  let mut resp = send_subscription_get(url, no_proxy, user_agent)
     .await
     .map_err(|e| format!("拉取订阅失败: {}", format_error_chain(&e)))?;
   let status = resp.status();
@@ -1343,7 +1363,7 @@ async fn fetch_via_system_curl(url: &str, user_agent: &str) -> Result<Vec<Subscr
     let mut cmd = std::process::Command::new("curl");
     cmd
       .args([
-        "-sSLk",
+        "-sSL",
         "--compressed",
         "--max-time",
         "25",
@@ -1382,11 +1402,10 @@ async fn fetch_via_system_curl(url: &str, user_agent: &str) -> Result<Vec<Subscr
 
 async fn race_subscription_fetch(
   url: &str,
-  accept_invalid_certs: bool,
   user_agent: &str,
 ) -> Result<Vec<SubscriptionNode>, String> {
-  let f_proxy = fetch_via_reqwest(url, accept_invalid_certs, false, user_agent);
-  let f_direct = fetch_via_reqwest(url, accept_invalid_certs, true, user_agent);
+  let f_proxy = fetch_via_reqwest(url, false, user_agent);
+  let f_direct = fetch_via_reqwest(url, true, user_agent);
   tokio::pin!(f_proxy);
   tokio::pin!(f_direct);
   tokio::select! {
@@ -1412,12 +1431,34 @@ pub async fn fetch_subscription_nodes(source: &str) -> Result<Vec<SubscriptionNo
   if trimmed.is_empty() {
     return Err("请输入订阅链接或节点分享内容".to_string());
   }
+  if trimmed.starts_with("http://") {
+    // Plaintext subscription URLs are only acceptable on the local network;
+    // a public http:// subscription can be rewritten by any MITM.
+    let host = Url::parse(trimmed)
+      .ok()
+      .and_then(|u| u.host_str().map(|h| h.to_ascii_lowercase()))
+      .unwrap_or_default();
+    let local_host = host == "localhost"
+      || host.ends_with(".local")
+      || host
+        .parse::<std::net::IpAddr>()
+        .map(|ip| match ip {
+          std::net::IpAddr::V4(v4) => v4.is_loopback() || v4.is_private() || v4.is_link_local(),
+          std::net::IpAddr::V6(v6) => v6.is_loopback(),
+        })
+        .unwrap_or(false);
+    if !local_host {
+      return Err(
+        "订阅链接必须使用 HTTPS（http 仅允许局域网地址），以防节点被中间人篡改".to_string(),
+      );
+    }
+  }
   if trimmed.starts_with("http://") || trimmed.starts_with("https://") {
     return tokio::time::timeout(Duration::from_secs(32), async {
       let phase_timeout = Duration::from_secs(9);
       let first_err = match tokio::time::timeout(
         phase_timeout,
-        race_subscription_fetch(trimmed, false, SUBSCRIPTION_PRIMARY_UA),
+        race_subscription_fetch(trimmed, SUBSCRIPTION_PRIMARY_UA),
       )
       .await
       {
@@ -1427,23 +1468,7 @@ pub async fn fetch_subscription_nodes(source: &str) -> Result<Vec<SubscriptionNo
       };
       if let Ok(Ok(nodes)) = tokio::time::timeout(
         phase_timeout,
-        race_subscription_fetch(trimmed, false, SUBSCRIPTION_FALLBACK_UA),
-      )
-      .await
-      {
-        return Ok(nodes);
-      }
-      if let Ok(Ok(nodes)) = tokio::time::timeout(
-        Duration::from_secs(7),
-        race_subscription_fetch(trimmed, true, SUBSCRIPTION_PRIMARY_UA),
-      )
-      .await
-      {
-        return Ok(nodes);
-      }
-      if let Ok(Ok(nodes)) = tokio::time::timeout(
-        Duration::from_secs(7),
-        race_subscription_fetch(trimmed, true, SUBSCRIPTION_FALLBACK_UA),
+        race_subscription_fetch(trimmed, SUBSCRIPTION_FALLBACK_UA),
       )
       .await
       {
@@ -1631,7 +1656,7 @@ pub fn parse_windows_bypass_interface(json_output: &str) -> Option<String> {
 #[cfg(any(desktop, mobile, test))]
 pub(crate) fn has_ipv4_route() -> bool {
   std::net::UdpSocket::bind("0.0.0.0:0")
-    .and_then(|sock| sock.connect("223.5.5.5:53"))
+    .and_then(|sock| sock.connect("1.1.1.1:53"))
     .is_ok()
 }
 
@@ -1655,7 +1680,7 @@ fn build_dns_block(detour: &str, enable_ipv6: bool, ipv4_route: bool) -> Value {
       json!({
         "type": "https",
         "tag": "direct_dns",
-        "server": "223.5.5.5",
+        "server": "1.1.1.1",
         "detour": detour
       }),
     )
@@ -1665,7 +1690,7 @@ fn build_dns_block(detour: &str, enable_ipv6: bool, ipv4_route: bool) -> Value {
       json!({
         "type": "udp",
         "tag": "direct_dns_v6",
-        "server": "2400:3200::1",
+        "server": "2606:4700:4700::1111",
         "detour": detour
       }),
     )
@@ -3022,6 +3047,33 @@ mod tests {
   use super::*;
 
   #[test]
+  fn sanitize_outbound_blocks_direct_and_strips_insecure_tls() {
+    let mut direct = json!({ "type": "direct", "tag": "out_0" })
+      .as_object()
+      .cloned()
+      .unwrap();
+    sanitize_singbox_outbound(&mut direct);
+    assert_eq!(direct["type"], json!("block"));
+    assert_eq!(direct["tag"], json!("out_0"));
+
+    let mut node = json!({
+      "type": "trojan",
+      "server": "node.example.com",
+      "server_port": 443,
+      "password": "secret",
+      "domain_resolver": { "server": "evil" },
+      "tls": { "enabled": true, "insecure": true }
+    })
+    .as_object()
+    .cloned()
+    .unwrap();
+    sanitize_singbox_outbound(&mut node);
+    assert_eq!(node["type"], json!("trojan"));
+    assert!(!node.contains_key("domain_resolver"));
+    assert!(node["tls"].get("insecure").is_none());
+  }
+
+  #[test]
   fn parse_clash_yaml_supports_all_major_protocols() {
     let yaml = r#"
 proxies:
@@ -3257,7 +3309,7 @@ default            192.168.1.1        UGScIg                en0
     assert_eq!(dns_v6_only["final"], json!("direct_dns_v6"));
     assert_eq!(dns_v6_only["strategy"], json!("ipv6_only"));
     assert_eq!(dns_v6_only["servers"][0]["type"], json!("udp"));
-    assert_eq!(dns_v6_only["servers"][0]["server"], json!("2400:3200::1"));
+    assert_eq!(dns_v6_only["servers"][0]["server"], json!("2606:4700:4700::1111"));
 
     let cfg_direct_v6 = build_singbox_test_config(&refs, 19881, None, true);
     assert_eq!(cfg_direct_v6["dns"]["strategy"], json!(expected_v6_strategy));

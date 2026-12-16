@@ -917,6 +917,13 @@ impl SessionManager {
     app: &AppHandle,
     mut next: crate::storage::ComputerUseSettings,
   ) -> Result<ManagerSnapshot, String> {
+    // Computer-use adalah fitur desktop; di Android/iOS paksa mati agar
+    // setting hasil sync/impor tidak bisa mengaktifkannya.
+    #[cfg(not(desktop))]
+    {
+      next.enabled = false;
+      next.allow_remote_control = false;
+    }
     next.max_steps = next.max_steps.clamp(0, 100);
     next.app_blocklist = next
       .app_blocklist

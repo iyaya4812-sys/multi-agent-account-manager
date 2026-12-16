@@ -30,9 +30,11 @@ pub const SYNC_BUNDLE_VERSION: u32 = 1;
 pub const PBKDF2_ITERATIONS: u32 = 120_000;
 pub const MAX_SYNC_BODY_BYTES: usize = 16 * 1024 * 1024;
 pub const MAX_RELAY_BODY_BYTES: usize = 2 * 1024 * 1024;
+// Fork: do not default to the upstream developer's relay. Set MAAM_RELAY_URL
+// at build time or let the user fill in their own relay worker URL.
 pub const OFFICIAL_RELAY_URL: &str = match option_env!("MAAM_RELAY_URL") {
   Some(v) => v,
-  None => "https://sync.ldjx7.qzz.io",
+  None => "",
 };
 type _HmacCheck = Hmac<Sha256>;
 
@@ -173,10 +175,16 @@ pub struct LanServerStarted {
   pub cancel_tx: oneshot::Sender<()>,
 }
 
+/// Panjang minimum passphrase sync (karakter). Semua gerbang backend memakai
+/// konstanta ini agar konsisten.
+pub const MIN_SYNC_PASSPHRASE_CHARS: usize = 12;
+
 pub fn validate_sync_passphrase(raw: &str) -> Result<String, String> {
   let trimmed = raw.trim();
-  if trimmed.chars().count() < 4 {
-    return Err("同步口令至少需要 4 个字符".to_string());
+  if trimmed.chars().count() < MIN_SYNC_PASSPHRASE_CHARS {
+    return Err(format!(
+      "同步口令至少需要 {MIN_SYNC_PASSPHRASE_CHARS} 个字符"
+    ));
   }
   if trimmed.len() > 256 {
     return Err("同步口令长度不能超过 256 字节".to_string());
@@ -2416,10 +2424,10 @@ mod tests {
       provider_order: Vec::new(),
     };
 
-    let encrypted = encrypt_sync_bundle(&payload, "pass1234").expect("encrypt ok");
-    let err = decrypt_sync_bundle(&encrypted, "wrong999").unwrap_err();
+    let encrypted = encrypt_sync_bundle(&payload, "pass1234-5678").expect("encrypt ok");
+    let err = decrypt_sync_bundle(&encrypted, "wrong999-0000").unwrap_err();
     assert!(err.contains("口令错误"));
-    let dec = decrypt_sync_bundle(&encrypted, "pass1234").expect("decrypt ok");
+    let dec = decrypt_sync_bundle(&encrypted, "pass1234-5678").expect("decrypt ok");
     assert_eq!(dec.accounts.len(), 1);
     assert_eq!(dec.accounts[0].alias, "work@example.com");
     assert_eq!(dec.proxy_pools.len(), 1);

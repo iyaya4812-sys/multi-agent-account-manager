@@ -6,6 +6,12 @@ use tauri::AppHandle;
 use tauri::Emitter;
 use url::Url;
 
+/// Fork ini tidak mengambil update dari repo upstream. Selama konstanta ini
+/// false, cek update selalu melaporkan "tidak ada update", unduh/instal
+/// ditolak, dan info komunitas upstream tidak diambil dari jaringan.
+/// Aktifkan hanya setelah URL di bawah diganti ke repo rilis fork sendiri.
+const UPSTREAM_UPDATES_ENABLED: bool = false;
+
 const LATEST_MANIFEST_URL: &str =
   "https://github.com/ldjx7/multi-agent-account-manager/releases/latest/download/latest.json";
 const GITHUB_LATEST_API_URL: &str =
@@ -326,6 +332,21 @@ async fn fetch_text_with_status(
 }
 
 pub async fn check_for_updates(app: &AppHandle) -> Result<UpdateCheckResult, String> {
+  if !UPSTREAM_UPDATES_ENABLED {
+    let current_version = app.package_info().version.to_string();
+    return Ok(UpdateCheckResult {
+      latest_version: current_version.clone(),
+      current_version,
+      has_update: false,
+      release_notes: "Pembaruan otomatis dinonaktifkan pada fork ini.".to_string(),
+      pub_date: None,
+      download_url: None,
+      sha256: None,
+      filename: None,
+      size: None,
+      release_page_url: String::new(),
+    });
+  }
   let current_version = app.package_info().version.to_string();
   let platform_key = crate::platform::current_platform_name();
   let user_agent = format!("multi-agent-account-manager/{current_version}");
@@ -828,6 +849,12 @@ pub async fn download_and_install_update(
   app: &AppHandle,
   req: InstallUpdateRequest,
 ) -> Result<InstallUpdateOutcome, String> {
+  if !UPSTREAM_UPDATES_ENABLED {
+    return Err(
+      "Pembaruan otomatis dinonaktifkan pada fork ini; pasang versi baru secara manual."
+        .to_string(),
+    );
+  }
   let validated_url = validate_download_url(&req.download_url)?;
   let _guard = UpdateLockGuard::try_acquire()?;
   let current_version = app.package_info().version.to_string();
@@ -1104,6 +1131,22 @@ async fn load_remote_community_qr() -> Result<CommunityQrInfo, String> {
 }
 
 pub async fn fetch_community_qr(force: bool) -> Result<CommunityQrInfo, String> {
+  if !UPSTREAM_UPDATES_ENABLED {
+    // Jangan mengambil konfigurasi komunitas upstream dari jaringan.
+    let _ = force;
+    return Ok(CommunityQrInfo {
+      title: String::new(),
+      subtitle: String::new(),
+      qr_data_url: None,
+      wechat_qr_data_url: None,
+      wechat_id: String::new(),
+      telegram_url: String::new(),
+      group_tip: String::new(),
+      github_url: String::new(),
+      updated_at: None,
+      source: "disabled".to_string(),
+    });
+  }
   let cache_lock = COMMUNITY_QR_CACHE
     .get_or_init(|| async { tokio::sync::Mutex::new(None) })
     .await;

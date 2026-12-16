@@ -778,6 +778,19 @@ impl SessionManager {
           if clean_name.is_empty() {
             continue;
           }
+          // Agen API remote tetap divalidasi: hanya HTTPS publik, atau endpoint
+          // lokal/LAN milik perangkat host (mis. Ollama di desktop). URL lain
+          // (http publik, skema aneh) ditolak agar tidak tertanam via sync.
+          if ext.kind == ExternalAgentKind::OpenaiApi {
+            let raw_base = ext.base_url.trim();
+            if raw_base.is_empty()
+              || ext.model.trim().is_empty()
+              || !(crate::protocol_client::is_safe_public_url(raw_base, true)
+                || ExternalAgentRecord::is_local_only_endpoint(raw_base))
+            {
+              continue;
+            }
+          }
           ExternalAgentRecord {
             id: norm_id,
             kind: ext.kind,
@@ -795,7 +808,9 @@ impl SessionManager {
             created_at_ms: ext.created_at_ms,
             provider_preset: ext.provider_preset.trim().chars().take(40).collect(),
             supports_vision: ext.supports_vision,
-            enable_computer_use: ext.enable_computer_use,
+            // Jangan pernah menanam izin computer-use dari paket sync;
+            // pengguna mengaktifkannya sendiri secara eksplisit bila perlu.
+            enable_computer_use: false,
             host_device_id: ext.host_device_id.map(|s| s.trim().to_string()).filter(|s| !s.is_empty()),
             host_device_name: ext
               .host_device_name
@@ -815,7 +830,8 @@ impl SessionManager {
             ext.workdir.as_deref(),
             &ext.provider_preset,
             ext.supports_vision,
-            ext.enable_computer_use,
+            // Sama seperti jalur remote: izin computer-use tidak diimpor.
+            false,
             Some(ext.created_at_ms),
           ) else {
             continue;
@@ -862,10 +878,8 @@ impl SessionManager {
               existing.model = validated.model;
               changed_ext = true;
             }
-            if existing.enable_computer_use != validated.enable_computer_use {
-              existing.enable_computer_use = validated.enable_computer_use;
-              changed_ext = true;
-            }
+            // enable_computer_use sengaja tidak diubah dari paket sync agar
+            // impor tidak bisa menyalakan/mematikan izin agen yang sudah ada.
             if changed_ext {
               merged_external_agents += 1;
             }
@@ -2060,7 +2074,10 @@ impl SessionManager {
       }
       locked.store.settings.webdav.clone()
     };
-    if !cfg.auto_sync_enabled || cfg.sync_passphrase.trim().len() < 4 {
+    if !cfg.auto_sync_enabled
+      || cfg.sync_passphrase.trim().chars().count()
+        < crate::sync_bundle::MIN_SYNC_PASSPHRASE_CHARS
+    {
       return;
     }
     if is_startup && !cfg.auto_pull_on_startup {
@@ -2177,7 +2194,10 @@ impl SessionManager {
       }
       locked.store.settings.webdav.clone()
     };
-    if !cfg.auto_sync_enabled || cfg.sync_passphrase.trim().len() < 4 {
+    if !cfg.auto_sync_enabled
+      || cfg.sync_passphrase.trim().chars().count()
+        < crate::sync_bundle::MIN_SYNC_PASSPHRASE_CHARS
+    {
       return;
     }
     let req_cfg = crate::sync_bundle::CloudSyncRequestConfig::from_webdav_config(&cfg);
@@ -2352,7 +2372,7 @@ impl SessionManager {
   ) {
     if url.trim().is_empty()
       || token.trim().is_empty()
-      || passphrase.trim().chars().count() < 4
+      || passphrase.trim().chars().count() < crate::sync_bundle::MIN_SYNC_PASSPHRASE_CHARS
     {
       return;
     }
@@ -2474,7 +2494,7 @@ impl SessionManager {
       || !cfg.sync_realtime_enabled
       || cfg.url.trim().is_empty()
       || cfg.auth_token.trim().is_empty()
-      || cfg.sync_passphrase.trim().chars().count() < 4
+      || cfg.sync_passphrase.trim().chars().count() < crate::sync_bundle::MIN_SYNC_PASSPHRASE_CHARS
     {
       return;
     }
@@ -2624,7 +2644,9 @@ impl SessionManager {
     let (passphrase, local_device_id) = {
       let locked = self.inner.lock().await;
       let w = &locked.store.settings.webdav;
-      if w.provider != CloudSyncProvider::SelfHosted || w.sync_passphrase.trim().chars().count() < 4
+      if w.provider != CloudSyncProvider::SelfHosted
+        || w.sync_passphrase.trim().chars().count()
+          < crate::sync_bundle::MIN_SYNC_PASSPHRASE_CHARS
       {
         return Err("尚未配置自建同步加密口令".to_string());
       }
@@ -3478,7 +3500,7 @@ impl SessionManager {
         if w.provider != CloudSyncProvider::SelfHosted
           || w.url.trim().is_empty()
           || w.auth_token.trim().is_empty()
-          || w.sync_passphrase.trim().chars().count() < 4
+          || w.sync_passphrase.trim().chars().count() < crate::sync_bundle::MIN_SYNC_PASSPHRASE_CHARS
         {
           return Ok(total_applied);
         }

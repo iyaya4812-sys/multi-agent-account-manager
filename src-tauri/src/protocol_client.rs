@@ -695,6 +695,40 @@ mod tests {
   }
 
   #[test]
+  fn first_party_media_allowlist_rejects_arbitrary_hosts() {
+    use crate::providers::ProviderId;
+    assert!(is_provider_first_party_media_url(
+      &ProviderId::muse(),
+      "https://cdn.muse.ai/a.png"
+    ));
+    assert!(is_provider_first_party_media_url(
+      &ProviderId::cue(),
+      "https://api.manus.im/a.png"
+    ));
+    assert!(is_provider_first_party_media_url(
+      &ProviderId::hark(),
+      "https://app.hark.com/a.png"
+    ));
+    // Host arbitrer / mirip / http tidak boleh menerima cookie sesi.
+    assert!(!is_provider_first_party_media_url(
+      &ProviderId::muse(),
+      "https://evil.example/a.png"
+    ));
+    assert!(!is_provider_first_party_media_url(
+      &ProviderId::muse(),
+      "https://muse.ai.evil.example/a.png"
+    ));
+    assert!(!is_provider_first_party_media_url(
+      &ProviderId::muse(),
+      "http://cdn.muse.ai/a.png"
+    ));
+    assert!(!is_provider_first_party_media_url(
+      &ProviderId::cue(),
+      "https://cdn.muse.ai/a.png"
+    ));
+  }
+
+  #[test]
   fn classify_transport_hint_identifies_proxy_tunnel_and_timeout() {
     assert_eq!(
       classify_transport_hint("hyper::Error(Connect, TunnelUnsuccessful): 503", false, true),
