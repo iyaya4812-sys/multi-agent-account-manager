@@ -18,6 +18,7 @@ function localizeAccountAlias(alias: string | null | undefined): string {
   return clean === "已登录账号" ? t("已登录账号") : (alias ?? "");
 }
 import "./styles.css";
+import { updateAgenKu, akStreamUpdate, type AkCtx } from "./agenku/app";
 import {
   attachLiquidLens,
   animateModalMorphClose,
@@ -1598,7 +1599,6 @@ const EXTERNAL_AGENT_PRESETS: Array<{
 const ICON_REFRESH = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>`;
 const ICON_EDIT = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
 const ICON_TRASH = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`;
-const ICON_USER_PLUS = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>`;
 const ICON_UPDATE = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
 const ICON_SETTINGS = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
 const ICON_THEME_DARK = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
@@ -1627,7 +1627,6 @@ const ICON_SPONSOR = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none
 const ICON_WIN_MIN = `<svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4"><line x1="2" y1="6" x2="10" y2="6"/></svg>`;
 const ICON_WIN_MAX = `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="2.5" width="7" height="7" rx="0.8"/></svg>`;
 const ICON_WIN_CLOSE = `<svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>`;
-const ICON_DASHBOARD = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>`;
 const ICON_TEMPLATE = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
 const ICON_HISTORY = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`;
 const ICON_BRAIN = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>`;
@@ -1641,12 +1640,8 @@ const ICON_IMAGE = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" 
 const ICON_FILE = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>`;
 const ICON_AUDIO = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
 const ICON_LOCATION = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
-const ICON_BOT = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/><path d="M9.5 17.5h5"/></svg>`;
-const ICON_WRENCH = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>`;
-const ICON_GROUP_PLUS = `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>`;
 const ICON_BACK = `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`;
 const ICON_SEARCH_LG = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>`;
-const ICON_MOON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 
 const CUSTOM_SITE_PRESETS: Array<{ name: string; shortName: string; entryUrl: string; allowedHosts: string }> = [
   { name: "ChatGPT", shortName: "GPT", entryUrl: "https://chatgpt.com/", allowedHosts: "auth.openai.com, openai.com" },
@@ -1886,17 +1881,7 @@ function applyTheme(): void {
   }).catch(() => {});
 }
 
-function themeLabel(mode: ThemeMode): string {
-  if (mode === "dark") return t("深色");
-  if (mode === "light") return t("浅色");
-  return t("跟随");
-}
 
-function themeIcon(mode: ThemeMode): string {
-  if (mode === "dark") return ICON_THEME_DARK;
-  if (mode === "light") return ICON_THEME_LIGHT;
-  return ICON_THEME_SYSTEM;
-}
 
 function cycleThemeMode(): void {
   themeMode = themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system";
@@ -2040,8 +2025,6 @@ let mobileQuickMenuOpen = false;
 let mobileContactQuery = "";
 let mobileMessagesQuery = "";
 let mobileGroupToolsOpen = false;
-type MobileListFilter = "all" | "groups" | "agents";
-let mobileListFilter: MobileListFilter = "all";
 let mobileSearchOpen = false;
 let mobileAttachMenuFor: "group" | "direct" | null = null;
 let mobileGroupInfoOpen = false;
@@ -2098,77 +2081,9 @@ function akVpnSelected(): AkVpnProfile | null {
   if (!akVpn) return null;
   return akVpn.profiles.find((p) => p.id === akVpn!.selectedId) ?? akVpn.profiles[0] ?? null;
 }
-const ICON_SHIELD = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>`;
-function renderAkVpnSection(): string {
-  if (!akVpn) return "";
-  const sel = akVpnSelected();
-  const on = akVpn.enabled;
-  const statusTitle = !on
-    ? tHtml("VPN已关闭")
-    : akVpn.status === "connecting"
-      ? tHtml("VPN连接中")
-      : akVpn.status === "error"
-        ? tHtml("VPN连接失败")
-        : `${tHtml("VPN已开启")}${sel ? ` · ${escapeHtml(sel.name)}` : ""}`;
-  const statusSub = !on
-    ? tHtml("VPN使用真实IP")
-    : akVpn.status === "error"
-      ? escapeHtml(akVpn.error ?? "")
-      : akVpn.exitIp
-        ? `${tHtml("VPN出口IP", akVpn.exitIp)}${akVpn.exitLocation ? ` · ${escapeHtml(akVpn.exitLocation)}` : ""} · ${tHtml("VPN所有账号经此IP")}`
-        : tHtml("VPN所有账号经此IP");
-  const chips = akVpn.profiles.map((prof) => `
-    <button class="ak-vpn-chip ${sel?.id === prof.id ? "active" : ""}" data-ak-vpn-select="${escapeHtml(prof.id)}" type="button" ${akVpnBusy ? "disabled" : ""}>${escapeHtml(prof.name)}</button>`).join("");
-  return `
-        <div class="me-section-title">${tHtml("应用内VPN")}</div>
-        <div class="me-section ak-vpn-card ${on && akVpn.status === "connected" ? "on" : ""}">
-          <div class="ak-vpn-head">
-            <span class="ak-vpn-ico ${on ? "on" : ""}">${ICON_SHIELD}</span>
-            <span class="ak-vpn-main">
-              <b>${statusTitle}</b>
-              <small class="${on && akVpn.status === "error" ? "ak-vpn-err" : ""}">${statusSub}</small>
-            </span>
-            <button id="ak-vpn-toggle" class="ak-vpn-switch ${on ? "on" : ""}" type="button" role="switch" aria-checked="${on}" aria-label="${tHtml("应用内VPN")}" ${akVpnBusy ? "disabled" : ""}><i></i></button>
-          </div>
-          ${akVpn.profiles.length ? `<div class="ak-vpn-chips">${chips}</div>` : `<div class="ak-vpn-empty">${tHtml("VPN尚未导入")}</div>`}
-          <div class="ak-vpn-row">
-            <span class="ak-vpn-main"><b>${tHtml("VPN断开时阻断")}</b><small>${tHtml("VPN断开时阻断说明")}</small></span>
-            <button id="ak-vpn-kill" class="ak-vpn-switch ${akVpn.killSwitch ? "on" : ""}" type="button" role="switch" aria-checked="${akVpn.killSwitch}" aria-label="${tHtml("VPN断开时阻断")}" ${akVpnBusy ? "disabled" : ""}><i></i></button>
-          </div>
-          ${sel ? `
-          <div class="ak-vpn-manage">
-            <input id="ak-vpn-rename-input" class="ak-vpn-input" type="text" value="${escapeHtml(sel.name)}" maxlength="60" aria-label="${tHtml("VPN服务器名称")}" />
-            <button id="ak-vpn-rename-btn" class="ak-info-btn" type="button" ${akVpnBusy ? "disabled" : ""}>${tHtml("VPN重命名")}</button>
-            <button id="ak-vpn-delete-btn" class="ak-info-btn danger" type="button" ${akVpnBusy ? "disabled" : ""}>${tHtml("VPN删除服务器")}</button>
-          </div>` : ""}
-          <button id="ak-vpn-import-toggle" class="ak-vpn-import-btn" type="button">${tHtml("导入Proton配置")}</button>
-          ${akVpnImportOpen ? `
-          <div class="ak-vpn-import">
-            <input id="ak-vpn-name-input" class="ak-vpn-input" type="text" placeholder="${tHtml("VPN服务器名称")}" maxlength="60" />
-            <label class="ak-vpn-file-btn">${tHtml("VPN选择配置文件")}<input id="ak-vpn-file-input" type="file" accept=".conf,.txt,text/plain" hidden /></label>
-            <textarea id="ak-vpn-text-input" class="ak-vpn-textarea" rows="5" placeholder="${tHtml("VPN粘贴配置")}" spellcheck="false" autocomplete="off"></textarea>
-            <button id="ak-vpn-import-btn" class="ak-vpn-import-btn primary" type="button" ${akVpnBusy ? "disabled" : ""}>${tHtml("VPN导入按钮")}</button>
-          </div>` : ""}
-        </div>`;
-}
-function renderAkVpnListLine(): string {
-  if (!akVpn) return "";
-  const sel = akVpnSelected();
-  if (akVpn.enabled && akVpn.status === "connected") {
-    return `<div class="ak-vpn-listline on">${tHtml("VPN开启提示", sel?.name ?? "")}${akVpn.exitIp ? ` · ${escapeHtml(akVpn.exitIp)}` : ""}</div>`;
-  }
-  if (akVpn.enabled && akVpn.status === "error") {
-    return `<div class="ak-vpn-listline err">${tHtml("VPN连接失败")}${akVpn.error ? ` · ${escapeHtml(akVpn.error)}` : ""}</div>`;
-  }
-  if (akVpn.enabled) {
-    return `<div class="ak-vpn-listline">${tHtml("VPN连接中")}</div>`;
-  }
-  return `<div class="ak-vpn-listline">${tHtml("VPN关闭提示")}</div>`;
-}
 let akVoiceState: { target: "group" | "direct"; startedAt: number; timer: number | null; recorder: MediaRecorder | null; chunks: Blob[]; stream: MediaStream | null } | null = null;
 
 let toolsGroupId: string | null = null;
-let toolsSearchQuery = "";
 const MOBILE_COLLAPSED_GROUPS_KEY = "maam.mobile.collapsedGroups";
 const DESKTOP_COLLAPSED_GROUPS_KEY = "maam.desktop.collapsedGroups";
 const DESKTOP_PINNED_IDS_KEY = "maam.desktop.pinnedIds";
@@ -9737,625 +9652,10 @@ const BUILTIN_TOOL_TEMPLATES: Array<{ titleKey: string; contentKey: string }> = 
   { titleKey: "简单解释", contentKey: "用简单的话解释一下" },
 ];
 
-function renderMobileToolsTab(state: ManagerSnapshot): string {
-  const group = toolsSelectedGroup(state);
-  const groupChips = state.groupChats
-    .map(
-      (g) =>
-        `<button class="ak-chip ${group && g.id === group.id ? "active" : ""}" data-tools-group-id="${escapeHtml(g.id)}" type="button">${escapeHtml(g.name)} (${g.members.length})</button>`
-    )
-    .join("");
-  const membersHtml = group
-    ? group.members
-        .map((m) => {
-          const meta = resolveMemberMeta(state, m);
-          const role = (group.memberRoles ?? []).find((r) => sameAccountKey(r.member, m))?.role?.trim();
-          const pct = meta.acc ? remainingTokenPct(meta.acc) : null;
-          return `
-          <div class="ak-member-row">
-            ${renderMemberAvatarNode(state, meta.acc, meta.alias, "mini", meta.ext?.kind)}
-            <span class="ak-member-meta">
-              <strong>${escapeHtml(meta.alias)}</strong>
-              <small>${escapeHtml(role || meta.providerShort)}</small>
-            </span>
-            ${pct !== null ? `<span class="ak-member-token ${tokenToneClass(pct)}">${tHtml("剩余令牌")} ${pct}%</span>` : `<span class="ak-member-token unknown">${tHtml("额度待同步")}</span>`}
-          </div>`;
-        })
-        .join("")
-    : "";
-  const q = toolsSearchQuery.trim();
-  const hits = q && group ? searchAllMessages(state, q).filter((h) => h.kind === "group" && h.groupId === group.id) : [];
-  const hitsHtml = hits
-    .map(
-      (h) => `
-      <button class="wx-search-hit-row" data-jump-hit-group="${escapeHtml(h.groupId!)}" data-jump-msg-id="${escapeHtml(h.msgId)}" type="button">
-        <div class="wx-search-hit-top"><span class="wx-search-hit-name">${escapeHtml(h.title)}</span><span class="wx-chat-time">${escapeHtml(formatShortTime(h.createdAtMs))}</span></div>
-        <div class="wx-search-hit-snippet">${escapeHtml(h.snippet)}</div>
-      </button>`
-    )
-    .join("");
-  const userTemplates = state.promptTemplates ?? [];
-  const templatesHtml = [
-    ...BUILTIN_TOOL_TEMPLATES.map(
-      (tpl, i) =>
-        `<button class="ak-template-chip" data-tool-template-builtin="${i}" type="button">${tHtml(tpl.titleKey)}</button>`
-    ),
-    ...userTemplates.map(
-      (tpl) =>
-        `<button class="ak-template-chip" data-tool-template-id="${escapeHtml(tpl.id)}" type="button">${escapeHtml(tpl.title || tpl.shortcut)}</button>`
-    ),
-  ].join("");
-  const mentionHtml = group
-    ? [
-        `<button class="ak-chip mention" data-tool-mention="@semua " type="button">@semua</button>`,
-        ...group.members.map((m) => {
-          const meta = resolveMemberMeta(state, m);
-          return `<button class="ak-chip mention" data-tool-mention="@${escapeHtml(meta.alias)} " type="button">@${escapeHtml(meta.alias)}</button>`;
-        }),
-      ].join("")
-    : "";
-  const dis = group ? "" : "disabled";
-  const toolRow = (action: string, icon: string, titleKey: string, subKey: string, disabled = "") =>
-    `<button class="ak-tool-row" data-tool-action="${action}" type="button" ${disabled}><span class="ak-tool-ico">${icon}</span><span class="ak-tool-text"><b>${tHtml(titleKey)}</b><small>${tHtml(subKey)}</small></span><span class="ak-tool-chev">›</span></button>`;
-  return `
-    <div class="mobile-im-header wx-mob-header ak-header ak-wa-header">
-      <div class="ak-header-row">
-        <div class="ak-header-text"><div class="mobile-im-title">AgenKu</div><div class="ak-header-sub">${tHtml("工具")}</div></div>
-        <div class="mobile-im-header-actions"><button id="ak-theme-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("深色模式")}" aria-label="${tHtml("深色模式")}">${ICON_MOON}</button></div>
-      </div>
-    </div>
-    <div class="mobile-im-scroll ak-tools-scroll">
-      <div class="ak-section-head"><h3>${tHtml("群聊工具标题")}</h3><p>${group ? escapeHtml(group.name) : tHtml("暂无群聊，先创建一个吧")}</p></div>
-      ${state.groupChats.length ? `<div class="ak-chip-row ak-tools-groups">${groupChips}</div>` : ""}
-      <section class="ak-card ak-tool-list">
-        ${toolRow("create-group", ICON_GROUP_PLUS, "新建群聊工具", "其他群聊")}
-        ${toolRow("group-info", ICON_GROUP, "信息与群成员", "管理员与成员", dis)}
-        ${toolRow("summarize", ICON_NOTEBOOK_SM, "总结", "总结群聊", dis)}
-        ${toolRow("conclusion", ICON_PIN, "共同结论工具", "共同决定", dis)}
-        ${toolRow("search", ICON_SEARCH_LG, "搜索消息", "在群聊中搜索", dis)}
-        ${toolRow("export", ICON_EXPORT, "导出工具", "下载聊天记录", dis)}
-      </section>
-      ${group ? `
-      <section class="ak-card">
-        <div class="ak-card-head"><h3>${tHtml("群成员")} · ${escapeHtml(group.name)}</h3></div>
-        <div class="ak-member-list">${membersHtml}</div>
-        <div class="ak-btn-row">
-          <button class="ak-primary-btn" data-tool-action="group-info" type="button">+ ${tHtml("添加成员")}</button>
-          <button class="ak-ghost-btn" data-group-roles-btn="${escapeHtml(group.id)}" type="button">${tHtml("成员角色")}</button>
-          <button class="ak-ghost-btn" data-select-group-id="${escapeHtml(group.id)}" type="button">${tHtml("打开群聊")}</button>
-        </div>
-      </section>
-      <section class="ak-card">
-        <div class="ak-card-head"><h3>${tHtml("搜索聊天记录")}</h3></div>
-        <div class="mobile-search-bar ak-search">
-          <span class="mobile-search-icon">${ICON_SEARCH}</span>
-          <input id="tools-search-input" class="mobile-search-input" type="search" placeholder="${tHtml("搜索聊天记录")}" value="${escapeHtml(toolsSearchQuery)}" />
-        </div>
-        ${hitsHtml}
-      </section>
-      <section class="ak-card">
-        <div class="ak-card-head"><h3>${tHtml("常用指令工具")}</h3></div>
-        <p class="ak-muted">${tHtml("点按后会填入群聊输入框")}</p>
-        <div class="ak-chip-row">${templatesHtml}</div>
-        <div class="ak-chip-row">${mentionHtml}</div>
-      </section>` : ""}
-    </div>
-  `;
-}
 
-function renderMobileQuickMenu(state: ManagerSnapshot): string {
-  if (!mobileQuickMenuOpen) return "";
-  const enabledProviders = state.providers.filter((p) => p.enabled && p.id === "muse");
-  return `
-    <div id="mobile-quick-backdrop" class="mobile-quick-backdrop"></div>
-    <div class="mobile-quick-menu" role="menu">
-      <button class="mobile-quick-item" data-quick-action="create-group" type="button">${ICON_GROUP}<span>${tHtml("发起群聊")}</span></button>
-      ${enabledProviders
-        .map((p) => {
-          const unsupported = isUnsupportedProvider(p);
-          return `<button class="mobile-quick-item ${unsupported ? "is-unsupported" : ""}" data-quick-add-provider="${escapeHtml(p.id)}" ${unsupported ? `title="${tHtml("暂未支持")}" disabled aria-disabled="true"` : ""} type="button">${renderProviderLogo(p, "mobile-quick-logo")}<span>${tHtml("新增 {0} 账号", escapeHtml(localizeProviderShortName(p)))}</span></button>`;
-        })
-        .join("")}
-      <button class="mobile-quick-item" data-quick-action="sync" type="button">${ICON_SYNC}<span>${tHtml("多端加密同步")}</span></button>
-    </div>
-  `;
-}
 
-function renderMobileMessagesTab(state: ManagerSnapshot): string {
-  const conflictsHtml = renderConflictsHtml(state);
-  const q = mobileMessagesQuery.trim().toLowerCase();
-  const effectiveFilter = mobileListFilter;
-  const providerMap = new Map(state.providers.map((p) => [p.id, p]));
-  const directChatMap = new Map(
-    (state.cueDirectChats ?? []).map((c) => [`${c.providerId ?? "cue"}:${c.accountUuid}`, c])
-  );
 
-  type ImEntry = {
-    id: string;
-    pinned: boolean;
-    orderRank: number;
-    timeMs: number;
-    activityMs: number;
-    html: string;
-  };
-  const entries: ImEntry[] = [];
-  const canDragMobChatRow = (isPinned: boolean) =>
-    !q && state.conflicts.length === 0 && (isPinned || desktopChatSortMode === "manual");
 
-  if (effectiveFilter === "all" || effectiveFilter === "groups") {
-    for (const g of state.groupChats) {
-    const memberNames = g.members
-      .map((m) => resolveMemberMeta(state, m).alias)
-      .filter(Boolean)
-      .join(" ");
-    if (
-      q &&
-      !g.name.toLowerCase().includes(q) &&
-      !memberNames.toLowerCase().includes(q)
-    ) {
-      continue;
-    }
-    const active = state.activeGroupId === g.id && viewMode === "groups";
-    const hasNeedsAuth = groupHasNeedsAuth(g);
-    const isStreaming = g.messages.some(
-      (m) => m.status === "queued" || m.status === "sending" || m.status === "streaming"
-    );
-    const lastMsg = g.messages[g.messages.length - 1];
-    const lastSenderName = lastMsg ? resolveGroupMessageSenderName(state, lastMsg) : "";
-    const preview = lastMsg
-      ? lastMsg.status === "needs_auth"
-        ? t("[待授权] {0}", lastSenderName)
-        : lastMsg.role === "user"
-          ? t("我: {0}", lastMsg.content)
-          : lastMsg.status === "queued"
-            ? t("{0}: 排队等待回复…", lastSenderName)
-            : lastMsg.content
-              ? `${lastSenderName}: ${lastMsg.content}`
-              : lastMsg.media && lastMsg.media.length > 0
-                ? t("{0}: [附件 {1}]", lastSenderName, lastMsg.media.length)
-                : t("{0} 正在回复…", lastSenderName)
-      : t("{0} 位成员 · 点击开始群聊", g.members.length);
-    const timeText = lastMsg ? formatShortTime(lastMsg.createdAtMs) : "";
-    const unread = getUnreadCount(unreadKeyForGroup(g.id));
-    const id = `group:${g.id}`;
-    const pinned = desktopPinnedIds.has(id);
-    const activityMs = lastMsg?.createdAtMs ?? 0;
-
-    entries.push({
-      id,
-      pinned,
-      orderRank: 0,
-      timeMs: lastMsg?.createdAtMs ?? g.createdAtMs,
-      activityMs,
-      html: `
-        <div class="wx-chat-row wx-mob-chat-row ${active ? "active" : ""} ${pinned ? "pinned" : ""}" data-select-group-id="${escapeHtml(g.id)}" data-chat-entry-id="${escapeHtml(id)}" data-chat-pinned="${pinned ? "1" : "0"}">
-          <div class="wx-chat-avatar wx-group-avatar-wrap">
-            ${renderGroupAvatarGrid(state, g)}
-            ${unread > 0 ? renderUnreadBadgeHtml(unread) : hasNeedsAuth ? `<span class="wx-presence-dot offline" title="${tHtml("部分成员需重新认证")}">!</span>` : ""}
-          </div>
-          <div class="wx-chat-body">
-            <div class="wx-chat-top">
-              <span class="wx-chat-name">${escapeHtml(g.name)}</span>
-              <span class="wx-brand-tag group">${tHtml("群({0})", g.members.length)}</span>
-              ${isStreaming ? `<span class="loading-status-badge">${tHtml("回复中")}</span>` : ""}
-              ${timeText ? `<span class="wx-chat-time">${escapeHtml(timeText)}</span>` : ""}
-            </div>
-            <div class="wx-chat-sub">
-              <span class="wx-chat-preview ${hasNeedsAuth ? "warn" : ""}">${escapeHtml(preview)}</span>
-              <span class="ak-row-kind">${tHtml("群 · 你是管理员")}</span>
-              <button class="wx-pin-btn ${pinned ? "pinned" : ""}" data-desktop-pin-id="${escapeHtml(id)}" title="${pinned ? t("取消置顶") : t("置顶会话")}" type="button">${pinned ? t("已置顶") : t("置顶")}</button>
-            </div>
-          </div>
-          ${canDragMobChatRow(pinned) ? `<button class="mob-drag-handle" data-mob-chat-drag-id="${escapeHtml(id)}" data-mob-chat-pinned="${pinned ? "1" : "0"}" title="${tHtml("长按拖动排序")}" aria-label="${tHtml("长按拖动排序")}" type="button">${ICON_GRIP_SIX}</button>` : ""}
-        </div>
-      `,
-    });
-  }
-  }
-
-  for (const prov of state.providers) {
-    if (effectiveFilter === "groups") break;
-    if (!prov.enabled || prov.id !== "muse") continue;
-    const provAccs = state.accounts.filter((a) => a.providerId === prov.id);
-    for (const acc of provAccs) {
-    if (
-      q &&
-      !acc.alias.toLowerCase().includes(q) &&
-      !prov.name.toLowerCase().includes(q) &&
-      !prov.shortName.toLowerCase().includes(q) &&
-      !(acc.quotaText ?? "").toLowerCase().includes(q)
-    ) {
-      continue;
-    }
-    const directChat = directChatMap.get(`${acc.providerId}:${acc.uuid}`);
-    const lastMsg = directChat?.messages[directChat.messages.length - 1];
-    const active = viewMode === "provider" && isSameKey(state.activeAccount, acc);
-    const switching = isSameKey(effectiveSwitchingKey(state), acc);
-    const lightweight = usesNativeDirectStage(acc);
-    const presence = resolveAccountPresence(state, acc);
-    const quotaState = resolveQuotaState(acc);
-    const pageError = findAccountPageError(state, acc);
-    const isAlertSub = presence.state === "offline" || presence.state === "limited";
-    const sidebarQuota = buildSidebarQuotaSummary(acc, presence, quotaState);
-    let preview = lightweight ? t("⚡ 轻量原生对话") : t("网页隔离会话");
-    if (presence.state === "offline") {
-      preview = pageError ? tBackend(pageError) : t("登录态失效，请重登");
-    } else if (presence.state === "limited" && !lastMsg) {
-      preview = t("已限额{0}", presence.resetText ? ` · ${presence.resetText}` : "");
-    } else if (lastMsg) {
-      preview =
-        lastMsg.role === "user"
-          ? t("我: {0}", lastMsg.content)
-          : lastMsg.content.trim() ||
-            (lastMsg.media && lastMsg.media.length > 0
-              ? t("[附件 {0}]", lastMsg.media.length)
-              : lastMsg.status === "error"
-                ? t("[失败] {0}", lastMsg.error ? tBackend(lastMsg.error) : t("发送失败"))
-                : t("正在回复…"));
-    } else if (!sidebarQuota && acc.quotaText) {
-      preview = tBackend(acc.quotaText);
-    } else if (sidebarQuota) {
-      preview = lightweight ? t("点击开始对话") : t("点击打开会话");
-    }
-
-    const timeText = lastMsg ? formatShortTime(lastMsg.createdAtMs) : "";
-    const unread = getUnreadCount(unreadKeyForAccount(acc.providerId, acc.uuid));
-    const id = `acc:${acc.providerId}:${acc.uuid}`;
-    const pinned = desktopPinnedIds.has(id);
-    const activityMs = lastMsg?.createdAtMs ?? 0;
-
-    entries.push({
-      id,
-      pinned,
-      orderRank: 1,
-      timeMs: lastMsg?.createdAtMs ?? acc.createdAtMs,
-      activityMs,
-      html: `
-        <div class="wx-chat-row wx-mob-chat-row ${active ? "active" : ""} ${pinned ? "pinned" : ""} ${switching ? "switching" : ""} ${presence.state === "limited" ? "is-limited" : ""}" data-provider-id="${escapeHtml(acc.providerId)}" data-switch-uuid="${escapeHtml(acc.uuid)}" data-chat-entry-id="${escapeHtml(id)}" data-chat-pinned="${pinned ? "1" : "0"}">
-          <div class="wx-chat-avatar ${isAlertSub ? "warn" : ""}">
-            ${(() => {
-              const av = resolveAccountAvatarUrl(acc);
-              return av ? `<img src="${escapeHtml(av)}" alt="" class="wx-avatar-img" draggable="false" />` : `<span>${escapeHtml(computeAvatarText(acc))}</span>`;
-            })()}
-            <span class="wx-micro-badge">${renderProviderLogo(prov, "wx-micro-logo")}</span>
-            ${unread > 0 ? renderUnreadBadgeHtml(unread) : renderPresencePip(presence)}
-          </div>
-          <div class="wx-chat-body">
-            <div class="wx-chat-top">
-              <span class="wx-chat-name">${escapeHtml(localizeAccountAlias(acc.alias))} <small class="ak-name-role">· ${escapeHtml(agentRoleLabel(state, acc))}</small></span>
-              <span class="wx-brand-tag ak-hide-mobile ${lightweight ? "proto" : "web"}">${escapeHtml(localizeProviderShortName(prov))}${lightweight ? t(" ⚡协议") : t(" · 网页")}</span>
-              ${timeText ? `<span class="wx-chat-time">${escapeHtml(timeText)}</span>` : ""}
-            </div>
-            <div class="wx-chat-sub">
-              <span class="wx-chat-preview ${presence.state === "limited" ? "limited" : isAlertSub ? "warn" : ""}">${escapeHtml(preview)}</span>
-              <span class="wx-chat-sub-ops">
-                <button class="wx-pin-btn ${pinned ? "pinned" : ""}" data-desktop-pin-id="${escapeHtml(id)}" title="${pinned ? t("取消置顶") : t("置顶会话")}" type="button">${pinned ? t("已置顶") : t("置顶")}</button>
-                ${
-                  presence.state === "offline"
-                    ? `<button class="wx-mob-del-btn" data-provider-id="${escapeHtml(acc.providerId)}" data-remove-uuid="${escapeHtml(acc.uuid)}" title="${tHtml("移除该账号")}" type="button">${ICON_TRASH}</button>`
-                    : ""
-                }
-              </span>
-            </div>
-            <div class="ak-row-tokenline">${(() => { const pct = remainingTokenPct(acc); return pct === null ? `<span class="ak-row-kind">${tHtml("私聊")} · ${tHtml("额度待同步")}</span>` : `<span class="ak-row-kind">${tHtml("私聊 · 剩余令牌 {0}%", pct)}${pct <= 15 ? ` <b class="ak-token-warn">⚠ ${tHtml("令牌即将用完")}</b>` : pct <= 35 ? ` <b class="ak-token-warn low">⚠ ${tHtml("令牌不足")}</b>` : ""}</span><span class="ak-token-bar ${tokenToneClass(pct)}"><i style="width:${pct}%"></i></span>`; })()}</div>
-          </div>
-          ${canDragMobChatRow(pinned) ? `<button class="mob-drag-handle" data-mob-chat-drag-id="${escapeHtml(id)}" data-mob-chat-pinned="${pinned ? "1" : "0"}" title="${tHtml("长按拖动排序")}" aria-label="${tHtml("长按拖动排序")}" type="button">${ICON_GRIP_SIX}</button>` : ""}
-        </div>
-      `,
-    });
-    }
-  }
-
-  sortChatEntries(entries);
-
-  const mobSearchHits = q
-    ? searchAllMessages(state, mobileMessagesQuery).filter((h) =>
-        matchesChatFilterForHit(h, effectiveFilter)
-      )
-    : [];
-  const mobHitsHtml =
-    mobSearchHits.length > 0
-      ? `
-        <div class="wx-search-hits-section">
-          <div class="wx-search-hits-title">${tHtml("聊天记录 ({0})", mobSearchHits.length)}</div>
-          ${mobSearchHits
-            .map((h) => {
-              const attrs =
-                h.kind === "group"
-                  ? `data-jump-hit-group="${escapeHtml(h.groupId!)}" data-jump-msg-id="${escapeHtml(h.msgId)}"`
-                  : `data-jump-hit-provider="${escapeHtml(h.providerId!)}" data-jump-hit-uuid="${escapeHtml(h.accountUuid!)}" data-jump-hit-topic="${escapeHtml(h.topicId ?? "")}" data-jump-msg-id="${escapeHtml(h.msgId)}"`;
-              return `
-                <button class="wx-search-hit-row" ${attrs} type="button">
-                  <div class="wx-search-hit-top">
-                    <span class="wx-search-hit-name">${escapeHtml(h.title)}</span>
-                    <span class="wx-brand-tag">${escapeHtml(h.badge)}</span>
-                    <span class="wx-chat-time">${escapeHtml(formatShortTime(h.createdAtMs))}</span>
-                  </div>
-                  <div class="wx-search-hit-snippet">${escapeHtml(h.snippet)}</div>
-                </button>
-              `;
-            })
-            .join("")}
-        </div>
-      `
-      : "";
-
-  const bodyHtml =
-    entries.length === 0 && mobSearchHits.length === 0
-      ? effectiveFilter !== "all"
-        ? (() => {
-            const filterProv = providerMap.get(effectiveFilter);
-            return `
-        <div class="empty-list">
-          <div class="empty-icon-circle">${ICON_GROUP}</div>
-          <div>${tHtml("当前分类下暂无匹配会话")}</div>
-          <div>${q ? t("尝试切换为全部或更换关键词") : t("点击下方按钮切回全部会话")}</div>
-          <div class="im-empty-actions">
-            ${filterProv && filterProv.enabled && !isUnsupportedProvider(filterProv) ? `<button class="btn primary" data-quick-add-provider="${escapeHtml(filterProv.id)}" type="button">${tHtml("新增 {0} 账号", escapeHtml(localizeProviderShortName(filterProv)))}</button>` : ""}
-            <button class="btn ${filterProv && filterProv.enabled && !isUnsupportedProvider(filterProv) ? "" : "primary"}" data-chat-filter="all" type="button">${tHtml("查看全部会话")}</button>
-          </div>
-        </div>
-      `;
-          })()
-        : `
-        <div class="empty-list">
-          <div class="empty-icon-circle">${ICON_GROUP}</div>
-          <div>${q ? t("未找到匹配的对话或聊天记录") : t("暂无对话与账号")}</div>
-          <div>${q ? t("换个关键词试试") : t("点击右上角 + 新增 AI 账号或发起多账号群聊")}</div>
-          <div class="im-empty-actions">
-            <button id="mobile-goto-contacts-btn" class="btn" type="button">${tHtml("前往联系人")}</button>
-            <button id="create-group-btn" class="btn primary" type="button">${tHtml("+ 发起群聊")}</button>
-          </div>
-        </div>
-      `
-      : `<div class="im-chat-list wx-mob-chat-list">${entries.map((e) => e.html).join("")}${mobHitsHtml}</div>`;
-
-  const onlineCount = museAccounts(state).filter(
-    (a) => resolveAccountPresence(state, a).state !== "offline"
-  ).length;
-  void onlineCount;
-  const tabBtn = (id: MobileListFilter, labelKey: string) =>
-    `<button class="ak-top-tab ${mobileListFilter === id ? "active" : ""}" data-mobile-list-filter="${id}" type="button">${tHtml(labelKey)}</button>`;
-  return `
-    <div class="mobile-im-header wx-mob-header ak-header ak-wa-header">
-      <div class="ak-header-row">
-        <div class="ak-header-text">
-          <div class="mobile-im-title">AgenKu</div>
-          <div class="ak-header-sub">${tHtml("{0} 位智能体在线", onlineCount)}</div>
-        </div>
-        <div class="mobile-im-header-actions">
-          <button id="mobile-search-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("搜索")}" aria-label="${tHtml("搜索")}">${ICON_SEARCH_LG}</button>
-          <button id="ak-theme-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("深色模式")}" aria-label="${tHtml("深色模式")}">${ICON_MOON}</button>
-        </div>
-      </div>
-      <div class="ak-top-tabs">
-        ${tabBtn("all", "聊天")}
-        ${tabBtn("groups", "群聊")}
-        ${tabBtn("agents", "智能体")}
-      </div>
-      ${renderMobileQuickMenu(state)}
-    </div>
-    ${mobileSearchOpen || mobileMessagesQuery ? `
-    <div class="mobile-search-bar wx-mob-search-bar">
-      <span class="mobile-search-icon">${ICON_SEARCH}</span>
-      <input id="mobile-messages-search" class="mobile-search-input" type="search" placeholder="${tHtml("搜索对话、账号或群聊")}" value="${escapeHtml(mobileMessagesQuery)}" />
-      ${mobileMessagesQuery ? `<button id="mobile-messages-search-clear" class="mini-link-btn" type="button">${tHtml("清空")}</button>` : ""}
-    </div>` : ""}
-    ${conflictsHtml}
-    <div class="mobile-im-scroll ak-list-scroll">${renderAkVpnListLine()}${bodyHtml}</div>
-    <button id="ak-fab-create-group" class="ak-fab" type="button" title="${tHtml("新建群聊")}" aria-label="${tHtml("新建群聊")}">${ICON_GROUP_PLUS}</button>
-  `;
-}
-
-function renderMobileContactsTab(state: ManagerSnapshot): string {
-  const conflictsHtml = renderConflictsHtml(state);
-  const accs = museAccounts(state);
-  const rows = accs.map((acc) => {
-    const presence = resolveAccountPresence(state, acc);
-    const av = resolveAccountAvatarUrl(acc);
-    const pct = remainingTokenPct(acc);
-    return `
-      <div class="wx-chat-row wx-mob-chat-row ak-agent-row" data-provider-id="${escapeHtml(acc.providerId)}" data-switch-uuid="${escapeHtml(acc.uuid)}">
-        <div class="wx-chat-avatar">${av ? `<img src="${escapeHtml(av)}" alt="" class="wx-avatar-img" draggable="false" />` : `<span>${escapeHtml(computeAvatarText(acc))}</span>`}${renderPresencePip(presence)}</div>
-        <div class="wx-chat-body">
-          <div class="wx-chat-top"><span class="wx-chat-name">${escapeHtml(localizeAccountAlias(acc.alias))}</span><span class="wx-chat-time">${presence.state === "offline" ? escapeHtml(presence.label) : tHtml("在线")}</span></div>
-          <div class="wx-chat-sub"><span class="wx-chat-preview">${escapeHtml(agentRoleLabel(state, acc))} · ${tHtml("点按智能体开始私聊")}</span></div>
-          <div class="ak-row-tokenline">${pct === null ? `<span class="ak-row-kind">${tHtml("私聊")} · ${tHtml("额度待同步")}</span>` : `<span class="ak-row-kind">${tHtml("剩余令牌")} ${pct}%${pct <= 15 ? ` <b class="ak-token-warn">⚠ ${tHtml("令牌即将用完")}</b>` : pct <= 35 ? ` <b class="ak-token-warn low">⚠ ${tHtml("令牌不足")}</b>` : ""}</span><span class="ak-token-bar ${tokenToneClass(pct)}"><i style="width:${pct}%"></i></span>`}</div>
-        </div>
-      </div>`;
-  }).join("");
-  return `
-    <div class="mobile-im-header wx-mob-header ak-header ak-wa-header">
-      <div class="ak-header-row">
-        <div class="ak-header-text"><div class="mobile-im-title">AgenKu</div><div class="ak-header-sub">${tHtml("智能体")}</div></div>
-        <div class="mobile-im-header-actions">
-          <button id="ak-theme-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("深色模式")}" aria-label="${tHtml("深色模式")}">${ICON_MOON}</button>
-        </div>
-      </div>
-    </div>
-    ${conflictsHtml}
-    <div class="mobile-im-scroll ak-list-scroll">
-      <div class="ak-section-head"><h3>${tHtml("我的 Muse 智能体")}</h3><p>${tHtml("点按智能体开始私聊")}</p></div>
-      ${accs.length ? `<div class="im-chat-list wx-mob-chat-list">${rows}</div>` : `<div class="empty-list"><div>${tHtml("还没有 Muse 账号")}</div></div>`}
-    </div>
-    <button class="ak-fab" data-quick-add-provider="muse" type="button" title="${tHtml("添加 Muse 账号")}" aria-label="${tHtml("添加 Muse 账号")}">${ICON_USER_PLUS}</button>
-  `;
-}
-
-function renderMobileMeTab(state: ManagerSnapshot): string {
-  const hasUpdate = Boolean(updateState.result?.hasUpdate);
-  const supportsPool = supportsAccountProxy(state.platform);
-  const poolCount = (state.proxyPools ?? []).length;
-  const extCount = (state.externalAgents ?? []).length;
-
-  return `
-    <div class="mobile-im-header wx-mob-header ak-header ak-wa-header">
-      <div class="ak-header-row">
-        <div class="ak-header-text"><div class="mobile-im-title">AgenKu</div><div class="ak-header-sub">${tHtml("我")}</div></div>
-        <div class="mobile-im-header-actions"><button id="ak-theme-toggle-btn" class="ak-header-icon-btn" type="button" title="${tHtml("深色模式")}" aria-label="${tHtml("深色模式")}">${ICON_MOON}</button></div>
-      </div>
-    </div>
-    <div class="mobile-im-scroll">
-      <div class="me-scroll-content">
-        <div class="me-profile-card ak-me-profile">
-          <div class="ak-me-avatar">F</div>
-          <div class="me-profile-meta">
-            <div class="me-profile-name">Fhan</div>
-            <div class="me-profile-sub">${tHtml("{0} 个账号 · {1} 个群聊 · {2} 个 API/CLI", museAccounts(state).length, state.groupChats.length, extCount)}</div>
-          </div>
-        </div>
-        ${renderAkVpnSection()}
-        <div class="me-section">
-          <button id="ak-theme-toggle-btn2" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_MOON}</span>
-            <span class="me-cell-main"><span class="me-cell-label">${tHtml("深色模式")}</span><span class="me-cell-sub">${themeMode === "dark" ? tHtml("深色") : themeMode === "light" ? tHtml("浅色") : tHtml("跟随系统")}</span></span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button class="me-cell" data-ak-open-proxy="1" type="button">
-            <span class="me-cell-icon">${ICON_BOLT}</span>
-            <span class="me-cell-main"><span class="me-cell-label">${tHtml("每账号代理")}</span><span class="me-cell-sub">${tHtml("代理已启用 · 每账号 IP 不同")}</span></span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button class="me-cell" data-ak-open-security="1" type="button">
-            <span class="me-cell-icon">${ICON_PIN}</span>
-            <span class="me-cell-main"><span class="me-cell-label">${tHtml("安全")}</span><span class="me-cell-sub">${tHtml("安全说明")}</span></span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-        </div>
-
-        <div class="me-section-title">${tHtml("账号与协作")}</div>
-        <div class="me-section">
-          <button id="open-dashboard-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_DASHBOARD}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("额度与登录态看板")}</span>
-              <span class="me-cell-sub">${tHtml("剩余额度、Cookie 有效期总览与一键切换")}</span>
-            </span>
-            ${collectDashboardAlertItems(state).length > 0 ? `<span class="me-update-badge">${tHtml("{0} 提醒", collectDashboardAlertItems(state).length)}</span>` : ""}
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="open-notes-mobile-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_NOTEBOOK_SM}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("全局笔记本")}</span>
-              <span class="me-cell-sub">${tHtml("Markdown 备忘、AI 回复摘录与云同步")}</span>
-            </span>
-            <span class="me-cell-val">${(state.notes ?? []).length}</span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="open-prompt-templates-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_TEMPLATE}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("Prompt 快捷指令模板")}</span>
-              <span class="me-cell-sub">${tHtml("在对话输入 / 快速调用常用提示词")}</span>
-            </span>
-            <span class="me-cell-val">${(state.promptTemplates ?? []).length}</span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="sync-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_SYNC}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("多端加密同步")}</span>
-              <span class="me-cell-sub">${(() => {
-                const syncInd = getCloudSyncIndicator(state);
-                return syncInd
-                  ? escapeHtml(syncInd.subtitle)
-                  : tHtml("自建实时同步 / WebDAV / 局域网");
-              })()}</span>
-            </span>
-            ${(() => {
-              const syncInd = getCloudSyncIndicator(state);
-              return syncInd
-                ? `<span class="self-hosted-badge ${syncInd.badgeClass}">${escapeHtml(syncInd.badgeText)}</span>`
-                : "";
-            })()}
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="open-brain-mobile-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_BRAIN}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("本机内置大脑")}</span>
-              <span class="me-cell-sub">${(() => {
-                const lb = getConfiguredLocalBrainAgent(state);
-                return lb
-                  ? escapeHtml(`${lb.name} · ${lb.model || t("已配置")}`)
-                  : tHtml("仅当前手机生效，不覆盖电脑端大脑");
-              })()}</span>
-            </span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="create-group-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_GROUP}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("发起多账号群聊")}</span>
-              <span class="me-cell-sub">${tHtml("多模型并行 / 评审 / A2A 接力")}</span>
-            </span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          ${
-            supportsPool
-              ? `
-                <button id="proxy-pool-btn" class="me-cell" type="button">
-                  <span class="me-cell-icon">${ICON_PROXY_STATUS}</span>
-                  <span class="me-cell-main">
-                    <span class="me-cell-label">${tHtml("代理池管理")}</span>
-                    <span class="me-cell-sub">${tHtml("为协议请求与账号分配代理池")}</span>
-                  </span>
-                  <span class="me-cell-val">${poolCount}</span>
-                  <span class="me-cell-arrow">›</span>
-                </button>
-              `
-              : ""
-          }
-        </div>
-
-        <div class="me-section-title">${tHtml("偏好与系统")}</div>
-        <div class="me-section">
-          <button id="settings-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_SETTINGS}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("应用设置")}</span>
-              <span class="me-cell-sub">${supportsPool ? t("自动审批 · 协议直连 · 代理池") : t("自动审批 · 协议直连")}</span>
-            </span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="theme-toggle-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${themeIcon(themeMode)}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("外观主题")}</span>
-            </span>
-            <span class="me-cell-val">${themeLabel(themeMode)}</span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="check-update-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_UPDATE}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("检查更新")}</span>
-            </span>
-            ${hasUpdate ? `<span class="me-update-badge">v${escapeHtml(updateState.result!.latestVersion)}</span>` : ""}
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="community-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_COMMUNITY}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("AI 交流群")}</span>
-              <span class="me-cell-sub">${tHtml("QQ 群 1134249277 · 微信群 · Telegram 群")}</span>
-            </span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-          <button id="sponsor-btn" class="me-cell" type="button">
-            <span class="me-cell-icon">${ICON_SPONSOR}</span>
-            <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("Token 赞助")}</span>
-              <span class="me-cell-sub">${tHtml("微信支付 · 支付宝 · 币安支付")}</span>
-            </span>
-            <span class="me-cell-arrow">›</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-}
 
 function renderDownloadToast(): string {
   if (!downloadToast) return "";
@@ -13048,6 +12348,51 @@ function renderGroupRightStage(state: ManagerSnapshot): string {
   `;
 }
 
+let akVpnBusyExt = false;
+async function akVpnCallExt(cmd: string, args: Record<string, unknown>, okMsg?: string): Promise<void> {
+  if (akVpnBusyExt) return;
+  akVpnBusyExt = true;
+  render();
+  try {
+    akVpn = await invoke<AkVpnState>(cmd, args);
+    if (okMsg && snapshot) snapshot = { ...snapshot, notice: okMsg };
+  } catch (err) {
+    if (snapshot) snapshot = { ...snapshot, notice: String(err) };
+    await loadAkVpn();
+  } finally {
+    akVpnBusyExt = false;
+    render();
+  }
+}
+async function akOpenAccountPage(a: AccountRecord): Promise<void> {
+  const warm = snapshot?.warmAccounts.some((k) => k.providerId === a.providerId && k.uuid === a.uuid) ?? false;
+  const key = { providerId: a.providerId, uuid: a.uuid };
+  const ok = await callCommand("switch_account", key, warm || usesNativeDirectStage(a) ? null : key);
+  if (ok && snapshot) {
+    const fresh = snapshot.accounts.find((x) => x.providerId === a.providerId && x.uuid === a.uuid);
+    if (usesNativeDirectStage(fresh)) await setModal({ kind: "cue-auth", providerId: a.providerId, uuid: a.uuid });
+  }
+}
+const akClickHidden = (sel: string) => () => document.querySelector<HTMLElement>(sel)?.click();
+const akCtx: AkCtx = {
+  call: (cmd, args = {}) => callCommand(cmd, args),
+  invoke: (cmd, args = {}) => invoke(cmd, args),
+  renderText: (content, aliases) => renderMessageTextWithMentions(content, aliases),
+  aliases: (s, g) => computeGroupMemberAliasesForRender(s, g),
+  tokenPct: (a) => remainingTokenPct(a),
+  unread: (key) => getUnreadCount(key),
+  clearUnread: (key) => { if (clearUnreadForTarget(key)) saveUnreadCountsMap(); },
+  vpn: () => akVpn,
+  vpnBusy: () => akVpnBusyExt,
+  vpnCall: akVpnCallExt,
+  themeMode: () => themeMode,
+  cycleTheme: () => cycleThemeMode(),
+  openAccountPage: akOpenAccountPage,
+  openSettings: akClickHidden("#settings-btn"),
+  openProxyPool: akClickHidden("[data-ak-open-proxy]"),
+  openAddAccount: akClickHidden("#add-account-btn"),
+};
+
 function render(): void {
   const root = document.querySelector<HTMLElement>("#app");
   if (!root || !snapshot) return;
@@ -13125,72 +12470,10 @@ function render(): void {
   const provider = currentProvider(snapshot);
   const isMobile = isMobilePlatform(snapshot.platform);
   const isGroupsView = viewMode === "groups";
-  const anyGroupNeedsAuth = snapshot.groupChats.some(groupHasNeedsAuth);
-  const unreadTotal = totalUnreadCount();
-  const hasAppUpdate = Boolean(updateState.result?.hasUpdate);
-  const showMobileGroupStage =
-    isMobile &&
-    isGroupsView &&
-    !mobileGroupListOpen &&
-    Boolean(snapshot.activeGroupId && snapshot.groupChats.some((g) => g.id === snapshot!.activeGroupId));
 
   if (isMobile) {
     syncDesktopNoticeAutoDismiss(snapshot);
-    if (showMobileGroupStage) {
-      root.innerHTML = `
-        <div class="mobile-shell wx-mobile">
-          <div class="lg-blobs lg-blobs-mobile" aria-hidden="true">
-            <div class="lg-blob lg-blob-1"></div>
-            <div class="lg-blob lg-blob-2"></div>
-            <div class="lg-blob lg-blob-3"></div>
-          </div>
-          ${renderGroupRightStage(snapshot)}
-          ${renderDesktopNoticeToast(snapshot)}
-          ${renderDownloadToast()}
-          ${renderModal(snapshot, provider)}
-        </div>
-      `;
-    } else {
-      const mobileBodyHtml =
-        mobileTab === "messages"
-          ? renderMobileMessagesTab(snapshot)
-          : mobileTab === "tools"
-            ? renderMobileToolsTab(snapshot)
-            : mobileTab === "me"
-              ? renderMobileMeTab(snapshot)
-              : renderMobileContactsTab(snapshot);
-      root.innerHTML = `
-        <div class="mobile-shell mobile-im-shell wx-mobile">
-          <div class="lg-blobs lg-blobs-mobile" aria-hidden="true">
-            <div class="lg-blob lg-blob-1"></div>
-            <div class="lg-blob lg-blob-2"></div>
-            <div class="lg-blob lg-blob-3"></div>
-          </div>
-          <div class="mobile-im-body">${mobileBodyHtml}</div>
-          <nav class="mobile-bottom-nav" aria-label="${tHtml("主导航")}">
-            <button class="mobile-nav-item ${mobileTab === "messages" ? "active" : ""}" data-mobile-tab="messages" type="button">
-              <span class="mobile-nav-icon">${ICON_CHAT_BUBBLE}${unreadTotal > 0 ? renderUnreadBadgeHtml(unreadTotal, "wx-unread-badge mobile-nav-badge") : anyGroupNeedsAuth ? `<span class="warn-dot" aria-hidden="true"></span>` : ""}</span>
-              <span class="mobile-nav-label">${tHtml("聊天")}</span>
-            </button>
-            <button class="mobile-nav-item ${mobileTab === "contacts" ? "active" : ""}" data-mobile-tab="contacts" type="button">
-              <span class="mobile-nav-icon">${ICON_BOT}</span>
-              <span class="mobile-nav-label">${tHtml("智能体")}</span>
-            </button>
-            <button class="mobile-nav-item ${mobileTab === "tools" ? "active" : ""}" data-mobile-tab="tools" type="button">
-              <span class="mobile-nav-icon">${ICON_WRENCH}</span>
-              <span class="mobile-nav-label">${tHtml("工具")}</span>
-            </button>
-            <button class="mobile-nav-item ${mobileTab === "me" ? "active" : ""}" data-mobile-tab="me" type="button">
-              <span class="mobile-nav-icon">${ICON_ME}${akVpn?.enabled && akVpn.status === "connected" ? `<span class="ak-vpn-dot" aria-hidden="true"></span>` : hasAppUpdate ? `<span class="update-dot" aria-hidden="true"></span>` : ""}</span>
-              <span class="mobile-nav-label">${tHtml("我")}</span>
-            </button>
-          </nav>
-          ${renderDesktopNoticeToast(snapshot)}
-          ${renderDownloadToast()}
-          ${renderModal(snapshot, provider)}
-        </div>
-      `;
-    }
+    updateAgenKu(root, snapshot, akCtx, renderModal(snapshot, provider));
   } else {
     syncDesktopNoticeAutoDismiss(snapshot);
     root.innerHTML = `
@@ -13893,12 +13176,6 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
   });
 
   // ---- AgenKu 0.8.3 mobile handlers ----
-  document.querySelectorAll<HTMLElement>("[data-mobile-list-filter]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      mobileListFilter = (btn.dataset.mobileListFilter as MobileListFilter) || "all";
-      rerenderPreservingScroll();
-    });
-  });
   document.querySelector("#mobile-search-toggle-btn")?.addEventListener("click", () => {
     mobileSearchOpen = !mobileSearchOpen;
     rerenderPreservingScroll();
@@ -14325,11 +13602,6 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
       toolsGroupId = btn.dataset.toolsGroupId ?? null;
       rerenderPreservingScroll();
     });
-  });
-  const toolsSearchInput = document.querySelector<HTMLInputElement>("#tools-search-input");
-  toolsSearchInput?.addEventListener("input", () => {
-    toolsSearchQuery = toolsSearchInput.value;
-    rerenderPreservingScroll();
   });
   document.querySelectorAll<HTMLElement>("[data-group-roles-btn]").forEach((btn) => {
     btn.addEventListener("click", async (ev) => {
@@ -22712,6 +21984,7 @@ async function bootstrap(): Promise<void> {
       ?? chat?.archivedTopics?.flatMap((topic) => topic.messages).find((entry) => entry.id === id);
     if (!message || message.status !== "streaming") return;
     message.content = content;
+    if (isMobilePlatform(snapshot.platform)) { akStreamUpdate(key, id, content); return; }
     const container = document.querySelector<HTMLElement>(`.group-messages[data-chat-scroll-key="${CSS.escape(key)}"]`);
     if (!container) return;
     const body = container.querySelector<HTMLElement>(`.group-msg[data-msg-id="${CSS.escape(id)}"] .group-msg-text`);
