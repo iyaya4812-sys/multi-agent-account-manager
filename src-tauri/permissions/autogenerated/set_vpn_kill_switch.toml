@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-vpn-kill-switch"
+description = "Enables the set_vpn_kill_switch command without any pre-configured scope."
+commands.allow = ["set_vpn_kill_switch"]
+
+[[permission]]
+identifier = "deny-set-vpn-kill-switch"
+description = "Denies the set_vpn_kill_switch command without any pre-configured scope."
+commands.deny = ["set_vpn_kill_switch"]

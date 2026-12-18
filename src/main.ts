@@ -2068,14 +2068,17 @@ interface AkVpnState {
 let akVpn: AkVpnState | null = null;
 let akVpnImportOpen = false;
 let akVpnBusy = false;
+let akVpnLoadError: string | null = null;
 async function loadAkVpn(rerender = false): Promise<void> {
   try {
     akVpn = await invoke<AkVpnState>("get_vpn_state");
-    if (rerender && snapshot) rerenderPreservingScroll();
-  } catch {
-    // Desktop/lama: bagian VPN tidak ditampilkan bila command tidak ada.
+    akVpnLoadError = null;
+  } catch (err) {
+    // Jangan sembunyikan diam-diam: simpan pesan agar tab Saya bisa menampilkannya.
     akVpn = null;
+    akVpnLoadError = String(err);
   }
+  if (rerender && snapshot) rerenderPreservingScroll();
 }
 function akVpnSelected(): AkVpnProfile | null {
   if (!akVpn) return null;
@@ -12365,9 +12368,10 @@ async function akVpnCallExt(cmd: string, args: Record<string, unknown>, okMsg?: 
   }
 }
 async function akOpenAccountPage(a: AccountRecord): Promise<void> {
-  const warm = snapshot?.warmAccounts.some((k) => k.providerId === a.providerId && k.uuid === a.uuid) ?? false;
   const key = { providerId: a.providerId, uuid: a.uuid };
-  const ok = await callCommand("switch_account", key, warm || usesNativeDirectStage(a) ? null : key);
+  const current = snapshot?.accounts.find((x) => x.providerId === a.providerId && x.uuid === a.uuid) ?? a;
+  const warm = snapshot?.warmAccounts.some((k) => k.providerId === a.providerId && k.uuid === a.uuid) ?? false;
+  const ok = await callCommand("switch_account", key, warm || usesNativeDirectStage(current) ? null : key);
   if (ok && snapshot) {
     const fresh = snapshot.accounts.find((x) => x.providerId === a.providerId && x.uuid === a.uuid);
     if (usesNativeDirectStage(fresh)) await setModal({ kind: "cue-auth", providerId: a.providerId, uuid: a.uuid });
@@ -12380,10 +12384,14 @@ const akCtx: AkCtx = {
   renderText: (content, aliases) => renderMessageTextWithMentions(content, aliases),
   aliases: (s, g) => computeGroupMemberAliasesForRender(s, g),
   tokenPct: (a) => remainingTokenPct(a),
+  tb: (text) => tBackend(text),
   unread: (key) => getUnreadCount(key),
   clearUnread: (key) => { if (clearUnreadForTarget(key)) saveUnreadCountsMap(); },
   vpn: () => akVpn,
   vpnBusy: () => akVpnBusyExt,
+  vpnError: () => akVpnLoadError,
+  refreshVpn: () => { void loadAkVpn(true); },
+  protocolOn: () => snapshot?.settings.enableProtocolTransport !== false,
   vpnCall: akVpnCallExt,
   themeMode: () => themeMode,
   cycleTheme: () => cycleThemeMode(),

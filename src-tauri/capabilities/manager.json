@@ -157,6 +157,13 @@
     "allow-upsert-mcp-server",
     "allow-delete-mcp-server",
     "allow-test-mcp-server",
-    "allow-pick-local-attachment-files"
+    "allow-pick-local-attachment-files",
+    "allow-get-vpn-state",
+    "allow-import-vpn-config",
+    "allow-set-vpn-enabled",
+    "allow-set-vpn-kill-switch",
+    "allow-select-vpn-profile",
+    "allow-rename-vpn-profile",
+    "allow-delete-vpn-profile"
   ]
 }

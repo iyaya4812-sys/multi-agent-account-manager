@@ -150,6 +150,13 @@ const APP_COMMANDS: &[&str] = &[
   "delete_mcp_server",
   "test_mcp_server",
   "pick_local_attachment_files",
+  "get_vpn_state",
+  "import_vpn_config",
+  "set_vpn_enabled",
+  "set_vpn_kill_switch",
+  "select_vpn_profile",
+  "rename_vpn_profile",
+  "delete_vpn_profile",
 ];
 
 fn main() {

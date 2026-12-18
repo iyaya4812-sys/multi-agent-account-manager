@@ -30,10 +30,14 @@ export interface AkCtx {
   renderText(content: string, aliases: string[]): string;
   aliases(s: ManagerSnapshot, g: GroupChatRecord): string[];
   tokenPct(a: AccountRecord): number | null;
+  tb(text: string): string;
   unread(key: string): number;
   clearUnread(key: string): void;
   vpn(): AkVpnState | null;
   vpnBusy(): boolean;
+  vpnError(): string | null;
+  refreshVpn(): void;
+  protocolOn(): boolean;
   vpnCall(cmd: string, args: Record<string, unknown>, okMsg?: string): Promise<void>;
   themeMode(): ThemeMode;
   cycleTheme(): void;
@@ -50,7 +54,7 @@ interface MsgMeta { r?: string; pin?: boolean; star?: boolean }
 type Sheet =
   | { t: "mode" } | { t: "ginfo" } | { t: "addm" } | { t: "gmenu" }
   | { t: "msg"; id: string } | { t: "agent"; key: AccountKey }
-  | { t: "newg" } | { t: "vpn" } | { t: "tpl" } | { t: "member"; key: AccountKey };
+  | { t: "newg" } | { t: "vpn" } | { t: "tpl" } | { t: "attach" } | { t: "member"; key: AccountKey };
 
 const K_MODE = "agenku.mode.v1";
 const K_MSG = "agenku.msgMeta.v1";
@@ -79,8 +83,8 @@ let S: ManagerSnapshot;
 let C: AkCtx;
 let root: HTMLElement;
 let toastTimer = 0;
+let selfBack = 0;
 let lastChatKey = "";
-let lightDone = new Set<string>();
 let modeCfg: Record<string, ModeCfg> = load(K_MODE, {});
 let msgMeta: Record<string, MsgMeta> = load(K_MSG, {});
 let pins: string[] = load(K_PIN, []);
@@ -167,11 +171,31 @@ const PENDING = new Set(["queued", "sending", "streaming"]);
 function avatar(name: string, seed: string, cls = ""): string {
   return `<div class="ak2-av ${cls}" style="background:${colorOf(seed)}">${esc(initial(name))}</div>`;
 }
-function tokenBar(a: AccountRecord): string {
-  const p = C.tokenPct(a);
-  if (p === null) return `<div class="ak2-sub">${esc(a.quotaText || "Sisa token belum tersinkron")}</div>`;
-  const tone = p <= 15 ? "low" : p <= 35 ? "mid" : "";
-  return `<div class="ak2-tok ${tone}"><i style="width:${p}%"></i></div><div class="ak2-sub" style="margin-top:2px">Sisa token ${p}%</div>`;
+const clampPct = (n: number): number => Math.max(0, Math.min(100, Math.round(n)));
+const tone = (p: number): string => (p <= 15 ? "low" : p <= 35 ? "mid" : "");
+function bar(p: number): string {
+  return `<div class="ak2-tok ${tone(p)}"><i style="width:${p}%"></i></div>`;
+}
+/** Sisa token utama + token tambahan. full=true menambah nilai dan waktu reset. */
+function tokenBar(a: AccountRecord, full = false): string {
+  const d = a.quotaDetail;
+  const main = C.tokenPct(a);
+  const reset = d?.planSubtext ? C.tb(d.planSubtext) : "";
+  const extraPct = d && d.extraUsedPercent != null ? clampPct(100 - d.extraUsedPercent) : null;
+  const extraVal = d?.extraValue ? C.tb(d.extraValue) : "";
+  const extraSub = d?.extraSubtext ? C.tb(d.extraSubtext) : "";
+  const hasExtra = extraPct !== null || !!extraVal;
+  const sub = full ? "ak2-sub wrap" : "ak2-sub";
+  let out = "";
+  if (main !== null) {
+    out += `${bar(main)}<div class="${sub}" style="margin-top:2px">Token utama ${main}%${full && d?.planValue ? ` · ${esc(C.tb(d.planValue))}` : ""}${reset ? ` · ${esc(reset)}` : ""}</div>`;
+  } else if (!hasExtra) {
+    out += `<div class="ak2-sub">${esc(a.quotaText || "Sisa token belum tersinkron")}</div>`;
+  }
+  if (hasExtra) {
+    out += `<div style="margin-top:6px">${extraPct !== null ? bar(extraPct) : ""}<div class="${sub}" style="margin-top:2px">Token tambahan${extraPct !== null ? ` ${extraPct}%` : ""}${extraVal ? ` · ${esc(extraVal)}` : ""}${full && extraSub ? ` · ${esc(extraSub)}` : ""}</div></div>`;
+  }
+  return out;
 }
 
 /* ---------------- daftar ---------------- */
@@ -200,7 +224,7 @@ function buildItems(): Item[] {
   if (st.top === "all") {
     for (const a of accs()) {
       const d = directOf(a);
-      const p = lastPreview(d?.messages ?? [], false);
+      const p = { prev: a.authState === "authenticated" ? "Ketuk untuk membuka Muse" : "Perlu login ulang", err: a.authState !== "authenticated", ts: lastPreview(d?.messages ?? [], false).ts };
       const o: NonNullable<Open> = { k: "d", key: { providerId: a.providerId, uuid: a.uuid } };
       out.push({ id: `d:${ks(a)}`, kind: "d", name: nameOfAcc(a), seed: ks(a), ...p, ts: p.ts, unread: C.unread(unreadKey(o)), pinned: pins.includes(`d:${ks(a)}`), open: o });
     }
@@ -266,7 +290,11 @@ function renderTools(): string {
 function renderMe(): string {
   const v = C.vpn();
   let vpn = "";
-  if (v) {
+  if (!v) {
+    vpn = `<div class="ak2-sh">VPN</div><div class="ak2-card"><div class="ak2-vpnhead"><span class="ak2-ic">${IC.shield}</span>
+      <div class="ak2-mid"><div class="ak2-name">VPN</div><div class="ak2-sub err">Belum bisa dimuat${C.vpnError() ? `: ${esc(C.vpnError() ?? "")}` : ""}</div></div></div>
+      <button class="ak2-opt" data-act="vpn-reload"><span class="grow">Coba muat lagi</span></button></div>`;
+  } else {
     const sel = v.profiles.find((p) => p.id === v.selectedId) ?? v.profiles[0];
     const pill = v.status === "connected" ? `<span class="ak2-pill ok">Terhubung</span>` : v.status === "connecting" ? `<span class="ak2-pill">Menyambung</span>` : v.status === "error" ? `<span class="ak2-pill err">Gagal</span>` : `<span class="ak2-pill">Mati</span>`;
     vpn = `
@@ -346,12 +374,13 @@ function chatView(): ChatView | null {
 function modeOf(g: GroupChatRecord): ModeCfg {
   const m = modeCfg[g.id];
   const valid = m?.targets.filter((t) => g.members.some((x) => ks(x) === t)) ?? [];
-  return { all: m ? m.all || valid.length === 0 : true, targets: valid, flow: m?.flow ?? (g.workflowMode === "a2a_relay" ? "seq" : "par"), turn: m?.turn ?? 0 };
+  const flow: Flow = m?.flow === "turn" ? "turn" : g.workflowMode === "a2a_relay" ? "seq" : "par";
+  return { all: m ? m.all || valid.length === 0 : true, targets: valid, flow, turn: m?.turn ?? 0 };
 }
 function modeLabel(g: GroupChatRecord): string {
   const m = modeOf(g);
   const who = m.all ? "Semua" : m.targets.length === 1 ? nameOfKey(g.members.find((x) => ks(x) === m.targets[0]) as AccountKey) : `${m.targets.length} agen`;
-  const how = m.flow === "seq" ? "Berurutan" : m.flow === "turn" ? "Bergantian" : "Sekaligus";
+  const how = m.flow === "seq" ? "Estafet" : m.flow === "turn" ? "Bergantian" : "Sekaligus";
   return `<b>${esc(who)}</b> · ${how}`;
 }
 function msgHtml(m: GroupChatMessage, v: ChatView, prevDay: { d: string }, aliases: string[]): string {
@@ -361,7 +390,7 @@ function msgHtml(m: GroupChatMessage, v: ChatView, prevDay: { d: string }, alias
   const mine = m.role === "user";
   const meta = msgMeta[m.id] ?? {};
   const g = v.group;
-  const who = g && !mine ? `<div class="ak2-who" style="color:${colorOf(m.sender ? ks(m.sender) : m.senderName)}">${esc(m.senderName || (m.sender ? nameOfKey(m.sender) : "Agen"))}${m.sender && roleOf(g, m.sender) ? `<span class="ak2-role">${esc(roleOf(g, m.sender))}</span>` : ""}</div>` : "";
+  const who = g && !mine ? `<div class="ak2-who" style="color:${colorOf(m.sender ? ks(m.sender) : m.senderName)}">${esc(m.senderName || (m.sender ? nameOfKey(m.sender) : "Agen"))}${m.sender && roleOf(g, m.sender) ? `<span class="ak2-role">${esc(roleOf(g, m.sender))}</span>` : ""}${(m.hopDepth ?? 0) > 0 ? `<span class="ak2-role">Estafet ${m.hopDepth}</span>` : ""}</div>` : "";
   const quoted = m.replyToId ? v.msgs.find((x) => x.id === m.replyToId) : undefined;
   const quote = quoted ? `<div class="ak2-quote">${esc(plain(quoted.content).slice(0, 90))}</div>` : "";
   const media = (m.media ?? []).map((x) => `<div class="ak2-chip">${IC.clip.replace('<svg ', '<svg style="width:15px;height:15px" ')}${esc(x.name || x.kind)}</div>`).join("");
@@ -431,6 +460,7 @@ function paintChat(): void {
   const x: string[] = [];
   if (st.reply) x.push(`<div class="ak2-replybar">${IC.reply.replace('<svg ', '<svg style="width:18px;height:18px" ')}<span>${esc(st.reply.text)}</span><button class="ak2-ib" style="width:30px;height:30px" data-act="reply-x" aria-label="Batalkan balasan">${IC.x}</button></div>`);
   if (st.atts.length > 0) x.push(`<div class="ak2-atts">${st.atts.map((a, i) => `<span class="ak2-chip">${esc(a.name)}<button data-act="att-x" data-i="${i}" aria-label="Hapus lampiran" style="width:18px;height:18px;display:inline-flex">${IC.x}</button></span>`).join("")}</div>`);
+  if (v.group && modeOf(v.group).flow === "seq") x.push(`<div class="ak2-hand"><span>Serahkan ke:</span>${v.group.members.map((mm) => `<button data-act="hand" data-k="${esc(ks(mm))}">${esc(nameOfKey(mm))}</button>`).join("")}</div>`);
   if (v.group) x.push(`<button class="ak2-modebtn" data-act="mode">${IC.users}<span>Dijawab: ${modeLabel(v.group)}</span></button>`);
   q("#ak2-compx").innerHTML = x.join("");
   if (wantBottom) box.scrollTop = box.scrollHeight;
@@ -471,7 +501,8 @@ function renderSheet(): string {
       <button class="ak2-opt" data-act="m-all"><span class="ak2-radio ${m.all ? "on" : ""}"></span><span class="grow">Semua agen</span></button>
       ${g.members.map((x) => `<div class="ak2-opt"><button class="ak2-opt" style="padding:0;min-height:0;width:auto;flex:1" data-act="m-tog" data-k="${esc(ks(x))}"><span class="ak2-chk ${!m.all && m.targets.includes(ks(x)) ? "on" : ""}"></span><span class="grow">${esc(nameOfKey(x))}${roleOf(g, x) ? `<small>${esc(roleOf(g, x))}</small>` : ""}</span></button><button class="ak2-pill" data-act="m-only" data-k="${esc(ks(x))}">Dia saja</button></div>`).join("")}
       <div class="ak2-sh">Cara menjawab</div>
-      ${([["seq", "Berurutan", "Agen saling menanggapi"], ["par", "Sekaligus", "Pendapat terpisah, tanpa saling baca"], ["turn", "Bergantian", "Satu agen per pesan, hemat token"]] as const).map(([f, l, s]) => `<button class="ak2-opt" data-act="m-flow" data-v="${f}"><span class="ak2-radio ${m.flow === f ? "on" : ""}"></span><span class="grow">${l}<small>${s}</small></span></button>`).join("")}
+      ${([["seq", "Estafet", "Agen boleh memanggil rekan dengan menulis @nama di akhir jawabannya"], ["par", "Sekaligus", "Pendapat terpisah, agen tidak saling memanggil"], ["turn", "Bergantian", "Satu agen per pesan, hemat token"]] as const).map(([f, l, s]) => `<button class="ak2-opt" data-act="m-flow" data-v="${f}"><span class="ak2-radio ${m.flow === f ? "on" : ""}"></span><span class="grow">${l}<small>${s}</small></span></button>`).join("")}
+      ${m.flow === "seq" ? `<div class="ak2-sh">Maksimal estafet berantai</div>${[1, 2, 3].map((n) => `<button class="ak2-opt" data-act="m-hops" data-v="${n}"><span class="ak2-radio ${(g.maxRelayHops ?? 2) === n ? "on" : ""}"></span><span class="grow">${n} kali<small>${n === 1 ? "Satu agen memanggil satu rekan" : n === 2 ? "A memanggil B, B memanggil C" : "Rantai terpanjang (3 sambungan)"}</small></span></button>`).join("")}` : ""}
       <div class="ak2-btns"><button class="ak2-btn" data-act="sheet-x">Selesai</button></div>`;
   } else if (sh.t === "ginfo" && v?.group) {
     const g = v.group; const adm = adminMeta[g.id] ?? [];
@@ -511,15 +542,17 @@ function renderSheet(): string {
     const a = findAcc(sh.key);
     if (a) {
       const role = S.groupChats.map((g) => roleOf(g, a)).find((r) => r) ?? "";
-      inner = `<div class="ak2-center">${avatar(nameOfAcc(a), ks(a), "lg")}<div class="ak2-name" style="font-size:18px">${esc(nameOfAcc(a))}</div><div style="width:70%">${a.authState === "authenticated" ? tokenBar(a) : `<div class="ak2-sub err">Perlu login</div>`}</div></div>
+      inner = `<div class="ak2-center">${avatar(nameOfAcc(a), ks(a), "lg")}<div class="ak2-name" style="font-size:18px">${esc(nameOfAcc(a))}</div><div style="width:88%">${a.authState === "authenticated" ? tokenBar(a, true) : `<div class="ak2-sub err">Perlu login</div>`}</div></div>
         <label class="ak2-field">Nama agen<input id="ak2-aname" value="${esc(nameOfAcc(a))}" maxlength="40"></label>
         <label class="ak2-field">Peran dan instruksi untuk grup<textarea id="ak2-arole" rows="3" placeholder="Contoh: Penulis, bahasa santai, maksimal 3 paragraf">${esc(role)}</textarea></label>
         <div class="ak2-btns"><button class="ak2-btn" data-act="a-save" data-k="${esc(ks(a))}">Simpan</button></div>
-        ${opt("a-chat", `data-k="${esc(ks(a))}"`, "Buka obrolan pribadi")}
-        ${opt("a-page", `data-k="${esc(ks(a))}"`, "Buka halaman Muse", "Untuk login atau verifikasi")}`;
+        ${opt("a-page", `data-k="${esc(ks(a))}"`, "Buka halaman Muse", "Obrolan pribadi dengan tampilan Muse asli")}`;
     }
   } else if (sh.t === "gmenu") {
     inner = `${opt("csearch", "", "Cari pesan")}${opt("ginfo", "", "Info dan anggota grup")}${opt("mode", "", "Mode jawaban")}${opt("pin-chat", "", pins.includes(`g:${st.open && st.open.k === "g" ? st.open.id : ""}`) ? "Lepas sematan obrolan" : "Sematkan obrolan")}`;
+  } else if (sh.t === "attach") {
+    const it = (v: string, ic: string, lb: string, c: string) => `<button class="ak2-attitem" data-act="att-pick" data-v="${v}"><span class="ak2-attic" style="background:${c}">${ic}</span><span>${lb}</span></button>`;
+    inner = `<div class="ak2-sh">Lampirkan</div><div class="ak2-attgrid">${it("gallery", IC.image, "Galeri", "#7F77DD")}${it("camera", IC.camera, "Kamera", "#D85A30")}${it("doc", IC.file, "Dokumen", "#378ADD")}${it("audio", IC.audio, "Audio", "#1D9E75")}</div>`;
   } else if (sh.t === "tpl") {
     inner = `<div class="ak2-sh">Template perintah</div>${["Ringkas percakapan ini dalam 5 poin.", "Buat daftar langkah berikutnya beserta penanggung jawabnya.", "Berikan kritik jujur terhadap jawaban sebelumnya.", "Jelaskan dengan bahasa sederhana dan beri contoh."].map((t, i) => `<button class="ak2-opt" data-act="tpl-do" data-i="${i}"><span class="grow">${esc(t)}</span></button>`).join("")}`;
   } else if (sh.t === "vpn") {
@@ -532,7 +565,7 @@ function renderSheet(): string {
       <div class="ak2-btns"><button class="ak2-btn ghost" data-act="vpn-file">Pilih file</button><button class="ak2-btn" data-act="vpn-imp">Impor</button></div>
       <input type="file" id="ak2-vfile" accept=".conf,text/plain" hidden>`;
   }
-  const needsClose = ["ginfo", "member", "addm", "agent", "tpl", "vpn", "gmenu", "msg"].includes(sh.t);
+  const needsClose = ["attach", "ginfo", "member", "addm", "agent", "tpl", "vpn", "gmenu", "msg"].includes(sh.t);
   const close = needsClose ? `<div class="ak2-btns"><button class="ak2-btn ghost" data-act="sheet-x">Tutup</button></div>` : "";
   return `<div class="ak2-veil" data-act="sheet-veil"><div class="ak2-sheet"><div class="ak2-grab"></div>${inner}${close}</div></div>`;
 }
@@ -559,12 +592,22 @@ function setSheet(s: Sheet | null): void {
   st.sheet = s;
   paintSheet();
 }
-function openById(id: string): void {
-  if (id.startsWith("g:")) st.open = { k: "g", id: id.slice(2) };
-  else {
-    const rest = id.slice(2); const i = rest.indexOf(":");
-    st.open = { k: "d", key: { providerId: rest.slice(0, i), uuid: rest.slice(i + 1) } };
+async function openMusePage(a: AccountRecord): Promise<void> {
+  st.sheet = null; paintSheet();
+  if (a.authState === "authenticated" && a.lightweightChat) {
+    if (!C.protocolOn()) { toast("Nyalakan \"Protokol langsung\" di Pengaturan dulu agar grup tetap berjalan."); return; }
+    if (!(await C.call("set_account_lightweight_chat", { providerId: a.providerId, uuid: a.uuid, enabled: false }))) return;
   }
+  await C.openAccountPage(a);
+}
+function openById(id: string): void {
+  if (id.startsWith("d:")) {
+    const rest = id.slice(2); const i = rest.indexOf(":");
+    const a = findAcc({ providerId: rest.slice(0, i), uuid: rest.slice(i + 1) });
+    if (a) void openMusePage(a);
+    return;
+  }
+  st.open = { k: "g", id: id.slice(2) };
   try { history.pushState({ ak2: 1 }, ""); } catch { /* abaikan */ }
   st.sheet = null;
   repaint();
@@ -578,7 +621,7 @@ function closeChat(): void {
   st.open = null; st.sheet = null; st.pickQ = null; lastChatKey = "";
   repaint();
   const hs = history.state as { ak2?: number } | null;
-  if (hs && hs.ak2) { try { history.back(); } catch { /* abaikan */ } }
+  if (hs && hs.ak2) { selfBack++; try { history.back(); } catch { selfBack--; } }
 }
 function parseKey(s: string): AccountKey {
   const i = s.indexOf(":");
@@ -664,6 +707,7 @@ async function saveAgent(a: AccountRecord): Promise<void> {
   const name = (nameEl?.value ?? "").trim();
   const role = (roleEl?.value ?? "").trim();
   if (!name) { toast("Nama agen tidak boleh kosong."); return; }
+  if (/[@\r\n]/.test(name)) { toast("Nama agen tidak boleh memuat @ atau baris baru, supaya bisa disebut dengan @nama."); return; }
   if (name !== nameOfAcc(a)) {
     const ok = await C.call("rename_account", {
       providerId: a.providerId, uuid: a.uuid, alias: name, proxyUrl: a.proxyUrl ?? "",
@@ -682,6 +726,29 @@ async function saveAgent(a: AccountRecord): Promise<void> {
   }
   toast("Tersimpan.");
   setSheet(null);
+}
+const MAX_FILE = 20 * 1024 * 1024;
+function readPicked(f: File): Promise<PickedLocalAttachment | null> {
+  return new Promise((resolve) => {
+    if (f.size > MAX_FILE) { toast(`${f.name} terlalu besar (maksimal 20 MB).`); resolve(null); return; }
+    const mime = f.type || "application/octet-stream";
+    const media = /^(image|video|audio)\//.test(mime);
+    const bin = (): void => {
+      const r = new FileReader();
+      r.onerror = () => { toast(`Gagal membaca ${f.name}.`); resolve(null); };
+      r.onload = () => {
+        const url = String(r.result);
+        resolve({ name: f.name || "file", mimeType: mime, size: f.size, isBinary: true, dataBase64: url.slice(url.indexOf(",") + 1), previewDataUrl: mime.startsWith("image/") && f.size <= 12 * 1024 * 1024 ? url : undefined });
+      };
+      r.readAsDataURL(f);
+    };
+    if (!media && f.size <= 60 * 1024) {
+      f.text().then((txt) => {
+        if (txt.includes("\u0000")) bin();
+        else resolve({ name: f.name || "file", mimeType: mime, size: f.size, isBinary: false, textContent: txt });
+      }).catch(bin);
+    } else bin();
+  });
 }
 function exportText(v: ChatView): string {
   return v.msgs.map((m) => `[${new Date(m.createdAtMs).toLocaleString("id-ID")}] ${m.role === "user" ? "Anda" : m.senderName || v.title}: ${m.content}`).join("\n\n");
@@ -706,7 +773,8 @@ async function onAct(el: HTMLElement, ev: Event): Promise<void> {
   const v = chatView();
   const g = v?.group ?? null;
   switch (act) {
-    case "tab": st.tab = el.dataset.v as typeof st.tab; repaint(); return;
+    case "tab": st.tab = el.dataset.v as typeof st.tab; if (st.tab === "me") C.refreshVpn(); repaint(); return;
+    case "vpn-reload": C.refreshVpn(); toast("Memuat ulang VPN..."); return;
     case "top": st.top = el.dataset.v as typeof st.top; repaint(); return;
     case "open": openById(el.dataset.id ?? ""); return;
     case "back": closeChat(); return;
@@ -720,8 +788,7 @@ async function onAct(el: HTMLElement, ev: Event): Promise<void> {
     case "agent": { const a = findAcc(parseKey(el.dataset.k ?? "")); if (a) setSheet({ t: "agent", key: { providerId: a.providerId, uuid: a.uuid } }); return; }
     case "agent-open": if (v?.acc) setSheet({ t: "agent", key: { providerId: v.acc.providerId, uuid: v.acc.uuid } }); return;
     case "a-save": { const a = findAcc(parseKey(el.dataset.k ?? "")); if (a) await saveAgent(a); return; }
-    case "a-chat": { const a = findAcc(parseKey(el.dataset.k ?? "")); if (a) openById(`d:${ks(a)}`); return; }
-    case "a-page": { const a = findAcc(parseKey(el.dataset.k ?? "")); if (a) { setSheet(null); await C.openAccountPage(a); } return; }
+    case "a-chat": case "a-page": { const a = findAcc(parseKey(el.dataset.k ?? "")); if (a) await openMusePage(a); return; }
     case "csearch": st.chatSearchOn = true; st.sheet = null; paintChat(); paintSheet(); (q("#ak2-cs") as HTMLInputElement | null)?.focus(); return;
     case "csearch-x": st.chatSearchOn = false; st.chatSearch = ""; paintChat(); return;
     case "gmenu": setSheet({ t: "gmenu" }); return;
@@ -742,6 +809,13 @@ async function onAct(el: HTMLElement, ev: Event): Promise<void> {
       setMode(g, { all: next.length === 0, targets: next }); paintSheet(); paintChat();
     } return;
     case "m-only": if (g) { setMode(g, { all: false, targets: [el.dataset.k ?? ""] }); paintSheet(); paintChat(); } return;
+    case "m-hops": if (g) { await C.call("update_group_workflow", { groupId: g.id, workflowMode: "a2a_relay", maxRelayHops: Number(el.dataset.v), commander: g.commander ?? null, crossMemberContext: g.crossMemberContext !== false }); paintSheet(); } return;
+    case "hand": if (g) {
+      const k = parseKey(el.dataset.k ?? ""); const al = findAcc(k)?.alias?.trim() || nameOfKey(k);
+      const ta = q("#ak2-ta") as HTMLTextAreaElement;
+      const line = `Kerjakan dulu, lalu serahkan ke @${al} dengan menulis @${al} di akhir jawabanmu.`;
+      ta.value = ta.value.trim() ? `${ta.value.trim()}\n${line}` : line; autosize(ta); ta.focus();
+    } return;
     case "m-flow": if (g) {
       const f = el.dataset.v as Flow; setMode(g, { flow: f }); paintSheet(); paintChat();
       await ensureFlow(g, f);
@@ -782,7 +856,10 @@ async function onAct(el: HTMLElement, ev: Event): Promise<void> {
       if (ok) {
         st.sheet = null; st.newgName = ""; const ids = st.newgSel; st.newgSel = []; void ids;
         const created = S.groupChats.find((x) => !before.has(x.id));
-        if (created) openById(`g:${created.id}`); else { st.top = "groups"; repaint(); }
+        if (created) {
+          await C.call("update_group_workflow", { groupId: created.id, workflowMode: "a2a_relay", maxRelayHops: 3, commander: null, crossMemberContext: true });
+          openById(`g:${created.id}`);
+        } else { st.top = "groups"; repaint(); }
       }
       return;
     }
@@ -803,13 +880,17 @@ async function onAct(el: HTMLElement, ev: Event): Promise<void> {
     }
     case "stop": { const o = st.open; if (o && o.k === "d") await C.call("cancel_direct_message", { providerId: o.key.providerId, uuid: o.key.uuid, msgId: el.dataset.id ?? "" }); return; }
     case "send": await send(); return;
-    case "attach": {
-      const room = 6 - st.atts.length;
-      if (room <= 0) { toast("Maksimal 6 lampiran."); return; }
-      try {
-        const picked = await C.invoke<PickedLocalAttachment[]>("pick_local_attachment_files", { maxCount: room });
-        if (picked && picked.length > 0) { st.atts = [...st.atts, ...picked].slice(0, 6); paintChat(); }
-      } catch (e) { toast(String(e)); }
+    case "attach": setSheet({ t: "attach" }); return;
+    case "att-pick": {
+      const inp = root.querySelector<HTMLInputElement>("#ak2-file");
+      if (!inp) return;
+      const kind = el.dataset.v ?? "doc";
+      inp.value = ""; inp.removeAttribute("capture");
+      inp.multiple = kind !== "camera";
+      inp.accept = kind === "gallery" ? "image/*,video/*" : kind === "camera" ? "image/*" : kind === "audio" ? "audio/*" : ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.json,.md,.zip,application/*,text/*";
+      if (kind === "camera") inp.setAttribute("capture", "environment");
+      inp.click();
+      setSheet(null);
       return;
     }
     case "att-x": st.atts.splice(Number(el.dataset.i), 1); paintChat(); return;
@@ -881,6 +962,7 @@ const SHELL = `
       <div id="ak2-pickw"></div>
     </div>
   </section>
+  <input type="file" id="ak2-file" hidden>
   <div id="ak2-sheetw"></div>
   <div class="ak2-toast" id="ak2-toast" hidden></div>
   <div id="ak2-hid" hidden></div>
@@ -916,6 +998,19 @@ function wire(): void {
   });
   root.addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement;
+    if (t.id === "ak2-file") {
+      const files = Array.from(t.files ?? []);
+      t.value = "";
+      void (async () => {
+        for (const f of files) {
+          if (st.atts.length >= 6) { toast("Maksimal 6 lampiran."); break; }
+          const r = await readPicked(f);
+          if (r) st.atts.push(r);
+        }
+        paintChat();
+      })();
+      return;
+    }
     if (t.id !== "ak2-vfile" || !t.files || !t.files[0]) return;
     const f = t.files[0];
     void f.text().then((txt) => {
@@ -954,19 +1049,10 @@ function wire(): void {
     q("#ak2-jump").hidden = msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 160;
   }, { passive: true });
   window.addEventListener("popstate", () => {
+    if (selfBack > 0) { selfBack--; return; }
     if (st.sheet) { st.sheet = null; paintSheet(); return; }
     if (st.open) closeChat();
   });
-}
-
-function autoLight(): void {
-  for (const a of S.accounts) {
-    if (a.providerId !== "muse" || a.authState !== "authenticated" || a.lightweightChat) continue;
-    const k = ks(a);
-    if (lightDone.has(k)) continue;
-    lightDone.add(k);
-    void C.call("set_account_lightweight_chat", { providerId: a.providerId, uuid: a.uuid, enabled: true });
-  }
 }
 
 export function updateAgenKu(host: HTMLElement, s: ManagerSnapshot, ctx: AkCtx, modalHtml: string): void {
@@ -983,7 +1069,6 @@ export function updateAgenKu(host: HTMLElement, s: ManagerSnapshot, ctx: AkCtx, 
     const gone = st.open.k === "g" ? !groupById(st.open.id) : !findAcc(st.open.key);
     if (gone) { st.open = null; st.sheet = null; lastChatKey = ""; }
   }
-  autoLight();
   repaint();
   q("#ak2-hid").innerHTML = `<button id="settings-btn" type="button"></button><button id="add-account-btn" type="button"></button><button data-ak-open-proxy="1" type="button"></button>`;
   const mw = q("#ak2-modal");

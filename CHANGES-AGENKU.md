@@ -31,6 +31,15 @@ Perubahan fork ini dibanding upstream v0.8.0:
   indikator mengetik + Stop (chat pribadi), Coba lagi, peran agen, nama agen
   bukan email, VPN di tab Saya, mode gelap. Obrolan ringan Muse menyala
   otomatis.
+- 0.8.6: perbaikan dari uji di perangkat.
+  VPN: tujuh perintah VPN didaftarkan di ACL Tauri (build.rs, capabilities,
+  permissions) sehingga bagian VPN tampil; kegagalan memuat VPN kini
+  ditampilkan, tidak lagi disembunyikan. Lampiran: menu Galeri/Kamera/Dokumen/
+  Audio lewat pemilih file Android (perintah pick_local_attachment_files hanya
+  untuk desktop). Chat pribadi membuka halaman Muse asli, bukan kotak chat
+  ringan. Grup: mode Estafet (agen saling memanggil lewat @nama), jumlah
+  sambungan 1-3, tombol "Serahkan ke", tanda Estafet n; grup baru memakai
+  estafet secara bawaan.
 
 Catatan keamanan: rahasia akun masih tersimpan plaintext di database
 aplikasi. Gunakan akun cadangan terlebih dahulu dan jangan mengimpor
